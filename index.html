@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.208">
+<meta name="build" content="2.1.209">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.208">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.208">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.208">
+<link rel="manifest" href="manifest.json?v=2.1.209">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.209">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.209">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1042,7 +1042,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.208" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.209" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1051,7 +1051,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.208" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.209" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1114,7 +1114,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.208"></script>
+<script src="emoji.js?v=2.1.209"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -1956,7 +1956,7 @@ async function gsnKaydet() { if (!isSahip() || gsnBusy || gsnPinde || !gsnT || !
 // API anahtarı yoksa çalışmaz); Gemma'ya dönüş tek onay. Sağlayıcı seçimi anahtarı açmaz / kapatmaz (sunucu alan bazında yazar). Yedekteyken değiştirilemez (kart; sunucu da reddeder: yedekyol.ts).
 // Önce bu cihazdaki son bilinen (bw_pane_gm / bw_pane_gmk; çıkışta / rol düşünce silinir), sonra sunucu sessizce tazeler; değişmeyen yeniden çizilmez. Çift dokunma ikinci istek atmaz.
 // Model mesaj göndermez, Gölge kararını değiştirmez; anahtarı / sağlayıcıyı bu kod kendiliğinden değiştirmez.
-const GM_LS = "bw_pane_gm", GMK_LS = "bw_pane_gmk", GM_SAG = [["gemma", "Sunucudaki model (Gemma)", "Gemma"], ["haiku", "Claude Haiku", "Haiku"]];
+const GM_LS = "bw_pane_gm", GMK_LS = "bw_pane_gmk", GM_SAG = [["gemma", "Sunucudaki model (Gemma)", "Gemma"], ["haiku", "Claude", "Claude"]]; // 28.11 (yönetici ef): sağlayıcı seçimi "Claude"; hangi Claude modeli (Haiku / Sonnet) yol başına ayarda
 let gmD = null, gmK = null, gmBusy = false, gmKartta = false; // gmD: { acik, saglayici } | null · gmK: karne cevabı | null · gmKartta: onay kartı açıkken ikinci dokunma yeni kart açmaz
 const gmSagAd = (sg) => (GM_SAG.find((x) => x[0] === sg) || GM_SAG[0])[2];
 // 28.11: karne kümeleri sağlayıcıdan ayrı — Claude sağlayıcısı iş başına Haiku ya da Sonnet kullanır; karne üçünü ayrı sayar (kullanıcı: "sonnet modeli kullanılsın her yerde")
@@ -2024,7 +2024,7 @@ async function gmSec(sg) { if (gmBusy || gmKartta || !isSahip() || !gmD || gmD.s
       : await onayKart({ baslik: "Sunucudaki modele (Gemma) dönülsün mü?", metin: "Mesajlar artık sunucudan çıkmaz; Anthropic'e gönderim durur. Gemma sunucuda ~3 GB bellek kullanır." + kapaliNot, onay: "Gemma'ya dön", vazgec: "Vazgeç" });
   } finally { gmKartta = false; }
   if (!ok || !gmD || gmD.saglayici === sg) return;
-  await gmYaz({ saglayici: sg }, (d) => d.saglayici === "haiku" ? "Model: Claude Haiku" : "Model: sunucudaki Gemma"); }
+  await gmYaz({ saglayici: sg }, (d) => d.saglayici === "haiku" ? "Model: Claude" : "Model: sunucudaki Gemma"); }
 function golgeDolur() { if (isSahip()) { gsYukle(); gsnYukle(); gmYukle(); ealYukle(); } omYukle(); eaYukle(); hhYukle(); golgeSekUygula(); }
 // 💵 (22.11) Gölge sayfasının başında Haiku harcaması (dolar, tahmini). Kullanıcı (aynen): "Web bayi gölge ayarında haikunun bugüne kadar ne kadar harcadığı
 //   bugün o saate kadar ne harcadığı aylık haftalık günlük gibi yazsın dolar cinsinden". Sunucu haiku_harcama (_shared/haikuharcama.ts; fiyat orada, tek sabit).
@@ -4140,15 +4140,17 @@ function renderChat(scroll) {
   // Bu ekrandan gönderilenler (myOut): Sugo onayına kadar soluk, hata olursa kırmızı; asıl mesaj gelince AYNI balon (düğüm) onun hâlini alır (keyAlias)
   try { const kz = KC.zincir(hist); for (const m of hist) { const c = kz[String(m.id)]; if (c && !(hs && hs.has(String(m.id)) && !isSahip())) items.push({ k: "kc" + m.id, at: Date.parse(m.at) + 0.5, html: `<div class="kcw">${kcHtml(c)}</div>` }); } } catch (e) {} // 💳 kart çipi (mesajın hemen altında)
   for (const o of mine) { if (o.mid && inHist.has(o.mid)) continue;
-    const stt = o.status === "failed" ? `❌ gitmedi: ${esc(o.err || "")}` : o.status === "unsure" ? "⏳ kontrol ediliyor…" : `${rel(Date.parse(o.created_at))} <span class="tk">${o.status === "sent" ? "✓" : "⏳"}</span>`; // asıl balonla aynı düzen (saat + işaret): gelince kaymaz
-    items.push({ k: "o" + o.lid, at: Date.parse(o.created_at), html: `<div class="m me ${o.status === "failed" ? "fail" : o.status === "sent" ? "" : "pend"}">${o.q ? quoteHtml(o.q) : ""}${o.kind === "image" ? (o.prev ? `<img src="${esc(o.prev)}" alt="">` : "📷 Resim") : o.kind === "media" ? `🎤 <button class="vplay" disabled style="padding:6px 12px;border-radius:999px">⏳ Sesli mesaj</button>` : emo(esc(o.body)) + cardTag(o.body)}<div class="tm"><b>(${esc(o.by_user || (me && me.name) || "")})</b> ${stt}</div>${o.status === "failed" ? `<button class="retry" style="margin-top:6px;padding:5px 12px;font-size:13px" onclick="event.stopPropagation();outRetry('${o.lid}')">↻ Yeniden gönder</button>` : ""}</div>` }); } // resim/ses: asıl balonla aynı boyda (gelince zıplamaz)
+    const ys = outYavas(o), fl = o.status === "failed" || ys; // ⏱️ 10 sn'de gitmeyen metin: sunucuyu beklemeden "gönderilemedi" + tekrar gönder (sonradan giderse ✓ olur)
+    const stt = o.status === "failed" ? `❌ gitmedi: ${esc(o.err || "")}` : ys ? "❌ gönderilemedi (10 sn)" : o.status === "unsure" ? "⏳ kontrol ediliyor…" : `${rel(Date.parse(o.created_at))} <span class="tk">${o.status === "sent" ? "✓" : "⏳"}</span>`; // asıl balonla aynı düzen (saat + işaret): gelince kaymaz
+    items.push({ k: "o" + o.lid, at: Date.parse(o.created_at), html: `<div class="m me ${fl ? "fail" : o.status === "sent" ? "" : "pend"}">${o.q ? quoteHtml(o.q) : ""}${o.kind === "image" ? (o.prev ? `<img src="${esc(o.prev)}" alt="">` : "📷 Resim") : o.kind === "media" ? `🎤 <button class="vplay" disabled style="padding:6px 12px;border-radius:999px">⏳ Sesli mesaj</button>` : emo(esc(o.body)) + cardTag(o.body)}<div class="tm"><b>(${esc(o.by_user || (me && me.name) || "")})</b> ${stt}</div>${fl ? `<button class="retry" style="margin-top:6px;padding:5px 12px;font-size:13px" onclick="event.stopPropagation();outRetry('${o.lid}')">↻ Tekrar gönder</button>` : ""}</div>` }); } // resim/ses: asıl balonla aynı boyda (gelince zıplamaz)
   // Sayfadan (başka ekip üyesi / önceki oturum) gönderilenler: sunucunun outbox listesi; asıl mesajı (oid → mesaj no) ya da aynı yazılısı geldiyse gösterilmez
   const sentTexts = new Set(hist.filter((m) => m.m).slice(-40).map(msgT)); // ↩️ geri alınanın asıl yazısı da (kopyası yeniden görünmesin)
   for (const o of outbox) { const oid = String(o.id);
     if (myOut.some((x) => x.oid === oid) || (oidMid[oid] && inHist.has(oidMid[oid]))) continue;
     if (o.status === "sent" && (o.kind === "image" || o.kind === "media" || sentTexts.has(obText(o).trim()))) continue;
-    const stt = o.status === "failed" ? `❌ gitmedi: ${esc(o.error || "")}` : o.status === "sent" ? "✓ gönderildi" : "⏳ gönderiliyor…";
-    items.push({ k: "o" + o.id, at: Date.parse(o.created_at), html: `<div class="m me ${o.status === "failed" ? "fail" : o.status === "sent" ? "" : "pend"}">${o.q ? quoteHtml(o.q) : ""}${o.kind === "image" ? "📷 Resim" : o.kind === "media" ? "🎤 Sesli mesaj" : emo(esc(obText(o))) + cardTag(obText(o))}<div class="tm"><b>(${esc(o.by_user || (me && me.name) || "")})</b> ${stt}</div></div>` });
+    const ys2 = o.status === "pending" && o.kind === "text" && Date.now() - Date.parse(o.created_at) > OUT_SURE_MS; // ⏱️ başka oturumdan / önceki açılıştan kalan 10 sn'lik bekleyen
+    const stt = o.status === "failed" ? `❌ gitmedi: ${esc(o.error || "")}` : o.status === "sent" ? "✓ gönderildi" : ys2 ? "❌ gönderilemedi (10 sn)" : "⏳ gönderiliyor…";
+    items.push({ k: "o" + o.id, at: Date.parse(o.created_at), html: `<div class="m me ${o.status === "failed" || ys2 ? "fail" : o.status === "sent" ? "" : "pend"}">${o.q ? quoteHtml(o.q) : ""}${o.kind === "image" ? "📷 Resim" : o.kind === "media" ? "🎤 Sesli mesaj" : emo(esc(obText(o))) + cardTag(obText(o))}<div class="tm"><b>(${esc(o.by_user || (me && me.name) || "")})</b> ${stt}</div></div>` });
   }
   for (const p of rpend) if (p.c === cur && Date.now() - p.at < 60_000) items.push({ k: "p" + p.at, at: p.at, html: `<div class="m me ${p.fail ? "fail" : "pend"}">${emo(esc(p.t || ""))}<div class="tm">${p.fail ? "❌ gitmedi: " + esc(p.fail) : "⏳ gönderiliyor…"}</div></div>` });
   try { if (window.GolgeKutu && cur && !isSys(cur)) { const gc = String(cur); GolgeKutu.ekle(items, { conv: gc, sahip: () => isSahip(), api: api, yenile: () => { if (cur === gc) renderChat(false); }, aktif: () => cur === gc && !document.hidden }); } } catch (e) {} // 🌘 gölge kutusu (yalnız sahip, her çizimde CANLI denetlenir: sahip değilse bağlam / önbellek temizlenir; dosya yüklenmezse / hata olursa sohbet aynen)
@@ -4207,7 +4209,11 @@ function outGo(o) { const prev = sendQ[o.c] ? Promise.race([sendQ[o.c], new Prom
   const p = prev.then(() => o.kind === "text" ? api("send", { conv: o.c, text: o.body, ...(o.q ? { reply: o.q.seq } : {}), ...(o.extra || {}), ...fx })
     : o.kind === "image" ? api("send_image", { conv: o.c, data: o.data, ...fx }) : api("send_voice", { conv: o.c, data: o.data, dur: o.dur, ...fx }));
   sendQ[o.c] = p.then(() => {}, () => {}); return p; }
-async function outRun(o) { const d = await outGo(o); if (outResult(o, d)) await sentTrack(o, d.id); }
+// ⏱️ (28.11, kullanıcı: "10 saniyede gitmezse gönderilemedi işaretlensin, üzerinde tekrar gönder çıksın") — yalnız metin; resim / ses yüklemesi ayrı süreli
+const OUT_SURE_MS = 10_000; let outSureMs = OUT_SURE_MS;
+const outYavas = (o) => !!o.yavas && !o.mid && (o.status === "pending" || o.status === "unsure");
+function outSureKur(o) { if (o.kind !== "text") return; setTimeout(() => { if ((o.status === "pending" || o.status === "unsure") && !o.gone && !o.mid) { o.yavas = true; if (cur === o.c) renderChat(); } }, outSureMs); }
+async function outRun(o) { outSureKur(o); const d = await outGo(o); if (outResult(o, d)) await sentTrack(o, d.id); }
 // Gönderim isteğinin cevabı: ağ hatasında (cevap kayboldu – istek sunucuya ulaşmış olabilir) "belirsiz": soluk "kontrol ediliyor", sunucu kuyruğu / geçmiş sorulur
 const NET_ERR = /^(Bağlantı yok|Yanıt okunamadı)$/;
 function outResult(o, d) { if (!d.error) { if (clocks[o.c]) clockSet(o.c, null); return true; } // gönderdim: sohbet artık bende (kilit bende değil)
@@ -4226,7 +4232,17 @@ async function outCheck(o) { for (const ms of OUT_CHECK) { await new Promise((r)
     if (o.oid && o.status === "pending") { sentTrack(o, o.oid); return; }
     if (o.status === "sent") { outLater(o); return; } }
   if (o.status === "unsure" && !o.gone) { o.status = "failed"; o.err = "gönderilemedi (bağlantı)"; if (cur === o.c) renderChat(); } }
-function outRetry(lid) { const o = myOut.find((x) => x.lid === lid); if (!o || o.status !== "failed") return; o.gone = true; // eski kırmızı balon yerine yenisi (aynı içerik)
+async function outRetry(lid) { const o = myOut.find((x) => x.lid === lid); if (!o || o.vazgeciyor) return;
+  if (o.status !== "failed") { // ⏱️ 10 sn'de gitmedi ama sunucu henüz kapatmadı: önce eski kayıt kapanır (yalnız hiç alınmamışsa) — aynı mesaj iki kez gitmez
+    if (!outYavas(o)) return;
+    if (!o.oid) { toast("Sunucunun cevabı bekleniyor; birkaç saniye sonra yeniden basın", true); return; }
+    o.vazgeciyor = true; let r = null; try { r = await api("outbox_vazgec", { id: o.oid }); } catch (e) {} o.vazgeciyor = false;
+    if (o.status === "sent" || o.mid) { if (cur === o.c) renderChat(); return; } // bu arada gitti
+    const st = r && (r.ok ? "failed" : r.status);
+    if (st === "sent") { o.status = "sent"; if (cur === o.c) loadChat(); return; }
+    if (st !== "failed") { toast("Mesaj hâlâ gönderiliyor; birkaç saniye sonra yeniden basın", true); return; }
+    o.status = "failed"; o.err = (r && r.err) || "10 sn içinde gönderilemedi"; }
+  o.gone = true; // eski kırmızı balon yerine yenisi (aynı içerik)
   const n = outAdd(o.c, o.kind, o.body, o.q, o.extra); Object.assign(n, { prev: o.prev || null, data: o.data || null, dur: o.dur }); renderChat(true); outRun(n); }
 const outKind = (o) => (o.kind === "media" ? "voice" : o.kind);
 // ↩️ (26.11) geri alınan mesaj (k = withdraw) asıl türü (origK) ve yazısıyla (orig) eşleşir: yoksa kuyruk kopyası tam kart numarasıyla yeniden görünüyordu (Gölge her satıştan sonra kartı geri alır)
@@ -8596,11 +8612,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.208"></script>
-<script src="durum.js?v=2.1.208"></script>
-<script src="odaemoji.js?v=2.1.208"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.208"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.208"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.208"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.209"></script>
+<script src="durum.js?v=2.1.209"></script>
+<script src="odaemoji.js?v=2.1.209"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.209"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.209"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.209"></script><!-- </sugo-veri> -->
 </body>
 </html>
