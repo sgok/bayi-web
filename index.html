@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.207">
+<meta name="build" content="2.1.208">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.207">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.207">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.207">
+<link rel="manifest" href="manifest.json?v=2.1.208">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.208">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.208">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -796,6 +796,11 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .oysay { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13px; color: var(--muted); } .oysay .rk { padding: 2px 8px; border-radius: 8px; border: 1.5px solid; color: #fff; font-weight: 600; }
   .oysay .rk.k { border-color: #e5484d; background: #c9353a; } .oysay .rk.s { border-color: #e0a800; background: #c99400; } .oysay .rk.y { border-color: #1fa463; background: #17924f; }
   .oysay .rk.as { border-color: #f0b400; background: #d99a00; } .oysay .rk.kp { border-color: #3b82f6; background: #2563eb; } .oysay .rk.be { border-color: #1fa463; background: #17924f; }
+  .oyakim { display: flex; gap: 10px; align-items: center; min-height: 68px; box-sizing: border-box; margin: 0 0 8px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid #4a4a58; background: #2a2a34; color: #fff; font-size: 13px; line-height: 1.35; }
+  .oyakim .ik { font-size: 22px; } .oyakim b { font-size: 15px; display: block; } .oyakim small { color: rgba(255,255,255,.8); display: block; }
+  .oyakim.y { border-color: #1fa463; background: linear-gradient(135deg, #17924f, #0f6b3a); } .oyakim.s { border-color: #e0a800; background: linear-gradient(135deg, #c99400, #8f6a00); } .oyakim.k { border-color: #e5484d; background: linear-gradient(135deg, #c9353a, #8e2226); }
+  .oyakimn { margin: -4px 0 8px; font-size: 11px; color: var(--muted); }
+  .rkgec .rk.sy, .oysay .rk.sy { border-color: #6b6b78; background: #0b0b0f; color: #fff; }
   .asbar { display: flex; height: 8px; border-radius: 5px; overflow: hidden; background: #2a2a34; margin: 0 0 8px; } .asbar i { display: block; height: 100%; } .asbar .a { background: #f0b400; } .asbar .b { background: #1fa463; } .asbar .kp { background: #3b82f6; }
   .oyst { margin-top: 8px; font-size: 13px; color: var(--muted); }
   .oygec { margin: 10px 0 0; min-height: 60px; font-size: 13px; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; } /* 28.11: son 20 sonuç, satıra sarılır */ .oymsg { min-height: 40px; margin-top: 6px; font-size: 14px; line-height: 1.4; }
@@ -1037,7 +1042,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.207" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.208" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1046,7 +1051,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.207" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.208" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1109,7 +1114,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.207"></script>
+<script src="emoji.js?v=2.1.208"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -2291,11 +2296,11 @@ function oyHtml(k) { // iskelet: boyları sabit; değerler oyCiz'le dolar
   if (k === "kayit") return oyKyHtml();
   const ust = `<div class="oyust"><span>🪙 <b id="oyBak">–</b> <span class="s" id="oyTur"></span></span><span class="oyas" id="oyAs">bağlanıyor…</span></div>`;
   const chip = `<div class="oychip" id="oyChip">${Array(6).fill('<button type="button" disabled>–</button>').join("")}</div>`;
-  if (k === "roket") return `${ust}<div class="oyroran" id="oyOran">–</div>${chip}<div class="oyrk">${[1, 2].map((p) => `<div><b>${p === 1 ? "Sol" : "Sağ"}</b>
+  if (k === "roket") return `${ust}<div class="oyakim" id="oyAkim"></div><div class="oyakimn">Son 20 elin durumu · geçmiş sonuçlar bir sonraki eli belirlemez</div><div class="oyroran" id="oyOran">–</div>${chip}<div class="oyrk">${[1, 2].map((p) => `<div><b>${p === 1 ? "Sol" : "Sağ"}</b>
     <select id="oyOto${p}" onchange="oyOto[${p}]=this.value" aria-label="Otomatik çekilme"><option value="">Oto çekme: yok</option></select>
     <div class="s" id="oyRb${p}"></div><button type="button" class="go" id="oyRg${p}" onclick="oyRoket(${p})" disabled>Bahis yap</button></div>`).join("")}</div>
     <div class="oygec" id="oyGec"></div><div class="oymsg" id="oyMsg"></div>`;
-  return `${ust}${chip}<div class="oyal n${OY_ALAN[k].length}" id="oyAl">${OY_ALAN[k].map(([i, ad]) => `<button type="button" data-oyal="${i}" onclick="oyBas(${i})" disabled><span>${ad}</span><small data-c>–</small><small data-h>–</small><small class="oyben" data-b></small></button>`).join("")}</div>
+  return `${ust}<div class="oyakim" id="oyAkim"></div><div class="oyakimn">Son 20 elin durumu · geçmiş sonuçlar bir sonraki eli belirlemez</div>${chip}<div class="oyal n${OY_ALAN[k].length}" id="oyAl">${OY_ALAN[k].map(([i, ad]) => `<button type="button" data-oyal="${i}" onclick="oyBas(${i})" disabled><span>${ad}</span><small data-c>–</small><small data-h>–</small><small class="oyben" data-b></small></button>`).join("")}</div>
     <div class="oygec" id="oyGec"></div><div class="oymsg" id="oyMsg"></div>`; }
 function oySet(id, v, html) { const e = $(id); if (!e) return; if (html) { if (e.__h !== v) { e.__h = v; e.innerHTML = v; } } else if (e.textContent !== v) e.textContent = v; }
 function oyCiz() { const k = oySek, o = oyOz[k]; if (!o || !$("oyKok")) return;
@@ -2318,12 +2323,29 @@ function oyCiz() { const k = oySek, o = oyOz[k]; if (!o || !$("oyKok")) return;
       const m = (o.benim || {})[i]; b.querySelector("[data-b]").textContent = m ? "benim " + oySay1(m) : ""; b.disabled = !bet; b.classList.toggle("kaz", o.asama !== "BET" && kz.has(Number(i))); });
     const st = o.son_tur && (o.son_tur.bahis || o.son_tur.kazanc) ? `<div class="oyst">son turum: ${oySay1(o.son_tur.bahis || 0)} → ${oySay1(o.son_tur.kazanc || 0)}</div>` : "";
     oySet("oyGec", ((o.gecmis || []).length ? (k === "aslan" ? oyAsGec(o.gecmis.slice(0, 50)) : oyRuGec(o.gecmis.slice(0, 50))) : "") + st, true); }
+  oySet("oyAkim", oyAkim(k, o.gecmis || []), true); $("oyAkim") && ($("oyAkim").className = "oyakim " + (oyAkim.renk || ""));
   oySet("oyMsg", oyMsg); }
-// 🎡 (28.11, kullanıcı) Rulet son 50 (önce 20): kırmızı → kırmızı, siyah → sarı, 0 → yeşil (çerçeve + zemin, yazı beyaz) + kısa sayım
+// 🚦 (28.11, kullanıcı: "oyun şu an kırmızıda yani çok vermiyor, sarıda eh işte, yeşilde güzel gidiyor, son 20 eli baz alarak" · rulette sıfır, kaplanda beraberlik
+//   "veren zamanı") Son 20 elin DURUMU. Geçmiş veride sınandı (1063 roket turu): durum bir sonraki eli öngörmüyor → kutunun altında bu açıkça yazar.
+function oyAkim(k, g) { const n = g.slice(0, 20).map(Number).filter(Number.isFinite), N = n.length; oyAkim.renk = "";
+  if (N < 10) return `<span class="ik">⏳</span><span><b>Durum hesaplanıyor</b><small>en az 10 el gerekli (${N})</small></span>`;
+  const kutu = (renk, ik, bas, alt) => { oyAkim.renk = renk; return `<span class="ik">${ik}</span><span><b>${bas}</b><small>${alt}</small></span>`; };
+  if (k === "roket") { const p = n.filter((v) => v >= 2).length, b = n.filter((v) => v >= 5).length, en = Math.max(...n);
+    const alt = `son ${N} elin ${p}'i 2.00 üstü · ${b}'i 5.00 üstü · en yüksek ×${en.toFixed(2)}`;
+    return p >= 12 ? kutu("y", "🟢", "Güzel gidiyor — veriyor", alt) : p >= 8 ? kutu("s", "🟡", "Eh işte — ortalama", alt) : kutu("k", "🔴", "Az veriyor — soğuk dönem", alt); }
+  const hedef = k === "aslan" ? 2 : 0, ad = k === "aslan" ? "beraberlik" : "sıfır", say = n.filter((v) => v === hedef).length, once = n.indexOf(hedef),
+    tumOnce = g.map(Number).indexOf(hedef), ort = k === "aslan" ? 23 : 37;
+  const ne = tumOnce < 0 ? `son ${g.length} elde ${ad} yok` : tumOnce === 0 ? `son el ${ad}` : `son ${ad} ${tumOnce} el önce`;
+  const alt = `son ${N} elde ${say} ${ad} · ${ne} · ortalama ${ort} elde 1`;
+  let ek = ""; if (k === "aslan") { const a = n.filter((v) => v === 3).length, kp = n.filter((v) => v === 1).length; ek = a > kp + 3 ? " · 🦁 önde" : kp > a + 3 ? " · 🐯 önde" : ""; }
+  else { const kr = n.filter((v) => OY_KIRMIZI.has(v)).length, sy = n.filter((v) => v > 0 && !OY_KIRMIZI.has(v)).length; ek = kr > sy + 3 ? " · kırmızı önde" : sy > kr + 3 ? " · siyah önde" : ""; }
+  return say >= 2 ? kutu("y", "🟢", `${ad[0].toLocaleUpperCase("tr")}${ad.slice(1)} veren zaman${ek}`, alt) : say === 1 ? kutu("s", "🟡", `${ad[0].toLocaleUpperCase("tr")}${ad.slice(1)} ara ara geliyor${ek}`, alt)
+    : kutu("k", "🔴", `${ad[0].toLocaleUpperCase("tr")}${ad.slice(1)} vermiyor${ek}`, alt); }
+// 🎡 (28.11, kullanıcı) Rulet son 50 (önce 20): kırmızı → kırmızı, siyah → siyah (önce sarıydı; kullanıcı düzeltti), 0 → yeşil (çerçeve + zemin, yazı beyaz) + kısa sayım
 const OY_KIRMIZI = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
 function oyRuGec(g) { const n = g.map(Number), say = (f) => n.filter(f).length;
-  return `<div class="oysay"><span class="rk k">${say((v) => OY_KIRMIZI.has(v))} kırmızı</span><span class="rk s">${say((v) => v > 0 && !OY_KIRMIZI.has(v))} siyah</span><span class="rk y">${say((v) => v === 0)} sıfır</span><span>${say((v) => v > 0 && v % 2 === 1)} tek · ${say((v) => v > 0 && v % 2 === 0)} çift</span></div>`
-    + `<div class="rkgec ru">${n.map((v) => `<span class="rk ${v === 0 ? "y" : OY_KIRMIZI.has(v) ? "k" : "s"}">${v}</span>`).join("")}</div>`; }
+  return `<div class="oysay"><span class="rk k">${say((v) => OY_KIRMIZI.has(v))} kırmızı</span><span class="rk sy">${say((v) => v > 0 && !OY_KIRMIZI.has(v))} siyah</span><span class="rk y">${say((v) => v === 0)} sıfır</span><span>${say((v) => v > 0 && v % 2 === 1)} tek · ${say((v) => v > 0 && v % 2 === 0)} çift</span></div>`
+    + `<div class="rkgec ru">${n.map((v) => `<span class="rk ${v === 0 ? "y" : OY_KIRMIZI.has(v) ? "k" : "sy"}">${v}</span>`).join("")}</div>`; }
 // 🦁 (28.11, kullanıcı: "aslan kaplanda güzel bi şeyler yap") son 50 rozet + oran çubuğu + şimdiki seri
 function oyAsGec(g) { const n = g.map(Number), say = (v) => n.filter((x) => x === v).length, a = say(3), kp = say(1), b = say(2), top = n.length || 1;
   let seri = 0; while (seri < n.length && n[seri] === n[0]) seri++;
@@ -8574,11 +8596,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.207"></script>
-<script src="durum.js?v=2.1.207"></script>
-<script src="odaemoji.js?v=2.1.207"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.207"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.207"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.207"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.208"></script>
+<script src="durum.js?v=2.1.208"></script>
+<script src="odaemoji.js?v=2.1.208"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.208"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.208"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.208"></script><!-- </sugo-veri> -->
 </body>
 </html>
