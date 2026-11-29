@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.216">
+<meta name="build" content="2.1.217">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.216">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.216">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.216">
+<link rel="manifest" href="manifest.json?v=2.1.217">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.217">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.217">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1042,7 +1042,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.216" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.217" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1051,7 +1051,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.216" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.217" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1114,7 +1114,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.216"></script>
+<script src="emoji.js?v=2.1.217"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -2260,10 +2260,11 @@ async function oyunPage() { if (!me || !isSahip() || !(oyAyD && oyAyD.acik)) ret
     <div class="seg oysek" role="tablist">${Object.keys(OY_AD).map((k) => `<button type="button" role="tab" data-oysek="${k}" aria-selected="${k === oySek}"${k === oySek ? ' class="on"' : ""} onclick="oySekSec('${k}')">${OY_AD[k]}</button>`).join("")}</div>
     <div id="oyKok">${oyHtml(oySek)}</div>`); oyHesapCiz(); }
 // 🔢 (28.11, kullanıcı: "her girişte şifre istemesin bir kere girdik mi 10 dakika şifre yok") PIN'den sonraki 10 dk Oyunlar'a yeniden girişte PIN sorulmaz
-//   (bilet bu sekmede saklanır; sunucu bileti son kullanımdan 15 dk sonra / sunucu yeniden başlayınca düşürür → o zaman PIN yine sorulur).
-const OY_BILET_SS = "bw_oyb", OY_BILET_MS = 10 * 60_000;
-function oyBiletOku() { try { const v = JSON.parse(sessionStorage.getItem(OY_BILET_SS) || "null"); if (v && typeof v.b === "string" && Date.now() - v.at < OY_BILET_MS && Date.now() >= v.at) return v.b; sessionStorage.removeItem(OY_BILET_SS); } catch (e) {} return null; }
-function oyBiletYaz(b) { try { if (b) sessionStorage.setItem(OY_BILET_SS, JSON.stringify({ b, at: Date.now() })); else sessionStorage.removeItem(OY_BILET_SS); } catch (e) {} }
+//   🔐 (29.11, kullanıcı: "ortasındayken pin istemesin bir kere girdiysek") 10 dk artık SON KULLANIMDAN sayılır (oynarken her 30 sn tazelenir) ve bilet
+//   bu cihazda kalır (uygulama arkada kapansa da); sunucu bileti kalıcı saklar (0377), yayın / yeniden başlama PIN sordurmaz. Çıkışta silinir.
+const OY_BILET_SS = "bw_oyb", OY_BILET_MS = 10 * 60_000; let oyBiletTaze = 0;
+function oyBiletOku() { try { const v = JSON.parse(localStorage.getItem(OY_BILET_SS) || "null"); if (v && typeof v.b === "string" && Date.now() - v.at < OY_BILET_MS && Date.now() >= v.at && v.t === tok) return v.b; localStorage.removeItem(OY_BILET_SS); } catch (e) {} return null; }
+function oyBiletYaz(b) { oyBiletTaze = Date.now(); try { if (b) localStorage.setItem(OY_BILET_SS, JSON.stringify({ b, at: Date.now(), t: tok })); else localStorage.removeItem(OY_BILET_SS); } catch (e) {} }
 function oyunDolur() { if (oyBilet) { oyYokla(); return; } if (oyPinAcik) return; oyPinAcik = true;
   askPin("Oyunlar", true).then(async (pin) => { oyPinAcik = false; if (!oyTop()) return; if (!pin) { setClose(); return; }
     let r = null; try { r = await api("oyun_ac", { pin }); } catch (e) { r = { error: "Bağlantı yok" }; }
@@ -2296,6 +2297,7 @@ async function oyYokla() { clearTimeout(oyT); oyT = null; if (!oyTop() || !oyBil
   if (oyAk && oyAk.oyun !== k) oyAkisKapat(); if (r && r.akis && !document.hidden && k === oySek) oyAkisAc(k); if (document.hidden) oyAkisKapat();
   if (!oyTop()) return;
   if (r && r.kod === "bilet") { oyBilet = null; oyBiletYaz(null); oyunDolur(); return; }
+  if (r && r.ozet && oyBilet && Date.now() - oyBiletTaze > 30_000) oyBiletYaz(oyBilet); // 🔐 oynarken 10 dk sayacı tazelenir
   if (r && r.kod === "kapali") { toast("Oyunlar kapalı", true); setClose(); return; }
   if (r && r.ozet && oyMsg === "⏳ hesap değişiyor…" && oyAyD && r.ozet.hesap === oyAyD.hesap && r.ozet.baglanti === "acik") oyMsg = ""; // servis yeni hesapla bağlandı (≤ 20 sn)
   const canli = oyAkisCanli(k);
@@ -8684,11 +8686,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.216"></script>
-<script src="durum.js?v=2.1.216"></script>
-<script src="odaemoji.js?v=2.1.216"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.216"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.216"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.216"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.217"></script>
+<script src="durum.js?v=2.1.217"></script>
+<script src="odaemoji.js?v=2.1.217"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.217"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.217"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.217"></script><!-- </sugo-veri> -->
 </body>
 </html>
