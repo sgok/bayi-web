@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.215">
+<meta name="build" content="2.1.216">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.215">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.215">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.215">
+<link rel="manifest" href="manifest.json?v=2.1.216">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.216">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.216">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -949,7 +949,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .sdtel { margin-top: 8px; } .sdtel .sdr { align-items: flex-start; } .sdne { display: block; font-size: 13px; opacity: .75; margin-top: 2px; }
   .lsw { flex: none; width: 46px; height: 28px; border-radius: 14px; background: #52525b; position: relative; transition: background .2s; } .lsw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left .2s; }
   .lsw.on { background: #22c55e; } .lsw.on::after { left: 21px; }
-  #liteRow, #lite2Row, #skSw, #waSw, #bwgSw, #oySw { padding-left: 16px; padding-right: 16px; box-sizing: border-box; }  .swrow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 6px 0; background: transparent; border: 0; border-radius: 0; text-align: left; color: inherit; font: inherit; } .swrow .st { flex: 1; min-width: 0; } .swrow .st small { display: block; color: var(--muted); font-size: 12.5px; } /* ortak ANAHTAR satırı: swHtml / swAyar (.lsw görünümü) */ .swrow.sw-ic { width: auto; flex: none; gap: 6px; padding: 0; } .swrow.sw-ic .st { flex: none; font-size: 13px; color: var(--muted); white-space: nowrap; } /* satır içi varyant (swHtml 6. parametre): kısa yazı + anahtar, kartın kendi satırında sağda */
+  #liteRow, #lite2Row, #skSw, #waSw, #bwgSw, #oySw, #ucSw { padding-left: 16px; padding-right: 16px; box-sizing: border-box; }  .swrow { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 6px 0; background: transparent; border: 0; border-radius: 0; text-align: left; color: inherit; font: inherit; } .swrow .st { flex: 1; min-width: 0; } .swrow .st small { display: block; color: var(--muted); font-size: 12.5px; } /* ortak ANAHTAR satırı: swHtml / swAyar (.lsw görünümü) */ .swrow.sw-ic { width: auto; flex: none; gap: 6px; padding: 0; } .swrow.sw-ic .st { flex: none; font-size: 13px; color: var(--muted); white-space: nowrap; } /* satır içi varyant (swHtml 6. parametre): kısa yazı + anahtar, kartın kendi satırında sağda */
   /* 🔐 W32 İzinler ekranı: sekme çipleri 40 px (yatay kayar), satır = metin + 2 rol anahtarı + sahip (390 px'te sığar: 1fr 54 54 36) */
   .izsek { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -2px 8px; padding: 0 2px; } .izsek::-webkit-scrollbar { display: none; }
   .izsek button { flex: none; height: 40px; padding: 0 12px; border-radius: 20px; font-size: 13px; white-space: nowrap; } .izsek button.on { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 700; }
@@ -1042,7 +1042,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.215" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.216" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1051,7 +1051,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.215" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.216" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1114,7 +1114,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.215"></script>
+<script src="emoji.js?v=2.1.216"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -2212,7 +2212,26 @@ function oyAyHtml() { if (oyAyD === null) oyAyD = oyAyOku(); const d = oyAyD, al
     + (d && d.acik && oySahipMi() ? `<div class="grid" style="margin-top:8px">${ogKartHtml()}</div>` : ""); } // menuHtml'deki row() ile aynı biçim (o yerel)
 let oyAySon = ""; function oyAyCiz() { const k = $("oyAyK"); if (!k) return; if (!isSahip()) { k.innerHTML = ""; return; } const h = oyAyHtml(); if (oyAySon !== h || k.innerHTML === "") { oyAySon = h; k.innerHTML = h; } if (ogAcikMi() && !ogD) ogYukle(); }
 // ✨ (29.11, kullanıcı: "Ayarlarda oyunlar içinde olsun hepsi oyun switchi de oyun geliri de ve oyunlar kısmıda. dışarıda hiç bir şey görünmesin. adı da … Özellikler olsun")
-function ozPage() { if (!me || !isSahip()) return; sheet("ozel", `<h3>✨ Özellikler</h3><div id="oyAyK">${oyAyHtml()}</div>`); ogYukle(); }
+function ozPage() { if (!me || !isSahip()) return; sheet("ozel", `<h3>✨ Özellikler</h3><div id="oyAyK">${oyAyHtml()}</div><div id="ucAyK" style="margin-top:8px">${ucAyHtml()}</div>`); ogYukle(); ucAyYukle(); }
+// 🪙 (29.11) Üstteki coin alanı anahtarı. Kullanıcı (aynen): "web bayide üstte yazan coins kısmı için ayarlara bir switch koy açınca orada sadece 960K yazsın
+// başka bişey yazmasın kapalıysa şuanki gibi normal coins miktarını göstersin". Sunucu ayarı (settings.ust_coin, me.ust_coin_sabit): herkeste aynı; yalnız
+// yönetici değiştirir. YALNIZ GÖRÜNTÜ: Coins sekmesi, stok, Gölge, muhasebe gerçek miktarla sürer. Kapalı (varsayılan) = bugünkü görünüm aynen.
+const UST_COIN_METIN = "960K", UCAY_METIN = "Açıkken üstteki coin alanında herkes yalnız \"960K\" görür. Coins sekmesi ve hesaplar gerçek miktarla sürer.";
+let ucAyBusy = false;
+function ustSabit() { return !!(me && me.ust_coin_sabit === true); }
+function hStockYaz(n) { const e = $("hStock"); if (e) e.textContent = ustSabit() ? UST_COIN_METIN : nf(n); }
+function ustCoinCiz() { const e = $("hStock"); if (!e || !can("coins")) return; if (ustSabit()) { e.textContent = UST_COIN_METIN; e.style.color = ""; return; }
+  if (coinData && coinData.stock != null) { e.textContent = nf(coinData.stock); e.style.color = coinData.low_coin > 0 && coinData.stock < coinData.low_coin ? "#f87171" : ""; } else if (e.textContent === UST_COIN_METIN) e.textContent = "…"; }
+function ucAyHtml() { const alt = (yedekMod ? "🛟 yedekte değiştirilemez · " : "") + UCAY_METIN;
+  return swPasif(swHtml("ucSw", "🪙 Üstte yalnız 960K", esc(alt), ustSabit(), "ucAyTik()"), ucAyBusy || yedekMod, ucAyBusy ? 'aria-busy="true"' : ""); }
+let ucAySon = ""; function ucAyCiz() { const k = $("ucAyK"); if (!k) return; if (!isSahip()) { k.innerHTML = ""; return; } const h = ucAyHtml(); if (ucAySon !== h || k.innerHTML === "") { ucAySon = h; k.innerHTML = h; } }
+function ucAyUygula(acik) { if (!me) return; if (me.ust_coin_sabit !== acik) { me.ust_coin_sabit = acik; meSakla(me); } ustCoinCiz(); }
+async function ucAyYukle() { if (!isSahip()) return; let r = null; try { r = await api("ust_coin_ayar", {}); } catch (e) { r = null; } if (ucAyBusy) return; if (r && typeof r.acik === "boolean") ucAyUygula(r.acik); ucAyCiz(); }
+async function ucAyTik() { if (ucAyBusy || yedekMod || !isSahip()) return; const yeni = !ustSabit();
+  ucAyBusy = true; let ok = false; try { ok = await onayKart({ baslik: yeni ? "Üstte yalnız 960K yazsın mı?" : "Üstte gerçek coin miktarı görünsün mü?", metin: yeni ? "Tüm ekranlarda üstteki coin alanı yalnız \"960K\" yazar. Coins sekmesi, stok, Gölge ve muhasebe gerçek miktarla çalışmaya devam eder." : "Üstteki coin alanı yeniden gerçek bakiyeyi gösterir.", onay: yeni ? "Evet, 960K" : "Evet, gerçek miktar", vazgec: "Vazgeç" }); } finally { ucAyBusy = false; }
+  if (!ok || !isSahip()) return; ucAyBusy = true; ucAyCiz(); let r = null;
+  try { r = await api("ust_coin_ayar", { acik: yeni }); } catch (e) { r = { error: "Bağlantı yok" }; } finally { ucAyBusy = false; }
+  if (r && typeof r.acik === "boolean" && !r.error) { ucAyUygula(r.acik); toast(r.acik ? "🪙 Üstte yalnız 960K" : "✅ Üstte gerçek coin miktarı"); } else toast("⚠️ " + ((r && r.error) || "Kaydedilemedi")); ucAyCiz(); }
 async function oyAyYukle() { if (!isSahip()) return; let r = null; try { r = await api("oyun_ayar", {}); } catch (e) { r = null; } if (oyAyBusy) return; if (r && r.ayar) oyAyYaz(r.ayar); oyAyCiz(); }
 async function oyAyKaydet(deg, basari) { let r = null; try { r = await api("oyun_ayar", deg); } catch (e) { r = { error: "Bağlantı yok" }; }
   if (r && r.ayar) { oyAyYaz(r.ayar); oyAyCiz(); toast(basari(r.ayar)); return true; }
@@ -4588,7 +4607,7 @@ let coinLimit = 40, coinData = null;
 const OST = { open: ["⏳", "ödeme eşleşmedi", "#fbbf24"], complete: ["✅", "ödendi", "#4ade80"], short: ["⚠️", "eksik ödeme", "#f87171"], over: ["➕", "fazla ödeme", "#38bdf8"], recalled: ["↩️", "geri çekildi", "#94a3b8"] };
 async function loadCoins(more) { if (!can("coins")) return; if (more) coinLimit += 40;
   const d = await api("coins_overview", { limit: coinLimit }); const c = d.report && d.report.coins; if (!c) return; coinData = c;
-  if (c.stock != null) $("hStock").textContent = nf(c.stock);
+  if (c.stock != null) hStockYaz(c.stock);
   renderCoins(); if (coinSub === "io" && curTab === "coin") ioFresh(); } // gizliyken de çizilir: sekme açılınca hazır (yer tutucu / eski hâl yerine) · ↕️ açıksa yeni hareketler de
 // 🪙⏳ (27.11) Coin bekleyen ödemeler — kullanıcı (kesin kural): "para geldiyse … o coinsi göndersin". Gölge'nin eşlediği, banka bildirimi gelmiş, coin'i henüz gitmemiş ödemeler.
 // Sunucu: bayi-web oto_golge_coin_bekleyen { saat: 48 } → { saat, bekleyen: [{ bank_event_id, at, tutar, kart_son4, conv, neden, neden_tr, deneme, karar_id }] }. Yalnız ajans sahibi; perm gelirse hiç gösterilmez. Okuma: yedekte de çalışır.
@@ -4699,7 +4718,7 @@ function ogAyCiz() { const e = $("ogListe"); if (e) e.innerHTML = ogListeHtml();
 function ogAyGit(d) { const buAy = bakuGun().slice(0, 7), y = ogAyKay(ogAy || buAy, d); if (y > buAy) return; ogAy = y; ogAyCiz(); ogAyYukle(y); }
 function ogAc() { ogAy = bakuGun().slice(0, 7); openModal(`<h3>🎮 Oyun geliri · aylık</h3><div id="ogListe">${ogListeHtml()}</div>`); ogAyYukle(ogAy, true); }
 function renderCoins() { const c = coinData; if (!c) return; const td = c.today || {}, wk = c.week || {}, du = c.dm_unpaid || {}, db = c.debt || {}, low = c.stock != null && c.low_coin > 0 && c.stock < c.low_coin;
-  if ($("hStock")) $("hStock").style.color = low ? "#f87171" : "";
+  if ($("hStock")) $("hStock").style.color = low && !ustSabit() ? "#f87171" : ""; // 🪙 "960K" açıkken düşük bakiye rengi de görünmez
   $("coinBody").innerHTML = `${low ? `<div class="card" style="border-color:#ef4444;background:rgba(239,68,68,.12)">🔻 <b>Coin bakiyesi düşük:</b> ${nf(c.stock)} · eşik ${nf(c.low_coin)}. Coin alın.</div>` : ""}<div class="grid"><div class="card" style="grid-column:1/-1;border-color:#f59e0b"><div class="k"><span class="gc"></span> Coin bakiyemiz (bayi paneli)</div><div class="v" style="font-size:28px;color:#fbbf24">${c.stock != null ? nf(c.stock) : "—"}</div><div class="s">${c.stock_at ? "son okuma " + rel(Date.parse(c.stock_at)) : ""}${c.stock != null ? " · ≈ " + azn(Math.round(c.stock / 1000 * 100) / 100) + " değerinde (1000 coin = 1 ₼)" : ""}</div>${c.recall && c.recall.pending_n > 0 ? `<div class="s rcsum">↩️ İade bekleyen: <b>${nf(c.recall.pending_coins)} coin</b> (${c.recall.pending_n} sipariş)</div>` : ""}</div>
       <div class="card"><div class="k">📅 Bugün gönderilen</div><div class="v">${nf(td.coins)}</div><div class="s">${td.n || 0} satış · ${azn(td.azn || 0)}</div></div>
       <div class="card"><div class="k">🗓️ Son 7 gün</div><div class="v">${nf(wk.coins)}</div><div class="s">${wk.n || 0} satış · ${azn(wk.azn || 0)}</div></div>
@@ -7468,7 +7487,7 @@ function applyPerms() {
   try { apCiz(); } catch (e) {} try { if ($("odaBody") && $("odaBody").innerHTML && odaChOk.son !== odaChOk()) { odaChOk.son = odaChOk(); odaDraw(); } } catch (e) {} // ✔ başvuru düğmeleri / 💬 oda sohbeti izni sayfa yenilemeden
   if ($("coinBtn")) $("coinBtn").hidden = $("coinBtn").hidden || !can("coin");
   if (!canSee("elmas_gor") && $("dmStrip")) setDmStrip(""); if (!can("ajans") && $("apStrip")) setApStrip(""); if (!(me && me.yon)) { if (kkSorular.length) kkSorular = []; kkCiz(); } /* 🃏 yalnız yönetici */
-  if (!can("coins") && $("hStock")) { $("hStock").textContent = ""; const g = document.querySelector("#hTitle .gc"); if (g) g.hidden = true; }
+  if (!can("coins") && $("hStock")) { $("hStock").textContent = ""; const g = document.querySelector("#hTitle .gc"); if (g) g.hidden = true; } else ustCoinCiz(); // 🪙 önbellekteki kimlikle ilk çizimde (sonradan atlamasın)
   try { renderTpls(); } catch (e) {} try { renderChTags(); } catch (e) {} try { walletDraw(); } catch (e) {} // 💎 başlıktaki elmas: sahip + yetkili
   try { dkUygula(); } catch (e) {} // 📎 dekont şeridi (me.dekont)
   try { rolUygula(); } catch (e) {} // 🔐 yönetici verisi: rol değilse sil / çizme
@@ -8104,7 +8123,7 @@ async function coinSend(again, force) { if (!cn || !cn.chk) return; const html0 
   cn = null; }
 
 // ⚡ 13.11: kesin gönderimde bakiye ve liste hemen (sunucu panelden okuyup sinyal gönderir; 3 sn sonra yedek okuma)
-function coinIyimser(k, c, name, oid) { try { if (coinData) { if (coinData.stock != null) { coinData.stock -= c; $("hStock").textContent = nf(coinData.stock); }
+function coinIyimser(k, c, name, oid) { try { if (coinData) { if (coinData.stock != null) { coinData.stock -= c; hStockYaz(coinData.stock); }
     if (!(coinData.orders || []).some((o) => oid && String(o.order_id) === String(oid))) { coinData.orders = [{ order_id: oid || "iyimser-" + Date.now(), buyer_uid: k.uid, buyer_name: name, coins: c, recalled_coins: 0, status: "open", expected_azn: k.azn ?? c / 1000, ordered_at: new Date().toISOString(), by: (me && me.name) || "", _iyimser: true }, ...(coinData.orders || [])]; coinData.total = (coinData.total || 0) + 1; }
     renderCoins(); } } catch (e) {} clearTimeout(coinT); coinT = setTimeout(() => { coinPollAt = Date.now(); loadCoins(); }, 3000); }
 
@@ -8344,7 +8363,7 @@ function connectRt(cfg) { cfg = cfg || rtConf(me) || rtCfg; if (!cfg) return; if
 }
 // Gelen yayının işlenmesi (iki düzende ortak; bugünkü connectRt'nin içinden aynen taşındı)
 function rtOlay(ev, pl) {
-    if (ev === "coins") { if (pl.stock != null && can("coins")) { $("hStock").textContent = nf(pl.stock); if (coinData) coinData.stock = pl.stock; } clearTimeout(coinT); coinT = setTimeout(() => { coinPollAt = Date.now(); loadCoins(); }, 300); cbYukle(false); return; } // 🪙 13.11: panel okundu (yeni satış / bakiye / geri çağırma): üst bakiye hemen, liste kısa gecikmeyle
+    if (ev === "coins") { if (pl.stock != null && can("coins")) { hStockYaz(pl.stock); if (coinData) coinData.stock = pl.stock; } clearTimeout(coinT); coinT = setTimeout(() => { coinPollAt = Date.now(); loadCoins(); }, 300); cbYukle(false); return; } // 🪙 13.11: panel okundu (yeni satış / bakiye / geri çağırma): üst bakiye hemen, liste kısa gecikmeyle
     if (ev === "wallet") { const w = pl.wallet || pl; if (walletOk() && (w.coin != null || w.diamond != null)) walletSet({ coin: w.coin, diamond: w.diamond, at: new Date().toISOString() }); else if (walletOk()) loadWallet(); /* 🔐 sinyal artık bakiye taşımaz: yönetici okur */ if (cur) idLive(); return; } // 💎 bayi hesabının elması / coini değişti
     if (ev === "selcuk_mola") { if (isSahip()) smSet(Number(pl && pl.until) || 0); return; } // 📱 Selçuk mola başka cihazdan başlatıldı / bitti
     if (ev === "link") { if (pl.need_login) { STAT.needLogin = Date.now(); statLine(); } else if ("mode" in pl || "need_login" in pl) { STAT.needLogin = 0; statLine(); } if ("pauseUntil" in pl) { const pu = Number(pl.pauseUntil) || 0; if (pu !== pauseUntil) { pauseShow(pu); if (pu > Date.now()) toast(`📱 ${pl.pauseBy ? pl.pauseBy + " " : ""}Sugo uygulamasını açtı — sunucu bekliyor`); } } return; } // başka ekran Sugo uygulaması beklemesini başlattı/bitirdi
@@ -8361,6 +8380,7 @@ function rtOlay(ev, pl) {
     if (ev === "mola") { molaYukle(pl && pl.at); return; } // ☕ mola durumu değişti (içerik taşımaz): mola_durum yeniden okunur
     if (ev === "pausereq") { onPauseReq(pl); return; } // 📨 Sugo uygulaması onay isteği (yeni / onaylandı / reddedildi / süresi doldu)
     if (ev === "pcards") { loadCards(); if ($("ocBody") && ocEdit === null && !ocBulk) ocLoad(); return; } // kartlar değişti (tablet / ajans sahibi)
+    if (ev === "ust_coin") { if (me) { me.ust_coin_sabit = !!(pl && pl.acik === true); meSakla(me); } ustCoinCiz(); ucAyCiz(); return; } // 🪙 yönetici "960K" anahtarını değiştirdi (yalnız açık/kapalı gelir)
     if (ev === "perms") { permsRefresh(); return; } // yönetici tabletten rol / izin / erişim değiştirdi
     if (ev === "cmutes") { const m = pl.cmutes; if (m) { setCmutes(m); sortInbox(); renderInbox(); } return; }
     if (ev === "alias") { if (pl && pl.alias) { setAliases(pl.alias); aliasShow(); } return; } // 🏷️ başka ekrandan takma ad
@@ -8664,11 +8684,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.215"></script>
-<script src="durum.js?v=2.1.215"></script>
-<script src="odaemoji.js?v=2.1.215"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.215"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.215"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.215"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.216"></script>
+<script src="durum.js?v=2.1.216"></script>
+<script src="odaemoji.js?v=2.1.216"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.216"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.216"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.216"></script><!-- </sugo-veri> -->
 </body>
 </html>
