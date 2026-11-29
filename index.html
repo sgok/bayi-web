@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.222">
+<meta name="build" content="2.1.223">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.222">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.222">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.222">
+<link rel="manifest" href="manifest.json?v=2.1.223">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.223">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.223">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -426,7 +426,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .otg { display: grid; grid-template-rows: 36px 40px; gap: 6px; height: 82px; padding: 0 10px 8px; } .otg .otgt { min-width: 0; font-size: 13px; line-height: 18px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; align-self: center; }
   .otg .otgb { display: flex; gap: 8px; justify-content: flex-end; min-width: 0; overflow-x: auto; } .otg button { flex: none; height: 40px; padding: 0 12px; font-size: 14px; white-space: nowrap; } .otg .otgk { font-variant-numeric: tabular-nums; } .otg.uyari .otgt { color: var(--warn); }
   /* 🔊 W21 oda sesi: sabit yükseklikli şerit (durum metni değişince kayma olmaz) */
-  #odaSecs { padding: 0 10px 4px; } .osecw:empty { display: none; } #odaYazi[hidden], #odaOku[hidden] { display: none; } .yzw { margin-top: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+  #odaSecs { padding: 0 10px 4px; } .osecw:empty { display: none; } #odaYazi[hidden], #odaOku[hidden], #odaSira[hidden] { display: none; } .yzw { margin-top: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
   .yzh { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 12px; background: transparent; border: 0; color: var(--text); font-size: 15px; font-weight: 600; text-align: left; } .yzh .s { flex: 1; font-weight: 400; } .yzh .yzo { transition: transform .15s; } .yzh[aria-expanded="true"] .yzo { transform: rotate(180deg); }
   .yzb { padding: 0 10px 10px; } .yzb[hidden] { display: none; } .yzu { display: flex; gap: 8px; margin-bottom: 8px; } .yzu select { flex: none; min-height: 44px; font-size: 15px; max-width: 46%; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); padding: 0 6px; } .yzu input { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 16px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
   .yzk { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 8px; padding-bottom: 2px; } .yzk[hidden] { display: none; } .yzd { min-height: 20px; } .yzd:empty { display: none; }
@@ -439,6 +439,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .ouh { flex: 1 1 auto; min-width: 0; min-height: 56px; padding: 6px 12px; display: block; background: transparent; border: 0; border-radius: 0; color: var(--text); text-align: left; } #odaSecs .ouh { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; } .out, .ouy { display: block; text-align: left; } .out { font-size: 15px; font-weight: 600; } .ouy { font-size: 12px; line-height: 16px; } .oub { color: var(--warn); font-weight: 600; }
   .ouri { flex: none; min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); font-size: 15px; } .ouri:disabled { opacity: .6; } .ouhr .yzo { flex: none; transition: transform .15s; } .ouh[aria-expanded="true"] ~ .yzo { transform: rotate(180deg); }
   .oknr { justify-content: space-between; } .okna { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; } .oknb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .oknk { white-space: nowrap; } .oknn { margin: 2px 0 6px; color: var(--warn); } /* 🗣️ OK1 */
+  .sscn { flex: none; font-size: 13px; font-weight: 700; } .sscn.k { color: #ec4899; } .sscn.e { color: #3b82f6; } .sub.sswrap { flex-wrap: wrap; overflow: visible; padding-left: 0; padding-right: 0; } .ssbiz { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); font-size: 12px; } /* 🏆 Sugo en çokları */
   .oub2 { padding: 0 10px 10px; } .ousek { margin-bottom: 6px; } .ouk { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 4px 2px; background: transparent; border: 0; border-radius: 0; border-top: 1px solid var(--line); color: var(--text); text-align: left; font-size: 14px; } .ouk .av { width: 34px; height: 34px; font-size: 13px; }
   .oun { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ousn { flex: none; width: 24px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; } .oup { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; } .oum { flex: none; font-size: 11px; color: var(--brand3); border: 1px solid var(--line); border-radius: 8px; padding: 0 5px; }
   .ouh2 { margin-top: 6px; font-weight: 600; font-size: 14px; } .ouyl { max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; } .ouboş, .ouft { padding: 8px 2px 0; } .ocpk .ocln { color: var(--warn); }
@@ -1048,7 +1049,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.222" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.223" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1057,7 +1058,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.222" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.223" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1074,7 +1075,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   <div class="pane" id="p-card"><div id="cardBody"></div></div>
   <div class="pane" id="p-coin"><div id="coinBody"></div></div>
   <div class="pane" id="p-aj"><div id="ajBody"></div><div id="nkBody" hidden></div></div>
-  <div class="pane" id="p-oda"><div id="odaOkuUy" hidden></div><div id="odaSes"></div><div id="odaVid"></div><div id="odaBody"></div><div id="odaSecs"><div id="odaYazi" hidden></div><div id="odaOku" hidden></div><div id="odaKon" hidden></div></div></div>
+  <div class="pane" id="p-oda"><div id="odaOkuUy" hidden></div><div id="odaSes"></div><div id="odaVid"></div><div id="odaBody"></div><div id="odaSecs"><div id="odaYazi" hidden></div><div id="odaOku" hidden></div><div id="odaSira" hidden></div><div id="odaKon" hidden></div></div></div>
   <div class="pane" id="p-durum"><div id="durumBody"></div></div>
   <nav class="bn"><button data-p="msg" class="on" onclick="tab('msg')"><b>💬</b>Sohbetler<i id="nMsg" hidden></i></button><button data-p="dm" onclick="tab('dm')"><b>💎</b>Elmas<i id="nDm" hidden></i></button><button data-p="card" onclick="tab('card')"><b>💳</b>Kartlar</button><button data-p="durum" class="bnc" onclick="tab('durum')" aria-label="Durumlar"><b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 15-4.5-4.5L6 21"/></svg></b>Durum</button><button data-p="oda" onclick="tab('oda')"><b>🎙️</b>Oda</button><button data-p="coin" onclick="tab('coin')"><b><span class="gc"></span></b>Coins<i id="nCoin" hidden></i></button><button data-p="aj" onclick="tab('aj')"><b>🏢</b>Ajans</button><div class="infol"></div></nav>
 </section>
@@ -1121,7 +1122,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.222"></script>
+<script src="emoji.js?v=2.1.223"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -1155,7 +1156,7 @@ const VPS_YAVAS_OKU = YOL_TOLERANS ? { moments_feed: 27_000, moments_user: 17_00
 // hiç gitmedi: yeniden başlatma; vps/caddy/Caddyfile:13, 272). kapali / 404 / 413 kalıcıdır: yeniden denenmez, hemen sıradaki yol.
 const vpsGecici = (r) => !!r && ((r.status === 503 && (r.headers.get("x-yerel") === "beat-eski" || (r.headers.get("x-yerel") === "hazir-degil" && !r.headers.get("x-yerel-neden")))) || r.headers.get("x-vps") === "ulasilamadi");
 const webYol = () => { let m = me; if (!m) try { m = JSON.parse(localStorage.getItem("bw_me") || "null"); } catch (e) {} return (m && m.web_yol) || ""; };
-const API_OKU = /^(me|golge_devir_uyari|chat_history|outbox|outbox_get|bayi_inbox_get|pcards|buyer_stats|room_now|bayi_templates|tablet|profile|profiles_search|msg_search|dm_by_uids|coins_overview|bayi_coins_get|union_view|relations_list|team_report|bayi_state|account_list|own_exchanges|id_mentions|moments_feed|moments_user|moment_likes|moment_comments|room_live|room_list|room_chat_list|room_person_frames|nakit|nakit_hareket|odeme_karti|mahsup_ara|hesaplasma_onizle|odeme_tasi_adaylar|satis_kart_adaylar|dekont_ozet|dekont_liste|dekont_adres|grup_listesi|grup_mesajlari)$|_get$/;
+const API_OKU = /^(me|golge_devir_uyari|sugo_siralama|chat_history|outbox|outbox_get|bayi_inbox_get|pcards|buyer_stats|room_now|bayi_templates|tablet|profile|profiles_search|msg_search|dm_by_uids|coins_overview|bayi_coins_get|union_view|relations_list|team_report|bayi_state|account_list|own_exchanges|id_mentions|moments_feed|moments_user|moment_likes|moment_comments|room_live|room_list|room_chat_list|room_person_frames|nakit|nakit_hareket|odeme_karti|mahsup_ara|hesaplasma_onizle|odeme_tasi_adaylar|satis_kart_adaylar|dekont_ozet|dekont_liste|dekont_adres|grup_listesi|grup_mesajlari)$|_get$/;
 // Contabo atlanırken yoklama: GET API_VPS (bayi-web'in kendi 405'i, CORS'lu, veritabanına dokunmaz; /f/health anahtarsız 403 verir ve CORS başlığı yok)
 let vpsBek = 10_000, vpsYokT = 0, vpsDonAt = 0, vpsSupheAt = 0, yolYedekAt = 0; const vpsOkuyan = new Set(); // Contabo'da bekleyen OKUMALAR (yol düşünce hemen sıradaki yola)
 const vpsUyku = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -1408,7 +1409,7 @@ async function logout() { if (swOn()) { swBack(); return; } closeModal(); if (!(
   await api("logout", ps && ps.endpoint ? { endpoint: ps.endpoint } : {}); if (ps) { try { await ps.unsubscribe(); } catch (e) {} } } finally { /* AE: ağ / abonelik adımı hata verse de temizlik atlanmaz */ tok = ""; ["bw_tok", "bw_me", "bw_me_t", "bw_inbox", "bw_pane_om"].forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} });
   try { cacheClear(); rtBitir(); loginMsg("Çıkış yapıldı", "wait"); show("login"); } finally { oturumSil(); } } } /* önce giriş ekranı: temizlik görünür ekranı kaydırmaz */
 /** 🔐 T: çıkış / oturum düştü — kimlik, yönetici verisi ve çizilmiş ekranlar bellekten ve DOM'dan silinir (sonraki girişte me gelene kadar hiçbir yönetici öğesi kalmaz) */
-function oturumSil() { pinCache = null; try { dvList = []; localStorage.removeItem("bw_dvstrip"); const d = $("dvStrip"); if (d) d.innerHTML = ""; } catch (e) {} /* 🔁 devir şeridi müşteri adı taşır */ try { oyBilet = null; oyBiletYaz(null); oyunDur(); oyAyD = null; localStorage.removeItem("bw_oyay"); oyNavCiz(); } catch (e) {} /* 🎮 oyun bileti */ /* 🔢 26.11: çıkışta PIN belleği */ try { gozSil(); } catch (e) {} /* 👁 HZ1 */ try { hhSil(); } catch (e) {} /* 💵 Haiku harcaması */ try { oknSil(); } catch (e) {} /* 🗣️ OK1 */ try { mpSil(); } catch (e) {} /* 🏆 maaş puanı */ omD = null; omBusy = false; try { localStorage.removeItem("bw_pane_om"); } catch (e) {} try { eaSil(); } catch (e) {} try { gsnSil(); } catch (e) {} try { gmSil(); } catch (e) {} try { IO.yonVeri = true; } catch (e) {} /* çıkışta Giriş/Çıkış belleği her durumda silinsin */ me = null; meGuven = false; try { yonSil(); } catch (e) {} try { ajData = null; dmData = null; coinData = null; setApStrip(""); apInboxAt = null; } catch (e) {} document.documentElement.classList.add("nyon", "ndurum"); /* çıkışta Durum sekmesi de kapanır: sonraki girişte me gelene kadar (izin bilinmiyor) görünmez */
+function oturumSil() { pinCache = null; try { ssSil(); } catch (e) {} /* 🏆 */ try { dvList = []; localStorage.removeItem("bw_dvstrip"); const d = $("dvStrip"); if (d) d.innerHTML = ""; } catch (e) {} /* 🔁 devir şeridi müşteri adı taşır */ try { oyBilet = null; oyBiletYaz(null); oyunDur(); oyAyD = null; localStorage.removeItem("bw_oyay"); oyNavCiz(); } catch (e) {} /* 🎮 oyun bileti */ /* 🔢 26.11: çıkışta PIN belleği */ try { gozSil(); } catch (e) {} /* 👁 HZ1 */ try { hhSil(); } catch (e) {} /* 💵 Haiku harcaması */ try { oknSil(); } catch (e) {} /* 🗣️ OK1 */ try { mpSil(); } catch (e) {} /* 🏆 maaş puanı */ omD = null; omBusy = false; try { localStorage.removeItem("bw_pane_om"); } catch (e) {} try { eaSil(); } catch (e) {} try { gsnSil(); } catch (e) {} try { gmSil(); } catch (e) {} try { IO.yonVeri = true; } catch (e) {} /* çıkışta Giriş/Çıkış belleği her durumda silinsin */ me = null; meGuven = false; try { yonSil(); } catch (e) {} try { ajData = null; dmData = null; coinData = null; setApStrip(""); apInboxAt = null; } catch (e) {} document.documentElement.classList.add("nyon", "ndurum"); /* çıkışta Durum sekmesi de kapanır: sonraki girişte me gelene kadar (izin bilinmiyor) görünmez */
   for (const id of ["ajBody", "dmBody", "coinBody", "cardBody"]) { const el = $(id); if (el) el.innerHTML = SKEL[id] ? SKEL[id]() : ""; }
   for (const id of ["nkBody", "pfBody"]) { const el = $(id); if (el) el.innerHTML = ""; } /* oda: yalnız sohbet kutusu (yonSil); koltuk / dinleyici herkesin · ödenmemiş müşteri bozumu şeridi ekip verisi: kalır (girişte yer değişmesin) */ }
 
@@ -5443,7 +5444,7 @@ function odaNav() { const b = document.querySelector('nav.bn > button[data-p="od
   const h = cam ? '📹<span class="orec" aria-hidden="true"></span>' : "🎙️"; if (b.innerHTML !== h) b.innerHTML = h; const btn = b.parentElement; if (btn.classList.contains("orecon") !== cam) btn.classList.toggle("orecon", cam);
   const al = cam ? "Oda: kamera açık, canlı" : "Oda"; if (btn.getAttribute("aria-label") !== al) btn.setAttribute("aria-label", al); }
 odaNav();
-window.odaShow = function () { odaOn = true; try { ouAc(); } catch (e) {} try { oknAc(); } catch (e) {} /* 🗣️ OK1 */ if (yonOk()) setTimeout(odaTgYokla, 0); try { osGoster(); } catch (e) {} /* 🔊 W21 */ /* 📲 W17: sürmekte olan gönderim var mı (açılışta bir kez) */ if (odaRwBek) odaRwBek = Date.now(); /* W11: cevap beklemesi her açılışta baştan (önceki ziyaretten kalan bekleme anında "cevap vermiyor" demesin) */ { const re = $("odaBody") && $("odaBody").querySelector(":scope > .orest"); if (re) { re.style.minHeight = ""; re.__rid = odaChRoom(); } } odaDraw(); clearTimeout(odaT); odaT = setTimeout(odaTick, 0); }; // sekme kabı bu çağrıdan hemen sonra görünür olur
+window.odaShow = function () { odaOn = true; try { ouAc(); } catch (e) {} try { oknAc(); } catch (e) {} /* 🗣️ OK1 */ try { ssAc(); } catch (e) {} /* 🏆 Sugo en çokları */ if (yonOk()) setTimeout(odaTgYokla, 0); try { osGoster(); } catch (e) {} /* 🔊 W21 */ /* 📲 W17: sürmekte olan gönderim var mı (açılışta bir kez) */ if (odaRwBek) odaRwBek = Date.now(); /* W11: cevap beklemesi her açılışta baştan (önceki ziyaretten kalan bekleme anında "cevap vermiyor" demesin) */ { const re = $("odaBody") && $("odaBody").querySelector(":scope > .orest"); if (re) { re.style.minHeight = ""; re.__rid = odaChRoom(); } } odaDraw(); clearTimeout(odaT); odaT = setTimeout(odaTick, 0); }; // sekme kabı bu çağrıdan hemen sonra görünür olur
 window.odaHide = function () { odaOn = false; try { if (!(os.acik && osArkaAcik())) osDur("cikti"); } catch (e) {} /* 🌙 W59: ses sekme değişince SÜRER (bayrak kapalıysa eski davranış: durur) */ try { ovDur("cikti"); } catch (e) {} /* 📹 W39 */ /* 🔊 W21: Oda'dan çıkınca ses durur */ clearTimeout(odaT); odaT = 0; odaTgPlan(); odaHizliBirak(); };
 // ⚡ Hızlı kip (kullanıcı 16.11: "odayı daha hızlı güncellesin artık saniyede 1 olsun"): Oda sekmesi görünürken "oda izle" (rw, 30 sn'de bir) hz:1 + bu sekmenin kimliğiyle gider;
 // tablet 1 sn'de bir okur, DEĞİŞİNCE sinyalle yollar (koltuk / mikrofon / kilit / oturan / sohbet). Yalnız sinyal birincil yoldayken (Contabo): yedekte (Supabase) KAPALI
@@ -6857,6 +6858,55 @@ window.oknAcKapa = function () { okn.acik = !okn.acik; oknCiz(); if (okn.acik) o
 window.oknSekSec = function (k) { if (okn.sek === k || !OKN_SEK.some((x) => x[0] === k)) return; okn.sek = k; oknCiz(); };
 window.oknAc = function () { oknCiz(); oknYukle(false); };
 setInterval(() => { if (!document.hidden && odaOn && okn.acik && oknGoster()) oknYukle(true); }, 5 * 60_000);
+// 🏆 (29.11) SUGO EN ÇOKLARI. Kullanıcı (aynen): "web bayiye öyle bir alan koyalım 5 dakikada 1 güncellenecek şekilde olsun oda sekmesinin içinde bir yer yap oradan tıklayınca sekme sekme hepsini görebilelim"
+//   Sunucu sugo_siralama (sugo-poller 5 dk'da bir yazar; buradan Sugo'ya istek YOK). Oda sekmesini gören herkes (oda_gor). Aynı türdeki listeler tek sekme, dönemleri alt sekme.
+//   Sunucunun göndermediği liste (ör. Sugo boş verdiği için oyun) sekme olarak hiç çıkmaz. Önce yerel önbellek → sunucu; bölüm açıkken ve Oda sekmesindeyken 5 dk'da bir; değişmeyen bölüm yeniden çizilmez.
+const SS_KEY = "bw_sugo_sira", SS_YOKLA_MS = 5 * 60_000;
+const SS_GRUP = { servet: ["💰 Servet", "harcanan coin"], hediye: ["🎁 Hediye alanlar", "çekicilik puanı"], oyun: ["🎮 Oyun kazananları", "kazanılan coin"], oda: ["🏠 Oda atışları", "odaya atılan coin"], katki: ["🤝 Oda katkısı", "katkı puanı"] };
+const ssGrupId = (id) => id === "servet" ? "servet" : id === "hediye_alan" ? "hediye" : id === "oyun" || /^oyun_/.test(id) ? "oyun" : /^oda_/.test(id) ? "oda" : /^katki_/.test(id) ? "katki" : "x_" + id;
+let ss = { v: null, got: 0, acik: false, g: "", d: {}, yuk: false, hata: "", tk: 0, h: "" };
+try { const x = JSON.parse(localStorage.getItem(SS_KEY) || "null"); if (x && x.v && Array.isArray(x.v.listeler)) { ss.v = x.v; ss.got = Number(x.got) || 0; } } catch (e) {}
+const ssGoster = () => !!me && can("oda_gor") && !odaGoz;
+function ssSil() { ss = { v: null, got: 0, acik: false, g: "", d: {}, yuk: false, hata: "", tk: ss.tk + 1, h: "" }; try { localStorage.removeItem(SS_KEY); } catch (e) {} const K = $("odaSira"); if (K) { K.textContent = ""; K.hidden = true; } }
+function ssGruplar() { const m = new Map();
+  for (const l of (ss.v && Array.isArray(ss.v.listeler) ? ss.v.listeler : [])) { if (!l || typeof l.id !== "string" || !Array.isArray(l.satirlar)) continue; const g = ssGrupId(l.id);
+    if (!m.has(g)) m.set(g, { id: g, ad: SS_GRUP[g] ? SS_GRUP[g][0] : String(l.ad || l.id), birim: SS_GRUP[g] ? SS_GRUP[g][1] : "", l: [] }); m.get(g).l.push(l); }
+  return [...m.values()]; }
+const ssBuyuk = (t) => { t = String(t || ""); return t ? t[0].toLocaleUpperCase("tr-TR") + t.slice(1) : ""; };
+function ssSatir(r) { const gz = !!r.gizli, ad = gz ? "Gizemli" : String(r.n || "Adsız"), uid = !gz && /^\d{1,15}$/.test(String(r.uid ?? "")) ? String(r.uid) : "";
+  const cn = r.g === 1 ? '<span class="sscn k" aria-label="kadın">♀</span>' : r.g === 2 ? '<span class="sscn e" aria-label="erkek">♂</span>' : "";
+  const ic = `<span class="ousn">${esc(String(r.s ?? ""))}</span>${ouAv(gz ? "?" : ad, gz ? "" : r.av)}<span class="oun">${esc(ad)}</span>${cn}<span class="oup">${ouNf(r.c)}</span>`;
+  return uid ? `<button class="ouk" onclick="odaWho('${uid}',this)">${ic}</button>` : `<div class="ouk">${ic}</div>`; }
+function ssGovde() { const G = ssGruplar();
+  if (!G.length) return `<div class="oub2"><div class="s ouboş">${ss.hata ? "⚠️ " + esc(ss.hata) : ss.v ? "Sugo listeleri henüz okunmadı (5 dakikada bir yenilenir)" : "⏳ Yükleniyor…"}</div></div>`;
+  const g = G.find((x) => x.id === ss.g) || G[0], li = g.l.find((x) => x.id === ss.d[g.id]) || g.l[0];
+  const sek = G.length > 1 ? `<div class="sub osel ousek sswrap" role="group" aria-label="Liste">${G.map((x) => `<button class="${x === g ? "on" : ""}" aria-pressed="${x === g}" onclick="ssSek('${esc(x.id)}')">${esc(x.ad)}</button>`).join("")}</div>` : `<div class="ouh2">${esc(g.ad)}</div>`;
+  const don = g.l.length > 1 ? `<div class="sub osel ousek sswrap" role="group" aria-label="Dönem">${g.l.map((x) => `<button class="${x === li ? "on" : ""}" aria-pressed="${x === li}" onclick="ssDon('${esc(g.id)}','${esc(x.id)}')">${esc(ssBuyuk(x.donem || x.ad))}</button>`).join("")}</div>` : "";
+  const ust = [];
+  if (li.hata) ust.push(`<div class="s oknn" role="status">⚠️ Güncellenemedi: aşağıdaki sıra bir önceki okumadan kaldı.</div>`);
+  if (li.kaynak === "bizim" || li.not) ust.push(`<div class="s oknn">${li.kaynak === "bizim" && !/bizim hesab/i.test(String(li.not || "")) ? '<span class="ssbiz">bizim hesabımız</span> ' : ""}${li.not ? esc(String(li.not)) : ""}</div>`);
+  const rows = li.satirlar.map(ssSatir).join("");
+  const alt = [li.kaynak === "bizim" ? "Bizim hesabımız" : "Sugo", li.donem ? ssBuyuk(li.donem) : "", g.birim ? "sayı: " + g.birim : ""].filter(Boolean);
+  if (/haftal/i.test(String(li.donem || ""))) alt.push("haftalık liste pazartesi 00:00'da sıfırlanır");
+  return `<div class="oub2">${sek}${don}${ust.join("")}${rows || '<div class="s ouboş">Bu listede henüz kimse yok</div>'}<div class="s ouft">${esc(alt.join(" · "))}${ss.hata ? " · ⚠️ " + esc(ss.hata) : ""}</div></div>`; }
+function ssAlt() { const at = ss.v && Date.parse(ss.v.at); if (!ss.acik) { const G = ssGruplar(); return G.length ? G.map((x) => x.ad.replace(/^\S+\s/, "")).join(" · ") : "Sugo listeleri · 5 dk'da bir"; }
+  if (!(at > 0)) return ss.yuk ? "yükleniyor…" : "henüz okunmadı";
+  return "güncellendi " + hm(at) + " · " + ouYasMetni(Math.max(0, Date.now() - at)); }
+function ssCiz() { const K = $("odaSira"); if (!K) return; const v = ssGoster(); if (K.hidden === v) K.hidden = !v; if (!v) return;
+  if (!K.firstChild) K.innerHTML = '<div class="ouw" id="ssW"></div>';
+  const h = `<div class="ouhr"><button class="ouh" aria-expanded="${ss.acik}" onclick="ssAcKapa()"><span class="out">🥇 Sugo en çokları</span><span class="s ouy">${esc(ssAlt())}</span></button><span aria-hidden="true" class="yzo">▾</span></div>${ss.acik ? ssGovde() : ""}`;
+  if (ss.h !== h) { ss.h = h; $("ssW").innerHTML = h; } }
+async function ssYukle(zorla) { if (!odaOn || !ssGoster() || !ss.acik || ss.yuk) return; if (!zorla && ss.v && Date.now() - ss.got < 60_000) return; ss.yuk = true; const tk = ++ss.tk; ssCiz();
+  try { const r = await api("sugo_siralama", {}); if (tk !== ss.tk) return; const x = r && !r.error && r.report;
+    if (x && typeof x === "object" && Array.isArray(x.listeler)) { ss.v = { at: x.at || null, listeler: x.listeler }; ss.got = Date.now(); ss.hata = ""; try { localStorage.setItem(SS_KEY, JSON.stringify({ v: ss.v, got: ss.got })); } catch (e) {} }
+    else ss.hata = r && r.yedek ? "Yedek modunda Sugo listeleri okunmuyor" : String((r && r.error) || "Okunamadı").split("\n")[0]; }
+  catch (e) { if (tk === ss.tk) ss.hata = "Bağlantı yok"; } finally { if (tk === ss.tk) { ss.yuk = false; ssCiz(); } } }
+window.ssAcKapa = function () { ss.acik = !ss.acik; ssCiz(); if (ss.acik) ssYukle(false); };
+window.ssSek = function (g) { if (ss.g === g || !ssGruplar().some((x) => x.id === g)) return; ss.g = g; ssCiz(); };
+window.ssDon = function (g, id) { if (ss.d[g] === id) return; ss.d[g] = id; ssCiz(); };
+window.ssAc = function () { ssCiz(); ssYukle(false); };
+setInterval(() => { if (!document.hidden && odaOn && ss.acik && ssGoster()) ssYukle(true); }, SS_YOKLA_MS);
+setInterval(() => { if (!document.hidden && odaOn && ss.acik) ssCiz(); }, 60_000); // "X dk önce" yazısı (değişmediyse çizilmez)
 /** Oda açıkken 30 sn'de bir gösterge (yalnız sahip; sekme görünürken) */
 function okZamanla(hemen) { clearTimeout(ok_.yT); try { yzCiz(); } catch (e) {} if (!yonOk()) { const B = $("okB"); if (B) B.hidden = true; return; }
   ok_.yT = setTimeout(async () => { if (!odaOn || !yonOk()) return; if (document.visibilityState === "visible") { ok_.oz = await okIstek("ozet").catch(() => ({ hata: "zaman" })); okCiz(); } okZamanla(false); }, hemen ? 0 : OK_YOKLA_MS); }
@@ -7019,6 +7069,7 @@ function odaDraw() { const box = $("odaBody"); if (!box) return; const p = odaPa
   if (!box.querySelector(":scope > .oselw + .ohdw + .otopw + .oseats + .otbn + .orest + .osecw" + (odaChOk() ? " + .ochatw" : " + .ocyok") + " + .opast")) { box.innerHTML = `<div class="oselw"></div><div class="ohdw"></div><div class="otopw"></div><div class="oseats"></div><div class="otbn">&nbsp;</div><div class="orest"></div><div class="osecw"></div>${odaChShell()}<div class="opast"></div>`; odaDrawn = {}; }
   { const sl = box.querySelector(":scope > .osecw"); if (secW && sl && secW.parentNode !== sl) sl.appendChild(secW); } // oda seçici + ⚙️ en üstte · 💬 sohbet dinleyicilerin altında
   const put = (sel, k, h) => { if (odaDrawn[k] !== h) { const el = box.querySelector(sel); if (odaDrawn[k] === undefined) el.innerHTML = h; else morph(el, h); odaDrawn[k] = h; } }; // ilk çizim innerHTML; sonrası yerinde yama (değişmeyen düğüm / resim yerinde kalır)
+  try { ssCiz(); } catch (e) {} /* 🏆 göz atılan odada gizlenir */
   gzKontrol(); const gz = gzIzle(); if (box.classList.contains("gz") !== gz) box.classList.toggle("gz", gz);
   { const eski = !!odaErr && !!(odaData && odaData.room); if (box.classList.contains("oeski") !== eski) box.classList.toggle("oeski", eski); } // 🔑 (22.11) okuma başarısız: eski koltuklar soluk (canlı sanılmasın)
   if (box.classList.contains("goz") !== (!!odaGoz && yonOk() && !gz)) box.classList.toggle("goz", !!odaGoz && yonOk() && !gz); // 👀 göz atılan odada sohbet kutusu yerine tek satır (tablet o odaya girmez)
@@ -8738,11 +8789,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.222"></script>
-<script src="durum.js?v=2.1.222"></script>
-<script src="odaemoji.js?v=2.1.222"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.222"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.222"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.222"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.223"></script>
+<script src="durum.js?v=2.1.223"></script>
+<script src="odaemoji.js?v=2.1.223"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.223"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.223"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.223"></script><!-- </sugo-veri> -->
 </body>
 </html>
