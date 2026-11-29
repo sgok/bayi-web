@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.219">
+<meta name="build" content="2.1.220">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.219">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.219">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.219">
+<link rel="manifest" href="manifest.json?v=2.1.220">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.220">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.220">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -303,7 +303,8 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .gc { display: inline-block; width: 1em; height: 1em; border-radius: 50%; vertical-align: -0.14em; position: relative; flex: none;
     background: radial-gradient(circle at 35% 30%, #fff7c2 0 10%, #fde047 11% 42%, #f59e0b 43% 72%, #b45309 73%); box-shadow: inset 0 0 0 .07em #92400e; }
   .gc::after { content: ""; position: absolute; inset: .2em; border-radius: 50%; border: .07em solid #b4530988; }
-  #hStock { color: #fbbf24; font-weight: 800; }
+  #hStock { color: #fbbf24; font-weight: 800; } #hStock[data-ust] { display: inline-block; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; } /* 🪙 elle yazılan üst yazı (≤ 16 karakter) dar ekranda düğmeleri itmesin */
+  .ucmt { display: flex; gap: 8px; padding: 2px 16px 10px; } .ucmt input { flex: 1; min-width: 0; font-size: 16px; } .ucmt button { flex: none; }
   #hDia { color: #7dd3fc; font-weight: 800; font-size: 18px; margin-left: 12px; cursor: pointer; } /* coins ile aynı boy (12.11) */ #hDia[hidden] { display: none; } /* 💎 bayi hesabının kendi elması (sahip + yetkili) */
   .wcard { border-color: #38bdf8; } .wcard .v { font-size: 26px; color: #7dd3fc; } .wcard .wl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; } .wcard .wl > div { min-width: 0; }
   .wcard .wl small, .wcard .wl b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .wcard .wl small { font-size: 11px; color: var(--muted); } .wcard .wl b { font-size: 15px; font-variant-numeric: tabular-nums; } /* sabit yükseklik: değer gelince kart boyu değişmez */
@@ -1043,7 +1044,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.219" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.220" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1052,7 +1053,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.219" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.220" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1115,7 +1116,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.219"></script>
+<script src="emoji.js?v=2.1.220"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -2217,22 +2218,31 @@ function ozPage() { if (!me || !isSahip()) return; sheet("ozel", `<h3>✨ Özell
 // 🪙 (29.11) Üstteki coin alanı anahtarı. Kullanıcı (aynen): "web bayide üstte yazan coins kısmı için ayarlara bir switch koy açınca orada sadece 960K yazsın
 // başka bişey yazmasın kapalıysa şuanki gibi normal coins miktarını göstersin". Sunucu ayarı (settings.ust_coin, me.ust_coin_sabit): herkeste aynı; yalnız
 // yönetici değiştirir. YALNIZ GÖRÜNTÜ: Coins sekmesi, stok, Gölge, muhasebe gerçek miktarla sürer. Kapalı (varsayılan) = bugünkü görünüm aynen.
-const UST_COIN_METIN = "960K", UCAY_METIN = "Açıkken üstteki coin alanında herkes yalnız \"960K\" görür. Coins sekmesi ve hesaplar gerçek miktarla sürer.";
+const UST_COIN_METIN = "960K", UST_COIN_MAX = 16, UCAY_METIN = "Açıkken üstteki coin alanında herkes yalnız aşağıdaki yazıyı görür. Coins sekmesi ve hesaplar gerçek miktarla sürer.";
+// 29.11 akşam (kullanıcı: "o yazıyo değiştirebileyim elle"): yazı ayarlanabilir (settings.ust_coin.metin, me.ust_coin_metin); boşsa "960K". Sunucu da aynı kuralla kırpar.
 let ucAyBusy = false;
 function ustSabit() { return !!(me && me.ust_coin_sabit === true); }
-function hStockYaz(n) { const e = $("hStock"); if (e) e.textContent = ustSabit() ? UST_COIN_METIN : nf(n); }
-function ustCoinCiz() { const e = $("hStock"); if (!e || !can("coins")) return; if (ustSabit()) { e.textContent = UST_COIN_METIN; e.style.color = ""; return; }
-  if (coinData && coinData.stock != null) { e.textContent = nf(coinData.stock); e.style.color = coinData.low_coin > 0 && coinData.stock < coinData.low_coin ? "#f87171" : ""; } else if (e.textContent === UST_COIN_METIN) e.textContent = "…"; }
-function ucAyHtml() { const alt = (yedekMod ? "🛟 yedekte değiştirilemez · " : "") + UCAY_METIN;
-  return swPasif(swHtml("ucSw", "🪙 Üstte yalnız 960K", esc(alt), ustSabit(), "ucAyTik()"), ucAyBusy || yedekMod, ucAyBusy ? 'aria-busy="true"' : ""); }
-let ucAySon = ""; function ucAyCiz() { const k = $("ucAyK"); if (!k) return; if (!isSahip()) { k.innerHTML = ""; return; } const h = ucAyHtml(); if (ucAySon !== h || k.innerHTML === "") { ucAySon = h; k.innerHTML = h; } }
-function ucAyUygula(acik) { if (!me) return; if (me.ust_coin_sabit !== acik) { me.ust_coin_sabit = acik; meSakla(me); } ustCoinCiz(); }
-async function ucAyYukle() { if (!isSahip()) return; let r = null; try { r = await api("ust_coin_ayar", {}); } catch (e) { r = null; } if (ucAyBusy) return; if (r && typeof r.acik === "boolean") ucAyUygula(r.acik); ucAyCiz(); }
-async function ucAyTik() { if (ucAyBusy || yedekMod || !isSahip()) return; const yeni = !ustSabit();
-  ucAyBusy = true; let ok = false; try { ok = await onayKart({ baslik: yeni ? "Üstte yalnız 960K yazsın mı?" : "Üstte gerçek coin miktarı görünsün mü?", metin: yeni ? "Tüm ekranlarda üstteki coin alanı yalnız \"960K\" yazar. Coins sekmesi, stok, Gölge ve muhasebe gerçek miktarla çalışmaya devam eder." : "Üstteki coin alanı yeniden gerçek bakiyeyi gösterir.", onay: yeni ? "Evet, 960K" : "Evet, gerçek miktar", vazgec: "Vazgeç" }); } finally { ucAyBusy = false; }
-  if (!ok || !isSahip()) return; ucAyBusy = true; ucAyCiz(); let r = null;
-  try { r = await api("ust_coin_ayar", { acik: yeni }); } catch (e) { r = { error: "Bağlantı yok" }; } finally { ucAyBusy = false; }
-  if (r && typeof r.acik === "boolean" && !r.error) { ucAyUygula(r.acik); toast(r.acik ? "🪙 Üstte yalnız 960K" : "✅ Üstte gerçek coin miktarı"); } else toast("⚠️ " + ((r && r.error) || "Kaydedilemedi")); ucAyCiz(); }
+function ucMetinTemiz(x) { const t = [...String(x == null ? "" : x).replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, " ").replace(/\s+/g, " ").trim()].slice(0, UST_COIN_MAX).join("").trim(); return t || UST_COIN_METIN; }
+function ustMetin() { return ucMetinTemiz(me && me.ust_coin_metin); }
+function hStockYaz(n) { const e = $("hStock"); if (e) e.textContent = ustSabit() ? ustMetin() : nf(n); }
+function ustCoinCiz() { const e = $("hStock"); if (!e || !can("coins")) return; if (ustSabit()) { e.textContent = ustMetin(); e.dataset.ust = "1"; e.style.color = ""; return; }
+  if (coinData && coinData.stock != null) { e.textContent = nf(coinData.stock); e.style.color = coinData.low_coin > 0 && coinData.stock < coinData.low_coin ? "#f87171" : ""; } else if (e.dataset.ust === "1") e.textContent = "…"; delete e.dataset.ust; }
+function ucSwHtml() { const alt = (yedekMod ? "🛟 yedekte değiştirilemez · " : "") + UCAY_METIN;
+  return swPasif(swHtml("ucSw", "🪙 Üstte sabit yazı", esc(alt), ustSabit(), "ucAyTik()"), ucAyBusy || yedekMod, ucAyBusy ? 'aria-busy="true"' : ""); }
+function ucAyHtml() { const pas = ucAyBusy || yedekMod ? " disabled" : "";
+  return `<div id="ucSwK">${ucSwHtml()}</div><div class="ucmt"><input id="ucMetin" type="text" maxlength="${UST_COIN_MAX}" autocomplete="off" enterkeyhint="done" aria-label="Üstte görünecek yazı" placeholder="${UST_COIN_METIN}" value="${esc(ustMetin())}" onkeydown="if(event.key==='Enter'){event.preventDefault();ucMetinKaydet()}"${pas}><button type="button" id="ucMetinK" onclick="ucMetinKaydet()"${pas}>Kaydet</button></div>`; }
+let ucAySon = ""; function ucAyCiz() { const k = $("ucSwK"); if (!k) return; if (!isSahip()) { const p = $("ucAyK"); if (p) p.innerHTML = ""; return; } const h = ucSwHtml(); if (ucAySon !== h || k.innerHTML === "") { ucAySon = h; k.innerHTML = h; }
+  const i = $("ucMetin"), b = $("ucMetinK"), pas = ucAyBusy || yedekMod; if (i) { i.disabled = pas; if (document.activeElement !== i) i.value = ustMetin(); } if (b) b.disabled = pas; } // yazı alanı yeniden çizilmez: yazarken imleç / klavye kaybolmasın
+function ucAyUygula(r) { if (!me || !r) return; const acik = r.acik === true, metin = ucMetinTemiz(r.metin); if (me.ust_coin_sabit !== acik || me.ust_coin_metin !== metin) { me.ust_coin_sabit = acik; me.ust_coin_metin = metin; meSakla(me); } ustCoinCiz(); }
+async function ucAyYukle() { if (!isSahip()) return; let r = null; try { r = await api("ust_coin_ayar", {}); } catch (e) { r = null; } if (ucAyBusy) return; if (r && typeof r.acik === "boolean") ucAyUygula(r); ucAyCiz(); }
+async function ucAyKaydet(deg, basari) { ucAyBusy = true; ucAyCiz(); let r = null;
+  try { r = await api("ust_coin_ayar", deg); } catch (e) { r = { error: "Bağlantı yok" }; } finally { ucAyBusy = false; }
+  const ok = !!(r && typeof r.acik === "boolean" && !r.error); if (ok) { ucAyUygula(r); toast(basari(r)); } else toast("⚠️ " + ((r && r.error) || "Kaydedilemedi")); ucAyCiz(); return ok; }
+async function ucAyTik() { if (ucAyBusy || yedekMod || !isSahip()) return; const yeni = !ustSabit(), y = ustMetin();
+  ucAyBusy = true; let ok = false; try { ok = await onayKart({ baslik: yeni ? `Üstte yalnız "${y}" yazsın mı?` : "Üstte gerçek coin miktarı görünsün mü?", metin: yeni ? `Tüm ekranlarda üstteki coin alanı yalnız "${y}" yazar. Coins sekmesi, stok, Gölge ve muhasebe gerçek miktarla çalışmaya devam eder.` : "Üstteki coin alanı yeniden gerçek bakiyeyi gösterir.", onay: yeni ? "Evet, aç" : "Evet, gerçek miktar", vazgec: "Vazgeç" }); } finally { ucAyBusy = false; }
+  if (!ok || !isSahip()) return; await ucAyKaydet({ acik: yeni }, (r) => r.acik ? "🪙 Üstte yalnız " + ucMetinTemiz(r.metin) : "✅ Üstte gerçek coin miktarı"); }
+async function ucMetinKaydet() { const i = $("ucMetin"); if (!i || ucAyBusy || yedekMod || !isSahip()) return; const y = ucMetinTemiz(i.value); i.value = y;
+  if (y === ustMetin()) { i.blur(); toast("Yazı aynı: " + y); return; } if (await ucAyKaydet({ metin: y }, (r) => "✅ Üstteki yazı: " + ucMetinTemiz(r.metin) + (r.acik ? "" : " (anahtar kapalı; açınca görünür)"))) i.blur(); }
 async function oyAyYukle() { if (!isSahip()) return; let r = null; try { r = await api("oyun_ayar", {}); } catch (e) { r = null; } if (oyAyBusy) return; if (r && r.ayar) oyAyYaz(r.ayar); oyAyCiz(); }
 async function oyAyKaydet(deg, basari) { let r = null; try { r = await api("oyun_ayar", deg); } catch (e) { r = { error: "Bağlantı yok" }; }
   if (r && r.ayar) { oyAyYaz(r.ayar); oyAyCiz(); toast(basari(r.ayar)); return true; }
@@ -8397,7 +8407,7 @@ function rtOlay(ev, pl) {
     if (ev === "mola") { molaYukle(pl && pl.at); return; } // ☕ mola durumu değişti (içerik taşımaz): mola_durum yeniden okunur
     if (ev === "pausereq") { onPauseReq(pl); return; } // 📨 Sugo uygulaması onay isteği (yeni / onaylandı / reddedildi / süresi doldu)
     if (ev === "pcards") { loadCards(); if ($("ocBody") && ocEdit === null && !ocBulk) ocLoad(); return; } // kartlar değişti (tablet / ajans sahibi)
-    if (ev === "ust_coin") { if (me) { me.ust_coin_sabit = !!(pl && pl.acik === true); meSakla(me); } ustCoinCiz(); ucAyCiz(); return; } // 🪙 yönetici "960K" anahtarını değiştirdi (yalnız açık/kapalı gelir)
+    if (ev === "ust_coin") { ucAyUygula({ acik: !!(pl && pl.acik === true), metin: pl && pl.metin }); ucAyCiz(); return; } // 🪙 yönetici üst coin anahtarını / yazısını değiştirdi (açık/kapalı + yazı gelir; miktar yok)
     if (ev === "perms") { permsRefresh(); return; } // yönetici tabletten rol / izin / erişim değiştirdi
     if (ev === "cmutes") { const m = pl.cmutes; if (m) { setCmutes(m); sortInbox(); renderInbox(); } return; }
     if (ev === "alias") { if (pl && pl.alias) { setAliases(pl.alias); aliasShow(); } return; } // 🏷️ başka ekrandan takma ad
@@ -8701,11 +8711,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.219"></script>
-<script src="durum.js?v=2.1.219"></script>
-<script src="odaemoji.js?v=2.1.219"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.219"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.219"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.219"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.220"></script>
+<script src="durum.js?v=2.1.220"></script>
+<script src="odaemoji.js?v=2.1.220"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.220"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.220"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.220"></script><!-- </sugo-veri> -->
 </body>
 </html>
