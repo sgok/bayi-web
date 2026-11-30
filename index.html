@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.228">
+<meta name="build" content="2.1.229">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.228">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.228">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.228">
+<link rel="manifest" href="manifest.json?v=2.1.229">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.229">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.229">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1050,7 +1050,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.228" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.229" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1059,7 +1059,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.228" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.229" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1123,7 +1123,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.228"></script>
+<script src="emoji.js?v=2.1.229"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -3392,6 +3392,9 @@ function dzCiz() { const st = dz; if (!st) return; let h;
       h = `${bas}${st.hata ? dzHata(st) : ""}<div class="dzl">${mev}${liste}</div>${dzAlt(st, "Kaydet", "", "dzDon()").replace("‹ Geri", "Kapat")}`; }
     else if (st.hedef && st.hedef.borc) h = `${bas}<div class="card" style="margin:0" id="dzOzet"><b>${azn(kal)}</b> → <b>📒 ${esc(o.buyer_name || "UID " + o.buyer_uid)} borcu</b><div class="s">Satışın kalanı müşterinin borcu olarak yazılır; müşterinin açık borcu varsa üstüne eklenir. Telegram muhasebe sohbetine de yazılır. Bu ekrandan geri alınamaz.</div></div><div class="dzl"></div>${dzHata(st)}${dzAlt(st, "📒 Borç olarak kaydet", "dzGo(false)", "dzKartListe()")}`;
     else { const x = st.hedef; h = `${bas}<div class="card" style="margin:0" id="dzOzet"><b>${azn(kal)}</b> → <b>${ad(x)}</b>${x.v ? ' <span class="dzrozet">verilen kart</span>' : ""}<div class="s">Satışın kalanının tamamı bu hesaba yazılır; Telegram'daki satış mesajı da güncellenir. Yanlışsa buradan geri alınabilir (kayıt silinmez).</div></div><div class="dzl"></div>${dzHata(st)}${dzAlt(st, st.kural ? "⚠️ Yine de yaz" : "💳 Kaydet", `dzGo(${st.kural ? "true" : "false"})`, "dzKartListe()")}`; }
+  } else if (st.tur === "iade") { const r = st.r, t = r.tutar;
+    h = `<h3>↩️ İade işaretini kaldır</h3><div class="card" style="margin:0" id="dzOzet"><b>${t == null ? "Tutar okunamadı" : azn(Math.abs(t))}</b> · ${esc(st.hesap || "Hesap")} · ${esc(nkSaat(r.at))}<div class="s">Banka bu bildirimi iade (geri dönen para) olarak gönderdi; sistem otomatik "banka iadesi" işaretledi.</div></div>
+      <div class="s" id="dzIadeNe">İşaret kalkınca bu bildirim yeniden <b style="color:var(--text)">satış eşlemesine ve otomatik coine</b> açılır: gerçek bir müşteri ödemesiyse coin gönderilebilir. Yalnız bu para gerçekten bir müşteri ödemesiyse kullanın; gerçek iadeyse dokunmayın. Kayıt silinmez.</div><div class="dzl"></div>${dzHata(st)}${dzAlt(st, "↩️ İşareti kaldır", "dzGo(false)")}`;
   } else if (st.tur === "oda") { const o = st.o;
     h = `<h3>🎁 Oda desteği – gider olarak kapat</h3><div class="card" style="margin:0" id="dzOzet"><b>${esc(o.buyer_name || "UID " + o.buyer_uid)}</b> · ${nf(o.coins)} coin · <b>${azn(o.expected_azn || 0)}</b></div>
       <div class="s">Bu satışın ödemesi gelmeyecek: oda desteği için verilen coin. Satış kapatılır ve ${azn(o.expected_azn || 0)} tutarında "Oda desteği" gideri yazılır. Bu ekrandan geri alınamaz.</div><div class="dzl"></div>${dzHata(st)}${dzAlt(st, "🎁 Kapat ve gider yaz", "dzGo(false)")}`;
@@ -3441,6 +3444,8 @@ async function dzKartGeri(cid) { const st = dz; if (!st || st.busy || st.tur !==
   toast(typeof d.ok === "string" ? d.ok : "↩️ Geri alındı"); if (coinData) loadCoins(); st.faz = "yukle"; st.hedef = null; dzCiz(); dzKartYukle(st); }
 function dzOdaAc(oid) { if (!dzOk()) return; const o = ((coinData && coinData.orders) || []).find((x) => String(x.order_id) === String(oid)); if (!o || o.status !== "open") return;
   dz = { tur: "oda", o, nk: false, hata: "", kural: false, busy: false, istek: dzUuid(), imza: "" }; dzCiz(); }
+function dzIadeAc(k) { if (!dzOk()) return; const f = dzSatir(k); if (!f || !f.r.iade) return; // 🔁 30.11 event_iade_kaldir (sunucu: yalnız yönetici + PIN + yalnız otomatik iade)
+  dz = { tur: "iade", r: f.r, hesap: f.hesap, nk: !!nkSh, hata: "", kural: false, busy: false, istek: dzUuid(), imza: "" }; dzCiz(); }
 function dzGiderAc(k) { if (!dzOk()) return; const f = dzSatir(k); if (!f || !f.r.olay) return;
   const kats = [...new Set([...DZ_KAT, ...Object.values(nkH).flatMap((c) => ((c && c.rows) || []).filter((x) => x.cins === "gider" && x.not).map((x) => x.not))])];
   dz = { tur: "gider", faz: "form", sec: null, adaylar: null, r: f.r, hesap: f.hesap, nk: !!nkSh, kats, kat: "", ali: "", not: "", hata: "", kural: false, busy: false, istek: dzUuid(), imza: "" }; dzCiz(); }
@@ -3451,10 +3456,11 @@ async function dzGo(force) { const st = dz; if (!st || st.busy || !dzOk()) retur
   else if (st.tur === "oda") { eylem = "sale_gider_kapat"; body = { order_id: String(st.o.order_id) }; }
   else if (st.tur === "kart" && st.hedef && st.hedef.borc) { eylem = "satis_borc"; body = { order_id: String(st.o.order_id) }; } // 📒 tutar gönderilmez: sunucu kalanı borç yazar
   else if (st.tur === "kart") { if (!st.hedef) { st.busy = false; return; } eylem = "satis_kart_yaz"; body = { order_id: String(st.o.order_id), card_id: Number(st.hedef.card_id), ...(force === true ? { force: true } : {}) }; } // 💳 tutar gönderilmez: sunucu satışın kalanını yazar
+  else if (st.tur === "iade") { eylem = "event_iade_kaldir"; body = { event_id: Number(st.r.iade) }; }
   else if (st.tur === "askida") { eylem = "coin_askida_coz"; body = { id: Number(st.x.id), sonuc: st.sonuc }; }
   else { if (st.faz === "form") dzOku(st); if (!st.kat) { st.busy = false; st.hata = "Kategori yazın."; st.kural = false; dzCiz(); return; } eylem = "cikis_gider"; body = { event_id: st.r.olay, kategori: st.kat, alici: st.ali, not: st.not, ...(st.faz === "var" && st.sec ? st.sec : {}) }; }
   const imza = JSON.stringify([eylem, body]); if (imza !== st.imza) { st.imza = imza; st.istek = dzUuid(); } // girdi değişmediyse AYNI kimlik (yeniden deneme ikinci kez yazmaz)
-  const pin = await askPin(st.tur === "kart" ? "Ödeme kaydı için işlem PIN'iniz" : "Düzeltme için işlem PIN'iniz"); if (dz !== st) return;
+  const pin = await askPin(st.tur === "kart" ? "Ödeme kaydı için işlem PIN'iniz" : st.tur === "iade" ? "İade işaretini kaldırmak için işlem PIN'iniz" : "Düzeltme için işlem PIN'iniz"); if (dz !== st) return;
   if (!pin) { st.busy = false; dzCiz(); return; }
   st.hata = ""; dzCiz(); // kilitli düğme + "Kaydediliyor"
   let d; try { d = await api(eylem, { ...body, istek_id: st.istek, pin }); } catch (e) { d = { error: "Bağlantı hatası" }; }
@@ -5323,11 +5329,12 @@ const nkHc = (id) => { for (const [k, v] of Object.entries(nkH)) if (k.startsWit
 const nkHesapBul = (id) => { for (const p of (nk && nk.people) || []) for (const h of p.accounts || []) if (h.id === id) return { h, p }; return null; };
 function nkSatir(r) { const [ic, ad] = NK_CINS[r.cins] || NK_CINS.diger, t = r.tutar;
   const bas = r.cins === "aktarim" ? (r.ad ? (t < 0 ? "→ " : "← ") + r.ad : "Ekip içi aktarım") : r.cins === "elle" ? "Elle bakiye" : r.cins === "banka" ? (r.not ? r.not.charAt(0).toLocaleUpperCase("tr") + r.not.slice(1) : "Banka bildirimi") : r.ad || (r.cins === "satis" ? "Satış ödemesi" : r.cins === "alis" ? "Alış ödemesi" : ad);
-  const alt = [esc(nkSaat(r.at)), esc(ad), r.cins === "aktarim" ? (t < 0 ? "kime" : "kimden") : "", r.cins !== "banka" && r.not ? esc(r.not) : "", r.bagli && !r.sayildi ? "🔗 bankada" : "", r.auto ? "🤖 otomatik" : "",
+  const alt = [esc(nkSaat(r.at)), esc(ad), r.cins === "aktarim" ? (t < 0 ? "kime" : "kimden") : "", r.cins !== "banka" && r.not ? esc(r.not) : "", r.bagli && !r.sayildi ? "🔗 bankada" : "", r.auto ? "🤖 otomatik" : "", r.iade && !r.iade_oto ? "elle işaretlendi" : "",
     r.bakiye != null && r.cins === "banka" ? "bakiye " + nkPara(r.bakiye) : "", r.cins === "alis" && r.batch > 0 && okOk() ? "🧾 ödeme ›" : ""].filter(Boolean).join(" · ");
   const amt = r.cins === "elle" ? `<div class="nkamt eq">= ${nkPara(r.bakiye)}</div>` : t == null ? `<div class="nkamt eq">${r.bakiye != null ? "= " + nkPara(r.bakiye) : "—"}</div>` : `<div class="nkamt ${t < 0 ? "out" : "in"}">${nkPara(t, true)}</div>`;
   const tap = r.cins === "alis" && r.batch > 0 && okOk(); // 🧾 alış satırı: ödeme kartı ayrıntısı
   const dz = !dzOk() ? "" : r.claim && r.order ? `<div class="dzact"><button class="dzb" data-dz="tasi" data-k="${esc(r.k)}" onclick="event.stopPropagation();dzTasiAc('${esc(r.k)}')">↪️ Başka satışa taşı</button></div>`
+    : r.iade && r.iade_oto ? `<div class="dzact"><button class="dzb" data-dz="iade" data-k="${esc(r.k)}" onclick="event.stopPropagation();dzIadeAc('${esc(r.k)}')">↩️ İade işaretini kaldır</button></div>` // 🔁 30.11: otomatik banka iadesi (yalnız yönetici)
     : r.olay ? `<div class="dzact"><button class="dzb" data-dz="gider" data-k="${esc(r.k)}" onclick="event.stopPropagation();dzGiderAc('${esc(r.k)}')">🧾 Gider yap</button></div>` : ""; // 🛠️ W51: yalnız yönetici (hesaplaşma geri alma ile aynı koşul); başkasında DOM'da yok
   return `<div class="nkm${tap ? " tap" : ""}" data-k="${esc(r.k)}"${tap ? ` role="button" onclick="okAc(${Number(r.batch)},'nk')"` : ""}><div class="nkbi">${ic}</div><div class="b"><div class="t"><b>${esc(bas)}</b>${amt}</div><div class="s">${alt}</div>${dz}</div></div>`; }
 function nkListe(c) { if (!c || !c.rows) return c && c.err ? `<div class="row s" style="padding:18px 4px">❌ ${esc(c.err)} <button class="nkre" onclick="nkHTekrar()">🔄 Tekrar dene</button></div>` : SKR(8);
@@ -8857,11 +8864,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.228"></script>
-<script src="durum.js?v=2.1.228"></script>
-<script src="odaemoji.js?v=2.1.228"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.228"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.228"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.228"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.229"></script>
+<script src="durum.js?v=2.1.229"></script>
+<script src="odaemoji.js?v=2.1.229"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.229"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.229"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.229"></script><!-- </sugo-veri> -->
 </body>
 </html>
