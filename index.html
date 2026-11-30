@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.226">
+<meta name="build" content="2.1.227">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.226">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.226">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.226">
+<link rel="manifest" href="manifest.json?v=2.1.227">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.227">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.227">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -780,7 +780,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .oykyl { display: grid; font-size: 13px; } .oykyl > div { display: flex; justify-content: space-between; gap: 8px; padding: 6px 2px; border-top: 1px solid var(--line); } .oykyl small { color: var(--muted); } .oykya { flex: 1; text-align: right; min-width: 0; overflow-wrap: anywhere; }
   .oyso { min-height: 60px; }
   nav.bn > [data-p="durum"] .oynav { font-size: 26px; line-height: 1; display: flex; align-items: center; justify-content: center; } /* 🎮 Durum yerine Oyunlar (anahtar açıkken) */
-  .oyhs { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; margin: 2px 0 8px; } .oyhs .seg button { min-height: 40px; padding: 6px; }
+  .oyhs { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; margin: 2px 0 8px; } .oyhs .seg button { min-height: 40px; padding: 6px; } .oyhs .seg { grid-template-columns: repeat(3, 1fr); } .oyhs .seg button { white-space: nowrap; font-size: 14px; padding: 6px 2px; } /* 🧪 30.11: Selçuk · Bayi · Sanal tek satır */
   .oyust { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; margin: 8px 0; font-size: 14px; } .oyust b { font-size: 16px; }
   .oyas { min-width: 118px; text-align: right; font-variant-numeric: tabular-nums; } .oyas.bet { color: var(--go2); font-weight: 700; }
   .oychip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: 0 0 10px; } .oychip button { min-height: 40px; padding: 4px 0; font-size: 13px; border-radius: 10px; } .oychip button.on { background: linear-gradient(135deg, var(--go2), var(--go)); color: var(--gofg); font-weight: 700; }
@@ -788,7 +788,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .oyal button { min-height: 92px; padding: 6px 2px; border-radius: 14px; display: grid; align-content: center; gap: 2px; font-size: 15px; line-height: 1.2; } .oyal.n8 button { min-height: 78px; font-size: 14px; }
   .oyal button small { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .oyal button .oyben { color: var(--go2); font-weight: 700; min-height: 15px; }
   .oyal button.kaz { outline: 2px solid var(--go2); } .oyal button:disabled { opacity: .55; }
-  .oyal.izle button { pointer-events: none; } .oyal.izle button:disabled { opacity: 1; } .oyizle { margin: 0 0 10px; color: var(--muted); } /* 👀 yalnız izleme (OY_OYNA) */
+  .oyal.izle button { pointer-events: none; } .oyal.izle button:disabled { opacity: 1; } .oyizle { margin: 0 0 10px; color: var(--muted); } .oysanal { margin: 0 0 8px; padding: 6px 10px; border-radius: 10px; border: 1px dashed #8b7cf6; color: #c4b8ff; font-size: 13px; } .oykysec { margin-bottom: 8px; } /* 👀 yalnız izleme (OY_OYNA) */
   .oyroran { height: 74px; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 800; font-variant-numeric: tabular-nums; } .oyroran.bomb { color: var(--bad, #ef4444); }
   .oyrk { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .oyrk > div { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 8px; display: grid; gap: 6px; }
   .oyrk select { width: 100%; min-height: 40px; } .oyrk .s { min-height: 34px; font-size: 12.5px; line-height: 1.35; } .oyrk button { min-height: 48px; font-weight: 700; }
@@ -1050,7 +1050,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.226" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.227" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1059,7 +1059,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.226" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.227" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1123,7 +1123,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.226"></script>
+<script src="emoji.js?v=2.1.227"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -2183,20 +2183,22 @@ window.mpPage = function () { if (!me || !isSahip()) return; sheet("maaspuan", `
 const bakuGun = (ms = Date.now()) => new Date(ms + 4 * 3600_000).toISOString().slice(0, 10);
 const oyKy = { bas: null, bit: null, r: null, so: "roket", s: null, busy: false, hata: "" };
 const OY_KISA = { aslan: "🦁", rulet: "🎡", roket: "🚀" };
-function oyKyHtml() { if (!oyKy.bas) { oyKy.bas = oyKy.bit = bakuGun(); }
-  return `<div class="oyky"><div class="oykyt"><input type="date" id="oyKyB" value="${oyKy.bas}" aria-label="Başlangıç"><span>–</span><input type="date" id="oyKyE" value="${oyKy.bit}" aria-label="Bitiş"><button type="button" class="go" onclick="oyKyAl()">Göster</button></div>
+function oyKyHtml() { if (!oyKy.bas) { oyKy.bas = oyKy.bit = bakuGun(); } oyKy.sanal = oySanal;
+  return `<div class="oyky"><div class="seg oykysec">${[["gercek", "📊 Gerçek"], ["sanal", "🧪 Sanal"]].map(([v, ad]) => `<button type="button" data-oyks="${v}" class="${(v === "sanal") === oyKy.sanal ? "on" : ""}" onclick="oyKySec(${v === "sanal"})">${ad}</button>`).join("")}</div><div class="oykyt"><input type="date" id="oyKyB" value="${oyKy.bas}" aria-label="Başlangıç"><span>–</span><input type="date" id="oyKyE" value="${oyKy.bit}" aria-label="Bitiş"><button type="button" class="go" onclick="oyKyAl()">Göster</button></div>
     <div class="oykyh">${[["Bugün", 0, 0], ["Dün", 1, 1], ["7 gün", 6, 0], ["30 gün", 29, 0]].map(([ad, a, b]) => `<button type="button" onclick="oyKyHizli(${a},${b})">${ad}</button>`).join("")}</div>
     <div id="oyKyGov"><div class="s" style="min-height:120px;padding:10px 2px">⏳ okunuyor…</div></div>
     <h4 class="oykyb">🎯 Oyun sonuçları</h4><div class="seg seg3">${["aslan", "rulet", "roket"].map((o) => `<button type="button" data-oyso="${o}" class="${o === oyKy.so ? "on" : ""}" onclick="oySoSec('${o}')">${OY_AD[o]}</button>`).join("")}</div>
     <div id="oySoGov" class="oyso"></div></div>`; }
+function oyKySec(v) { if (oyKy.sanal === v) return; oyKy.sanal = v; document.querySelectorAll("[data-oyks]").forEach((b) => b.classList.toggle("on", (b.dataset.oyks === "sanal") === v)); oyKy.r = null; const g = $("oyKyGov"); if (g) g.innerHTML = `<div class="s" style="min-height:120px;padding:10px 2px">⏳ okunuyor…</div>`; oyKyYukle(); }
 function oyKyHizli(a, b) { oyKy.bas = bakuGun(Date.now() - a * 86400_000); oyKy.bit = bakuGun(Date.now() - b * 86400_000); const x = $("oyKyB"), y = $("oyKyE"); if (x) x.value = oyKy.bas; if (y) y.value = oyKy.bit; oyKyYukle(); }
 function oyKyAl() { const x = ($("oyKyB") || {}).value, y = ($("oyKyE") || {}).value; if (!x || !y || x > y) { toast("Tarih aralığı geçersiz", true); return; } oyKy.bas = x; oyKy.bit = y; oyKyYukle(); }
 function oySoSec(o) { oyKy.so = o; document.querySelectorAll("[data-oyso]").forEach((b) => b.classList.toggle("on", b.dataset.oyso === o)); oyKy.s = null; oySoYukle(); }
 const oyN = (n) => (n == null ? "–" : Number(n).toLocaleString("tr-TR"));
 const oyNet = (n) => `<b class="${n > 0 ? "oyart" : n < 0 ? "oyeks" : ""}">${n > 0 ? "+" : ""}${oyN(n)}</b>`;
 const oySaat = (t) => { const d = new Date(Date.parse(t) + 4 * 3600_000).toISOString(); return d.slice(5, 10).split("-").reverse().join(".") + " " + d.slice(11, 19); };
-async function oyKyYukle() { if (!oyBilet || oyKy.busy) return; oyKy.busy = true; let r = null;
-  try { r = await api("oyun_rapor", { bilet: oyBilet, bas: oyKy.bas, bit: oyKy.bit }); } catch (e) { r = { error: "Bağlantı yok" }; } oyKy.busy = false;
+async function oyKyYukle() { if (!oyBilet) return; if (oyKy.busy) { oyKy.yeniden = true; return; } oyKy.busy = true; let r = null; const sn = !!oyKy.sanal;
+  try { r = sn ? await api("oyun_sanal", { bilet: oyBilet, islem: "kayit", bas: oyKy.bas, bit: oyKy.bit }) /* 🧪 yalnız sanal defter */ : await api("oyun_rapor", { bilet: oyBilet, bas: oyKy.bas, bit: oyKy.bit }); } catch (e) { r = { error: "Bağlantı yok" }; } oyKy.busy = false;
+  if (oyKy.yeniden || sn !== !!oyKy.sanal) { oyKy.yeniden = false; oyKyYukle(); return; }
   if (r && r.kod === "bilet") { oyBilet = null; oyBiletYaz(null); oyunDolur(); return; }
   oyKy.r = r && r.rapor; oyKy.hata = r && r.error ? r.error : ""; oyKyCiz(); oySoYukle(); }
 function oyKyCiz() { const g = $("oyKyGov"); if (!g) return; const r = oyKy.r; if (!r) { g.innerHTML = `<div class="s" style="min-height:120px;padding:10px 2px">⚠️ ${esc(oyKy.hata || "okunamadı")}</div>`; return; }
@@ -2207,11 +2209,11 @@ function oyKyCiz() { const g = $("oyKyGov"); if (!g) return; const r = oyKy.r; i
   const alan = (x) => { const a = (x.ayrinti && x.ayrinti.alanlar) || {}, ad = x.oyun === "aslan" ? { 1: "🐯", 2: "🤝", 3: "🦁" } : { 1: "0", 2: "1-12", 3: "13-24", 4: "25-36", 5: "🔴", 6: "⚫", 7: "Çift", 8: "Tek" };
     if (x.oyun === "roket") { const tf = (x.ayrinti && x.ayrinti.taraflar) || {}; return Object.entries(tf).map(([p, v]) => `${p === "1" ? "Sol" : "Sağ"} ${oyN(v.bet)}${v.win > 0 ? " ✓×" + (v.win / v.bet).toFixed(2) : ""}`).join(" · ") + ` → 💥×${x.oran ?? "?"}`; }
     return Object.entries(a).map(([k, v]) => `${ad[k] || k} ${oyN(v)}`).join(" · ") + " → " + (x.oyun === "aslan" ? ({ kaplan: "🐯", berabere: "🤝", aslan: "🦁" }[x.sonuc_ad] || "?") : x.sayi != null ? `${x.sayi} ${x.renk === "kirmizi" ? "🔴" : x.renk === "siyah" ? "⚫" : "🟢"}` : "?"); };
-  g.innerHTML = `<div class="oykys"><div><small>Bakiye şimdi</small><b>${oyN(r.simdi)} 🪙</b></div><div><small>Net</small>${oyNet(t.kazanc - t.bahis)}</div><div><small>Bahis</small><b>${oyN(t.bahis)}</b></div><div><small>Geri gelen</small><b>${oyN(t.kazanc)}</b></div><div><small>Tur</small><b>${oyN(t.tur)}</b></div><div><small>✅ / ❌</small><b>${oyN(t.tutan)} / ${oyN(t.tutmayan)}</b></div></div>
-    <div class="s">Hesap: ${r.hesap === "bayi" ? "🏪 Bayi" : "👤 Selçuk"} · ${r.bas === r.bit ? r.bas : r.bas + " – " + r.bit} (Bakü)</div>
+  g.innerHTML = `<div class="oykys"><div><small>${r.hesap === "sanal" ? "Sanal bakiye" : "Bakiye şimdi"}</small><b>${oyN(r.simdi)} ${r.hesap === "sanal" ? "🧪" : "🪙"}</b></div><div><small>Net</small>${oyNet(t.kazanc - t.bahis)}</div><div><small>Bahis</small><b>${oyN(t.bahis)}</b></div><div><small>Geri gelen</small><b>${oyN(t.kazanc)}</b></div><div><small>Tur</small><b>${oyN(t.tur)}</b></div><div><small>✅ / ❌</small><b>${oyN(t.tutan)} / ${oyN(t.tutmayan)}</b></div></div>
+    <div class="s">Hesap: ${r.hesap === "sanal" ? "🧪 Sanal (100 milyonla başladı · gerçek coinle ilgisi yok)" : r.hesap === "bayi" ? "🏪 Bayi" : "👤 Selçuk"} · ${r.bas === r.bit ? r.bas : r.bas + " – " + r.bit} (Bakü)</div>
     ${Object.keys(oy).length ? `<table class="oykyt2"><tr><th>Oyun</th><th>Tur</th><th>Bahis</th><th>Gelen</th><th>Net</th></tr>${Object.entries(oy).map(([o, v]) => `<tr><td>${OY_AD[o]}</td><td>${oyN(v.tur)}</td><td>${oyN(v.bahis)}</td><td>${oyN(v.kazanc)}</td><td>${oyNet(v.kazanc - v.bahis)}</td></tr>`).join("")}</table>` : `<div class="s" style="padding:8px 2px">Bu aralıkta bahis yok.</div>`}
     ${gunler.length ? `<h4 class="oykyb">📅 Günler</h4><table class="oykyt2"><tr><th>Gün</th><th>Bahis</th><th>Net</th><th>Bakiye (ilk → son)</th></tr>${gunler.map((d) => { const x = gun[d] || { bahis: 0, kazanc: 0 }, b = bk[d]; return `<tr><td>${d.slice(5).split("-").reverse().join(".")}</td><td>${oyN(x.bahis)}</td><td>${oyNet(x.kazanc - x.bahis)}</td><td>${b ? `${oyN(b.ilk)} → ${oyN(b.son)}` : "–"}</td></tr>`; }).join("")}</table>` : ""}
-    ${(r.turlar || []).length ? `<h4 class="oykyb">🧾 Turlarım (son ${r.turlar.length})</h4><div class="oykyl">${r.turlar.map((x) => `<div><span>${x.kazanc > 0 ? "✅" : "❌"} ${OY_KISA[x.oyun]} <small>${oySaat(x.at)} · #${x.tur}</small></span><span class="oykya">${esc(alan(x))}</span><span>${oyNet(x.kazanc - x.bahis)}</span></div>`).join("")}</div>` : ""}`; }
+    ${(r.turlar || []).length ? `<h4 class="oykyb">🧾 Turlarım (son ${r.turlar.length})</h4><div class="oykyl">${r.turlar.map((x) => `<div><span>${x.bekliyor ? "⏳" : x.kazanc > 0 ? "✅" : "❌"} ${OY_KISA[x.oyun]} <small>${oySaat(x.at)} · #${x.tur}</small></span><span class="oykya">${esc(alan(x))}</span><span>${oyNet(x.kazanc - x.bahis)}</span></div>`).join("")}</div>` : ""}`; }
 async function oySoYukle(daha) { const g = $("oySoGov"); if (!g || !oyBilet) return; const o = oyKy.so, once = daha && oyKy.s && oyKy.s.satirlar.length ? oyKy.s.satirlar[oyKy.s.satirlar.length - 1].tur : null;
   let r = null; try { r = await api("oyun_sonuc", { bilet: oyBilet, oyun: o, bas: oyKy.bas, bit: oyKy.bit, ...(once ? { once } : {}) }); } catch (e) { r = { error: "Bağlantı yok" }; }
   if (o !== oyKy.so) return; if (!r || !r.sonuc) { g.innerHTML = `<div class="s">⚠️ ${esc((r && r.error) || "okunamadı")}</div>`; return; }
@@ -2280,10 +2282,11 @@ async function oyAyTik() { if (oyAyBusy || oyAyD === null || !isSahip()) return;
   if (yedekMod) { onayKart({ baslik: "Şu an değiştirilemez", metin: "Sunucu yedek modunda: Oyunlar anahtarı yalnız okunur.", onay: "Tamam", vazgec: "Kapat" }); return; }
   oyAyBusy = true; let ok = false; try { ok = await onayKart({ baslik: yeni ? "Oyunlar açılsın mı?" : "Oyunlar gizlensin mi?", metin: yeni ? "Ayarlar › Özellikler'de \"Oyunlar\" sayfası ve oyun geliri görünür olur; girişte işlem PIN'iniz istenir. Bahisler seçili Sugo hesabının coin bakiyesinden düşer." : "Oyunlar sayfası gizlenir, bahis yapılamaz. Sonuç kaydı sürer.", onay: yeni ? "Evet, aç" : "Evet, gizle", vazgec: "Vazgeç" }); } finally { oyAyBusy = false; }
   if (!ok || !isSahip()) return; oyAyBusy = true; oyAyCiz(); try { await oyAyKaydet({ acik: yeni }, (a) => a.acik ? "🎮 Oyunlar açık" : "✅ Oyunlar gizlendi"); } finally { oyAyBusy = false; oyAyCiz(); } }
-async function oyHesapSec(h) { if (oyAyBusy || !isSahip() || !oyAyD || oyAyD.hesap === h) return;
+async function oyHesapSec(h) { if (oySanal && oyAyD && oyAyD.hesap === h) { oySanalSec(false); return; } // 🧪 sanaldan aynı gerçek hesaba dönüş: sunucuya yazmaz
+  if (oyAyBusy || !isSahip() || !oyAyD || oyAyD.hesap === h) return;
   const ok = await onayKart({ baslik: h === "bayi" ? "Oyunlar bayi hesabına geçsin mi?" : "Oyunlar Selçuk hesabına geçsin mi?", metin: h === "bayi" ? "Bahisler BAYİ hesabının (109476943) coin bakiyesinden düşer. Bağlantı birkaç saniye içinde bayi hesabıyla yeniden kurulur." : "Bahisler Selçuk hesabının (292920445) coin bakiyesinden düşer.", onay: "Evet, geç", vazgec: "Vazgeç" });
-  if (!ok) return; oyAyBusy = true; try { if (await oyAyKaydet({ hesap: h }, (a) => a.hesap === "bayi" ? "🏪 Oyunlar bayi hesabında" : "👤 Oyunlar Selçuk hesabında")) { oyOz = {}; oyMsg = "⏳ hesap değişiyor…"; const k = $("oyKok"); if (k) k.innerHTML = oyHtml(oySek); } } finally { oyAyBusy = false; } oyHesapCiz(); }
-function oyHesapCiz() { const h = (oyAyD && oyAyD.hesap) || "selcuk"; document.querySelectorAll("[data-oyhs]").forEach((b) => { const on = b.dataset.oyhs === h; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
+  if (!ok) return; if (oySanal) oySanalSec(false); oyAyBusy = true; try { if (await oyAyKaydet({ hesap: h }, (a) => a.hesap === "bayi" ? "🏪 Oyunlar bayi hesabında" : "👤 Oyunlar Selçuk hesabında")) { oyOz = {}; oyMsg = "⏳ hesap değişiyor…"; const k = $("oyKok"); if (k) k.innerHTML = oyHtml(oySek); } } finally { oyAyBusy = false; } oyHesapCiz(); }
+function oyHesapCiz() { const h = oySanal ? "sanal" : (oyAyD && oyAyD.hesap) || "selcuk"; document.querySelectorAll("[data-oyhs]").forEach((b) => { const on = b.dataset.oyhs === h; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
 // 🎮 (28.11) Ayarlar › Yönetim › Oyunlar — Sugo mini oyunları SELÇUK hesabıyla (yalnız ajans sahibi, kendi hesabında; sunucu: _shared/oyun.ts, yalnız Contabo).
 // Kullanıcı (aynen): "oyunlarda pin gerekmesin pinsiz oynanabilsin sadece o sekmeye geçerken pin istesin" → sayfaya her girişte PIN (oyun_ac → bilet), bahis / topla PIN'siz.
 // Yoklama: sayfa açık ve görünürken 1 sn'de bir (roket uçarken 0,5 sn) oyun_durum; sayfadan çıkınca durur (sunucu bağlantıyı 90 sn sonra kendisi kapatır).
@@ -2296,7 +2299,7 @@ const oyIid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.rando
 const oyTop = () => setOn() && setStack.length && setStack[setStack.length - 1].key === "oyun";
 const oySay1 = (n) => n == null ? "–" : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e4 ? Math.round(n / 1e3) + "K" : String(n);
 async function oyunPage() { if (!me || !isSahip() || !(oyAyD && oyAyD.acik)) return; oyAyAt = 0; oyAyTazele(); oySek = oySek || oySekOku(); oyBilet = oyBiletOku(); oyMsg = "";
-  sheet("oyun", `<h3>🎮 Oyunlar</h3><div class="oyhs"><span class="s">Hesap</span><div class="seg"><button type="button" data-oyhs="selcuk" onclick="oyHesapSec('selcuk')">👤 Selçuk</button><button type="button" data-oyhs="bayi" onclick="oyHesapSec('bayi')">🏪 Bayi</button></div></div>
+  sheet("oyun", `<h3>🎮 Oyunlar</h3><div class="oyhs"><span class="s">Hesap</span><div class="seg"><button type="button" data-oyhs="selcuk" onclick="oyHesapSec('selcuk')">👤 Selçuk</button><button type="button" data-oyhs="bayi" onclick="oyHesapSec('bayi')">🏪 Bayi</button><button type="button" data-oyhs="sanal" onclick="oySanalSec(true)">🧪 Sanal</button></div></div>
     <div class="seg oysek" role="tablist">${Object.keys(OY_AD).map((k) => `<button type="button" role="tab" data-oysek="${k}" aria-selected="${k === oySek}"${k === oySek ? ' class="on"' : ""} onclick="oySekSec('${k}')">${OY_AD[k]}</button>`).join("")}</div>
     <div id="oyKok">${oyHtml(oySek)}</div>`); oyHesapCiz(); }
 // 🔢 (28.11, kullanıcı: "her girişte şifre istemesin bir kere girdik mi 10 dakika şifre yok") PIN'den sonraki 10 dk Oyunlar'a yeniden girişte PIN sorulmaz
@@ -2365,19 +2368,41 @@ function oyRkYaz(o) { const v = oyRkSimdi(o) || "1.00", e = $("oyOran"); if (e &
 // açılması kolay olsun") YALNIZ İZLEME: tutar seçimi, bahis / topla düğmeleri, oto çekme gizli; alan kutuları yalnız gösterir (çarpan, havuz, kazanan).
 // Kod SİLİNMEDİ — geri açmak için: OY_OYNA = true (burada) + _shared/oyun.ts'te OYNAMA_ACIK = true (sunucu da bahsi kabul etsin).
 const OY_OYNA = false;
+// 🧪 (30.11) SANAL: kullanıcı (aynen) "oyunlarda Sanal diye bir sekme yap ve orada ben sanal parayla oynayayım 100 milyon bakiye ver sanala … oyunlar sadece
+// sanal sekmesinde aktif oynanabilir olsun o da sanal hali ile tabiki gerçek bakiyelerden asla ama asla gitmeyecek" · "selçuk ve bayi hesabının bakiyeleri
+// karıştırılmayacak oraya" · "yalıtılmış özel bir alan olacak". Hesap satırında 🧪 Sanal: bahis / topla YALNIZ oyun_sanal'a gider (sugo-oyun sanal defteri,
+// Sugo'ya hiçbir şey gitmez); ekrandaki bakiye / "benim" / son tur YALNIZ sanal defterden (gerçek Selçuk / Bayi bakiyesi gösterilmez). Canlı oyundan yalnız
+// aşama, çarpan, havuz, sonuç okunur. Gerçek hesaplar yalnız izleme (OY_OYNA). Kayıt › 🧪 Sanal: sanal defterin raporu.
+const OY_SANAL_LS = "bw_oy_sanal";
+let oySanal = (() => { try { return localStorage.getItem(OY_SANAL_LS) === "1"; } catch (e) { return false; } })();
+let oySv = {}, oySvAt = {}, oySvAnah = {}, oySvBusy = false;
+const oyOyna = () => OY_OYNA || oySanal;
+function oySanalOz(k, o) { const s = oySv[k], ayni = !!s && s.tur === o.tur;
+  return { ...o, bakiye: s ? s.bakiye : null, benim: ayni ? s.benim : {}, son_tur: s && s.son ? { tur: s.son.tur, bahis: s.son.bahis, kazanc: s.son.kazanc } : null,
+    roket: o.roket ? { ...o.roket, bets: ayni ? s.bets : {} } : o.roket }; }
+const oyGor = (k) => { const o = oyOz[k]; return o && oySanal ? oySanalOz(k, o) : o; };
+function oySanalSec(v) { if (oySanal === v) return; oySanal = v; try { localStorage.setItem(OY_SANAL_LS, v ? "1" : "0"); } catch (e) {} oyKuyruk = []; oyMsg = ""; oyHesapCiz();
+  const kk = $("oyKok"); if (kk) kk.innerHTML = oyHtml(oySek); if (oySek === "kayit") oyKyYukle(); else { if (v) oySvYukle(oySek); oyCiz(); } }
+async function oySvYukle(k) { if (!oySanal || !oyBilet || oySvBusy || !k || k === "kayit") return; oySvBusy = true; let r = null;
+  try { r = await api("oyun_sanal", { bilet: oyBilet, islem: "durum", oyun: k }); } catch (e) {} oySvBusy = false;
+  if (r && r.kod === "bilet") { const ilk = !!oyBilet; oyBilet = null; oyBiletYaz(null); if (ilk) oyunDolur(); return; }
+  if (r && r.sanal) { oySv[k] = r.sanal; oySvAt[k] = Date.now(); if (k === oySek && oySanal) oyCiz(); } }
+// tur / aşama değişince (sonuç sanal deftere yazıldıktan sonra) ve en geç 5 sn'de bir sanal durum tazelenir
+setInterval(() => { if (!oySanal || !oySek || oySek === "kayit" || !oyBilet || !oyTop()) return; const k = oySek, o = oyOz[k]; if (!o) return;
+  const an = o.tur + ":" + o.asama; if (oySvAnah[k] !== an) { oySvAnah[k] = an; setTimeout(() => oySvYukle(k), 700); return; } if (Date.now() - (oySvAt[k] || 0) > 5000) oySvYukle(k); }, 500);
 function oyHtml(k) { // iskelet: boyları sabit; değerler oyCiz'le dolar
   if (k === "kayit") return oyKyHtml();
-  const ust = `<div class="oyust"><span>🪙 <b id="oyBak">–</b> <span class="s" id="oyTur"></span></span><span class="oyas" id="oyAs">bağlanıyor…</span></div>`;
-  const chip = OY_OYNA ? `<div class="oychip" id="oyChip">${Array(6).fill('<button type="button" disabled>–</button>').join("")}</div>` : `<div class="oyakimn oyizle">👀 Yalnız izleme · oynama kapalı</div>`;
-  if (k === "roket") return `${ust}<div class="oyakim" id="oyAkim"></div><div class="oyakimn">Son 50 elin durumu · geçmiş sonuçlar bir sonraki eli belirlemez</div><div class="oyroran" id="oyOran">–</div>${chip}<div class="oyrk"${OY_OYNA ? "" : " hidden"}>${[1, 2].map((p) => `<div><b>${p === 1 ? "Sol" : "Sağ"}</b>
+  const ust = `<div class="oyust"><span>${oySanal ? "🧪" : "🪙"} <b id="oyBak">–</b> <span class="s" id="oyTur"></span></span><span class="oyas" id="oyAs">bağlanıyor…</span></div>`;
+  const oyn = oyOyna(), chip = (oySanal ? `<div class="oysanal">🧪 Sanal oyun · 100 milyon sanal bakiye · gerçek coin gitmez</div>` : "") + (oyn ? `<div class="oychip" id="oyChip">${Array(6).fill('<button type="button" disabled>–</button>').join("")}</div>` : `<div class="oyakimn oyizle">👀 Yalnız izleme · oynama kapalı · oynamak için 🧪 Sanal</div>`);
+  if (k === "roket") return `${ust}<div class="oyakim" id="oyAkim"></div><div class="oyakimn">Son 50 elin durumu · geçmiş sonuçlar bir sonraki eli belirlemez</div><div class="oyroran" id="oyOran">–</div>${chip}<div class="oyrk"${oyn ? "" : " hidden"}>${[1, 2].map((p) => `<div><b>${p === 1 ? "Sol" : "Sağ"}</b>
     <select id="oyOto${p}" onchange="oyOto[${p}]=this.value" aria-label="Otomatik çekilme"><option value="">Oto çekme: yok</option></select>
     <div class="s" id="oyRb${p}"></div><button type="button" class="go" id="oyRg${p}" onclick="oyRoket(${p})" disabled>Bahis yap</button></div>`).join("")}</div>
     <div class="oygec" id="oyGec"></div><div class="oymsg" id="oyMsg"></div>`;
-  return `${ust}<div class="oyakim" id="oyAkim"></div><div class="oyakimn">Son 50 elin durumu · geçmiş sonuçlar bir sonraki eli belirlemez</div>${chip}<div class="oyal n${OY_ALAN[k].length}${OY_OYNA ? "" : " izle"}" id="oyAl">${OY_ALAN[k].map(([i, ad]) => `<button type="button" data-oyal="${i}" onclick="oyBas(${i})" disabled><span>${ad}</span><small data-c>–</small><small data-h>–</small><small class="oyben" data-b></small></button>`).join("")}</div>
+  return `${ust}<div class="oyakim" id="oyAkim"></div><div class="oyakimn">Son 50 elin durumu · geçmiş sonuçlar bir sonraki eli belirlemez</div>${chip}<div class="oyal n${OY_ALAN[k].length}${oyn ? "" : " izle"}" id="oyAl">${OY_ALAN[k].map(([i, ad]) => `<button type="button" data-oyal="${i}" onclick="oyBas(${i})" disabled><span>${ad}</span><small data-c>–</small><small data-h>–</small><small class="oyben" data-b></small></button>`).join("")}</div>
     <div class="oygec" id="oyGec"></div><div class="oymsg" id="oyMsg"></div>`; }
 function oySet(id, v, html) { const e = $(id); if (!e) return; if (html) { if (e.__h !== v) { e.__h = v; e.innerHTML = v; } } else if (e.textContent !== v) e.textContent = v; }
-function oyCiz() { const k = oySek, o = oyOz[k]; if (!o || !$("oyKok")) return;
-  oySet("oyBak", oySay1(o.bakiye)); oySet("oyTur", o.tur ? "· tur " + o.tur : ""); oySayac();
+function oyCiz() { const k = oySek, o = oyGor(k); if (!o || !$("oyKok")) return; // 🧪 sanalda bakiye / benim / son tur sanal defterden
+  oySet("oyBak", oySanal ? oyN(o.bakiye) : oySay1(o.bakiye)); // 🧪 sanalda tam sayı (99.999.007) oySet("oyTur", o.tur ? "· tur " + o.tur : ""); oySayac();
   const w = (o.wager || []).slice(0, 6); if (!w.includes(oyChip[k])) oyChip[k] = w[0];
   oySet("oyChip", w.map((v) => `<button type="button" class="${v === oyChip[k] ? "on" : ""}" onclick="oyChipSec(${v})">${oySay1(v)}</button>`).join("") + Array(Math.max(0, 6 - w.length)).fill('<button type="button" disabled></button>').join(""), true);
   const bet = o.asama === "BET" && o.baglanti === "acik";
@@ -2393,7 +2418,7 @@ function oyCiz() { const k = oySek, o = oyOz[k]; if (!o || !$("oyKok")) return;
   } else { const kz = new Set(k === "aslan" ? (o.sonuc && o.sonuc.win_item ? [o.sonuc.win_item] : []) : ((o.sonuc && o.sonuc.win_items) || []));
     document.querySelectorAll("#oyAl [data-oyal]").forEach((b) => { const i = b.dataset.oyal, c = (o.carpan || {})[i];
       b.querySelector("[data-c]").textContent = c ? "×" + c : "–"; b.querySelector("[data-h]").textContent = "havuz " + oySay1((o.havuz || {})[i] || 0);
-      const m = (o.benim || {})[i]; b.querySelector("[data-b]").textContent = m ? "benim " + oySay1(m) : ""; b.disabled = !bet || !OY_OYNA; b.classList.toggle("kaz", o.asama !== "BET" && kz.has(Number(i))); });
+      const m = (o.benim || {})[i]; b.querySelector("[data-b]").textContent = m ? "benim " + oySay1(m) : ""; b.disabled = !bet || !oyOyna(); b.classList.toggle("kaz", o.asama !== "BET" && kz.has(Number(i))); });
     const st = o.son_tur && (o.son_tur.bahis || o.son_tur.kazanc) ? `<div class="oyst">son turum: ${oySay1(o.son_tur.bahis || 0)} → ${oySay1(o.son_tur.kazanc || 0)}</div>` : "";
     oySet("oyGec", ((o.gecmis || []).length ? (k === "aslan" ? oyAsGec(o.gecmis.slice(0, oyGecN())) : oyRuGec(o.gecmis.slice(0, oyGecN()))) + oyGecDug(o.gecmis) : "") + st, true); }
   oySet("oyAkim", oyAkim(k, o.gecmis || []), true); $("oyAkim") && ($("oyAkim").className = "oyakim " + (oyAkim.renk || ""));
@@ -2446,11 +2471,14 @@ function oyChipSec(v) { oyChip[oySek] = v; oyCiz(); }
 // sıra numarasıyla eşler (oyun_cekirdek iste/cevapla), ayrı iid mükerrer kaydı önler.
 const OY_ES = 5;
 let oyKuyruk = [], oyTamam = 0, oyHata = 0, oyUcus = 0;
-function oyGonder(b, bekle) { if (!oyBilet || !OY_OYNA) return; /* 👀 yalnız izleme */ const is = { b, bekle, oyun: oySek, iid: oyIid() }; if (b.topla) oyKuyruk.unshift(is); else oyKuyruk.push(is); oyKuyrukCiz(); oyKuyrukIsle(); }
+function oyGonder(b, bekle) { if (!oyBilet || !oyOyna()) return; /* 👀 yalnız izleme; 🧪 sanalda yalnız sanal */ const is = { b, bekle, oyun: oySek, iid: oyIid(), sanal: oySanal }; if (b.topla) oyKuyruk.unshift(is); else oyKuyruk.push(is); oyKuyrukCiz(); oyKuyrukIsle(); }
 function oyKuyrukCiz() { const n = oyKuyruk.length + oyUcus; if (n > 1) { oyMsg = `⏳ ${n} bahis gidiyor…`; oyCiz(); } }
 function oyKuyrukIsle() { while (oyUcus < OY_ES && oyKuyruk.length && oyBilet) oyTekGonder(oyKuyruk.shift()); }
 async function oyTekGonder(is) { oyUcus++; oyMesgul = true; if (oyUcus === 1 && !oyKuyruk.length) { oyMsg = is.bekle; oyCiz(); } else oyKuyrukCiz();
-  let r = null; try { r = await api("oyun_bahis", { oyun: is.oyun, bilet: oyBilet, iid: is.iid, ...is.b }); } catch (e) { r = { error: "Bağlantı yok — bahis gitmiş olabilir, bakiyeye bakın" }; }
+  let r = null; try { r = is.sanal ? await api("oyun_sanal", { bilet: oyBilet, islem: is.b.topla ? "topla" : "bahis", oyun: is.oyun, iid: is.iid, alan: is.b.item ?? is.b.pos, miktar: is.b.points, oto: is.b.rate ?? null, pos: is.b.pos }) // 🧪 yalnız sanal defter
+      : !OY_OYNA ? { error: "Oynama kapalı — yalnız 🧪 Sanal" } : await api("oyun_bahis", { oyun: is.oyun, bilet: oyBilet, iid: is.iid, ...is.b }); } catch (e) { r = { error: is.sanal ? "Bağlantı yok — sanal bahis gitmemiş olabilir" : "Bağlantı yok — bahis gitmiş olabilir, bakiyeye bakın" }; }
+  if (r && r.sanal) { oySv[is.oyun] = r.sanal; oySvAt[is.oyun] = Date.now(); }
+  if (is.sanal && r && r.ok === true) r.ok = is.b.topla ? `🧪 Toplandı ×${Number(r.oran).toFixed(2)} · +${oySay1(r.kazanc)}` : "🧪 Sanal bahis alındı";
   oyUcus--; oyMesgul = oyUcus > 0;
   if (r && r.kod === "bilet") { oyKuyruk = []; const ilk = !!oyBilet; oyBilet = null; oyBiletYaz(null); if (ilk) oyunDolur(); return; }
   if (r && r.ozet && is.oyun === oySek) { oyOz[is.oyun] = r.ozet; oyAt[is.oyun] = Date.now(); }
@@ -2461,7 +2489,7 @@ async function oyTekGonder(is) { oyUcus++; oyMesgul = true; if (oyUcus === 1 && 
   if (bos) { oyTamam = 0; oyHata = 0; } oyCiz(); oyKuyrukIsle(); }
 function oyBas(item) { const o = oyOz[oySek]; if (!o || o.asama !== "BET") return; const ad = (OY_ALAN[oySek].find((x) => x[0] === item) || [])[1] || item;
   oyGonder({ item, points: oyChip[oySek] }, `⏳ ${ad} · ${oySay1(oyChip[oySek])} 🪙 gönderiliyor…`); }
-function oyRoket(p) { const o = oyOz.roket, b = o && o.roket && o.roket.bets[p];
+function oyRoket(p) { const o = oyGor("roket"), b = o && o.roket && o.roket.bets[p];
   if (o && o.asama === "FLY" && b && b.bet > 0) { if (oyKuyruk.some((x) => x.b.topla && x.b.pos === p)) return; oyGonder({ topla: true, pos: p }, "⏳ toplanıyor…"); }
   else oyGonder({ pos: p, points: oyChip.roket, rate: oyOto[p] || null }, `⏳ ${p === 1 ? "Sol" : "Sağ"} · ${oySay1(oyChip.roket)} 🪙 gönderiliyor…`); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && oyTop() && oyBilet && !oyT) oyYokla(); });
@@ -8827,11 +8855,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.226"></script>
-<script src="durum.js?v=2.1.226"></script>
-<script src="odaemoji.js?v=2.1.226"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.226"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.226"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.226"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.227"></script>
+<script src="durum.js?v=2.1.227"></script>
+<script src="odaemoji.js?v=2.1.227"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.227"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.227"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.227"></script><!-- </sugo-veri> -->
 </body>
 </html>
