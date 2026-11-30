@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.223">
+<meta name="build" content="2.1.224">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.223">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.223">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.223">
+<link rel="manifest" href="manifest.json?v=2.1.224">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.224">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.224">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -440,6 +440,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .ouri { flex: none; min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); font-size: 15px; } .ouri:disabled { opacity: .6; } .ouhr .yzo { flex: none; transition: transform .15s; } .ouh[aria-expanded="true"] ~ .yzo { transform: rotate(180deg); }
   .oknr { justify-content: space-between; } .okna { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; } .oknb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .oknk { white-space: nowrap; } .oknn { margin: 2px 0 6px; color: var(--warn); } /* 🗣️ OK1 */
   .sscn { flex: none; font-size: 13px; font-weight: 700; } .sscn.k { color: #ec4899; } .sscn.e { color: #3b82f6; } .sub.sswrap { flex-wrap: wrap; overflow: visible; padding-left: 0; padding-right: 0; } .ssbiz { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); font-size: 12px; } /* 🏆 Sugo en çokları */
+  .sub.brsek { flex-wrap: wrap; overflow: visible; padding: 4px 0 8px; } .sub.brsek button { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1 1 0; min-width: 0; min-height: 52px; } .brsay { font-size: 12px; opacity: .85; font-variant-numeric: tabular-nums; white-space: nowrap; } .brbos { padding: 14px 4px; min-height: 60px; } #brL .t { display: flex; gap: 8px; min-width: 0; } .brad { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .brtu { flex: none; font-variant-numeric: tabular-nums; } #brL { height: min(56vh, 520px); overflow-y: auto; overscroll-behavior: contain; } /* 🧾 açık borç sekmeleri: liste alanı sabit (yüklenince pencere büyümesin) */
   .oub2 { padding: 0 10px 10px; } .ousek { margin-bottom: 6px; } .ouk { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 4px 2px; background: transparent; border: 0; border-radius: 0; border-top: 1px solid var(--line); color: var(--text); text-align: left; font-size: 14px; } .ouk .av { width: 34px; height: 34px; font-size: 13px; }
   .oun { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ousn { flex: none; width: 24px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; } .oup { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; } .oum { flex: none; font-size: 11px; color: var(--brand3); border: 1px solid var(--line); border-radius: 8px; padding: 0 5px; }
   .ouh2 { margin-top: 6px; font-weight: 600; font-size: 14px; } .ouyl { max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; } .ouboş, .ouft { padding: 8px 2px 0; } .ocpk .ocln { color: var(--warn); }
@@ -1049,7 +1050,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.223" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.224" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1058,7 +1059,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.223" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.224" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1122,7 +1123,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.223"></script>
+<script src="emoji.js?v=2.1.224"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -1409,7 +1410,7 @@ async function logout() { if (swOn()) { swBack(); return; } closeModal(); if (!(
   await api("logout", ps && ps.endpoint ? { endpoint: ps.endpoint } : {}); if (ps) { try { await ps.unsubscribe(); } catch (e) {} } } finally { /* AE: ağ / abonelik adımı hata verse de temizlik atlanmaz */ tok = ""; ["bw_tok", "bw_me", "bw_me_t", "bw_inbox", "bw_pane_om"].forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} });
   try { cacheClear(); rtBitir(); loginMsg("Çıkış yapıldı", "wait"); show("login"); } finally { oturumSil(); } } } /* önce giriş ekranı: temizlik görünür ekranı kaydırmaz */
 /** 🔐 T: çıkış / oturum düştü — kimlik, yönetici verisi ve çizilmiş ekranlar bellekten ve DOM'dan silinir (sonraki girişte me gelene kadar hiçbir yönetici öğesi kalmaz) */
-function oturumSil() { pinCache = null; try { ssSil(); } catch (e) {} /* 🏆 */ try { dvList = []; localStorage.removeItem("bw_dvstrip"); const d = $("dvStrip"); if (d) d.innerHTML = ""; } catch (e) {} /* 🔁 devir şeridi müşteri adı taşır */ try { oyBilet = null; oyBiletYaz(null); oyunDur(); oyAyD = null; localStorage.removeItem("bw_oyay"); oyNavCiz(); } catch (e) {} /* 🎮 oyun bileti */ /* 🔢 26.11: çıkışta PIN belleği */ try { gozSil(); } catch (e) {} /* 👁 HZ1 */ try { hhSil(); } catch (e) {} /* 💵 Haiku harcaması */ try { oknSil(); } catch (e) {} /* 🗣️ OK1 */ try { mpSil(); } catch (e) {} /* 🏆 maaş puanı */ omD = null; omBusy = false; try { localStorage.removeItem("bw_pane_om"); } catch (e) {} try { eaSil(); } catch (e) {} try { gsnSil(); } catch (e) {} try { gmSil(); } catch (e) {} try { IO.yonVeri = true; } catch (e) {} /* çıkışta Giriş/Çıkış belleği her durumda silinsin */ me = null; meGuven = false; try { yonSil(); } catch (e) {} try { ajData = null; dmData = null; coinData = null; setApStrip(""); apInboxAt = null; } catch (e) {} document.documentElement.classList.add("nyon", "ndurum"); /* çıkışta Durum sekmesi de kapanır: sonraki girişte me gelene kadar (izin bilinmiyor) görünmez */
+function oturumSil() { pinCache = null; try { brSil(); } catch (e) {} /* 🧾 borçlu adları */ try { ssSil(); } catch (e) {} /* 🏆 */ try { dvList = []; localStorage.removeItem("bw_dvstrip"); const d = $("dvStrip"); if (d) d.innerHTML = ""; } catch (e) {} /* 🔁 devir şeridi müşteri adı taşır */ try { oyBilet = null; oyBiletYaz(null); oyunDur(); oyAyD = null; localStorage.removeItem("bw_oyay"); oyNavCiz(); } catch (e) {} /* 🎮 oyun bileti */ /* 🔢 26.11: çıkışta PIN belleği */ try { gozSil(); } catch (e) {} /* 👁 HZ1 */ try { hhSil(); } catch (e) {} /* 💵 Haiku harcaması */ try { oknSil(); } catch (e) {} /* 🗣️ OK1 */ try { mpSil(); } catch (e) {} /* 🏆 maaş puanı */ omD = null; omBusy = false; try { localStorage.removeItem("bw_pane_om"); } catch (e) {} try { eaSil(); } catch (e) {} try { gsnSil(); } catch (e) {} try { gmSil(); } catch (e) {} try { IO.yonVeri = true; } catch (e) {} /* çıkışta Giriş/Çıkış belleği her durumda silinsin */ me = null; meGuven = false; try { yonSil(); } catch (e) {} try { ajData = null; dmData = null; coinData = null; setApStrip(""); apInboxAt = null; } catch (e) {} document.documentElement.classList.add("nyon", "ndurum"); /* çıkışta Durum sekmesi de kapanır: sonraki girişte me gelene kadar (izin bilinmiyor) görünmez */
   for (const id of ["ajBody", "dmBody", "coinBody", "cardBody"]) { const el = $(id); if (el) el.innerHTML = SKEL[id] ? SKEL[id]() : ""; }
   for (const id of ["nkBody", "pfBody"]) { const el = $(id); if (el) el.innerHTML = ""; } /* oda: yalnız sohbet kutusu (yonSil); koltuk / dinleyici herkesin · ödenmemiş müşteri bozumu şeridi ekip verisi: kalır (girişte yer değişmesin) */ }
 
@@ -4772,13 +4773,44 @@ async function ogAyYukle(ay, zorla) { if (ogAyBusy || (ogAyD[ay] && !zorla)) { o
 function ogAyCiz() { const e = $("ogListe"); if (e) e.innerHTML = ogListeHtml(); }
 function ogAyGit(d) { const buAy = bakuGun().slice(0, 7), y = ogAyKay(ogAy || buAy, d); if (y > buAy) return; ogAy = y; ogAyCiz(); ogAyYukle(y); }
 function ogAc() { ogAy = bakuGun().slice(0, 7); openModal(`<h3>🎮 Oyun geliri · aylık</h3><div id="ogListe">${ogListeHtml()}</div>`); ogAyYukle(ogAy, true); }
+// 🧾 (30.11) Coins › "Bize açık borç" kartına dokununca sekmeli liste: Bugün · Dün · Tümü (sekmede adet + kalan toplamı). Kullanıcı (aynen): "web bayide bize açık borçlara tıklayınca bugünkü borçlar dünkü borçlar ve tüm borçları görüntüleyebileceğimiz bir yer yap sekme sekme"
+//   Sunucu acik_borclar (bayi-web; v_debts okuması, kartla aynı küme; gün = coins_overview'daki Bakü günü). Yalnız görüntü (kapatma / düzenleme yok). Önce bellekteki son liste, sonra sunucu; Tümü 50'şer ("daha fazla").
+const BR_SEK = [["bugun", "Bugün"], ["dun", "Dün"], ["tum", "Tümü"]];
+let br = { donem: "bugun", sayac: null, d: {}, yuk: "", hata: "", tk: 0 };
+function brSil() { br = { donem: "bugun", sayac: null, d: {}, yuk: "", hata: "", tk: br.tk + 1 }; }
+const brSaat = (t, tarihli) => { const ms = Date.parse(t); if (!Number.isFinite(ms)) return ""; const x = new Date(ms + 4 * 3600e3).toISOString(); return (tarihli ? x.slice(8, 10) + "." + x.slice(5, 7) + " " : "") + x.slice(11, 16); }; // Bakü saati (sekmeler Bakü gününe göre)
+function brSatir(x, tum) { const ad = x.ad || (x.uid ? "UID " + x.uid : "Adsız"), uid = /^\d{3,15}$/.test(String(x.uid || "")) ? String(x.uid) : "";
+  const ne = [x.siparis ? `🪙 ${x.siparis.coins != null ? nf(x.siparis.coins) + " coin " : ""}satışı` : "", x.not ? "📝 " + esc(String(x.not)) : ""].filter(Boolean).join(" · ");
+  const od = x.odenen > 0 ? `<div class="s">tutar ${azn(x.tutar)} · ödenen ${azn(x.odenen)}</div>` : "";
+  const ic = `<div class="av">${avHtml(ad, uid && people[uid] ? people[uid].av : "")}</div><div class="b"><div class="t"><b class="brad">${esc(ad)}</b><b class="brtu">${azn(x.kalan)}</b></div>
+    <div class="s">🕘 ${esc(brSaat(x.at, tum))}${uid ? " · UID " + esc(uid) : ""}</div>${ne ? `<div class="s">${ne}</div>` : ""}${od}${x.haric ? `<div class="s" style="color:#fbbf24">⏸ hesaba katılmıyor (dışarıda tutuldu)</div>` : ""}</div>`;
+  return uid ? `<div class="row" role="button" tabindex="0" onclick="borcSatirAc('${uid}')">${ic}</div>` : `<div class="row" style="cursor:default">${ic}</div>`; }
+function brHtml() { const S = br.sayac, D = br.d[br.donem];
+  const sek = `<div class="sub osel brsek" role="tablist" aria-label="Dönem">${BR_SEK.map(([k, t]) => { const c = S && S[k]; return `<button role="tab" data-br="${k}" class="${br.donem === k ? "on" : ""}" aria-selected="${br.donem === k}" onclick="borcSek('${k}')"><span>${t}</span><span class="brsay">${c ? `${c.n} · ${azn(c.azn)}` : "…"}</span></button>`; }).join("")}</div>`;
+  let govde;
+  if (!D) govde = `<div class="s brbos">${br.hata ? "⚠️ " + esc(br.hata) : "⏳ Yükleniyor…"}</div>`;
+  else govde = (D.satirlar.length ? D.satirlar.map((x) => brSatir(x, br.donem === "tum")).join("") : `<div class="s brbos">${br.donem === "bugun" ? "Bugün açılan, hâlâ açık borç yok" : br.donem === "dun" ? "Dün açılan, hâlâ açık borç yok" : "Açık borç yok"}</div>`)
+    + (D.sonraki != null ? `<div style="padding:10px;text-align:center"><button onclick="borcDaha()"${br.yuk ? " disabled" : ""}>${br.yuk === "daha" ? "⏳ Yükleniyor…" : "⬇️ Daha fazla (+50)"}</button></div>` : "")
+    + (br.hata ? `<div class="s" style="padding:6px 2px;color:#fbbf24">⚠️ ${esc(br.hata)} · son okunan liste gösteriliyor</div>` : "");
+  return sek + `<div id="brL">${govde}</div><div class="s" style="padding:8px 2px">Saatler Bakü saati; gün 00:00'da başlar, borç açıldığı güne yazılır. Tutar kalan borçtur. Yalnız görüntü.</div>`; }
+function brCiz() { const e = $("brW"); if (e) e.innerHTML = brHtml(); }
+async function brYukle(donem, daha) { const D = br.d[donem], ofs = daha && D && D.sonraki != null ? D.sonraki : 0; if (br.yuk) return; br.yuk = daha ? "daha" : "bas"; const tk = ++br.tk; if (daha) brCiz();
+  try { const r = await api("acik_borclar", { donem, ...(ofs ? { ofs } : {}) }); if (tk !== br.tk) return; const x = r && !r.error && r.report;
+    if (x && Array.isArray(x.satirlar) && x.sayac) { br.sayac = x.sayac; br.hata = ""; br.d[donem] = { satirlar: daha && D ? D.satirlar.concat(x.satirlar.filter((y) => !D.satirlar.some((z) => z.id === y.id))) : x.satirlar, sonraki: x.sonraki ?? null, at: Date.now() }; }
+    else br.hata = r && r.yedek ? "Yedek modunda borçlar okunmuyor" : String((r && r.error) || "Okunamadı").split("\n")[0]; }
+  catch (e) { if (tk === br.tk) br.hata = "Bağlantı yok"; } finally { if (tk === br.tk) { br.yuk = ""; brCiz(); } } }
+window.borcAc = function () { if (!br.sayac && coinData && coinData.debt) br.sayac = { tum: { n: coinData.debt.n || 0, azn: coinData.debt.azn || 0 } }; br.hata = "";
+  openModal(`<h3 style="margin:0 0 6px">🧾 Bize açık borçlar</h3><div id="brW">${brHtml()}</div><button class="owx" style="width:100%;margin-top:10px;min-height:44px" onclick="closeModal()">Kapat</button>`); brYukle(br.donem, false); };
+window.borcSek = function (k) { if (br.donem === k || !BR_SEK.some((x) => x[0] === k)) return; br.donem = k; br.hata = ""; brCiz(); const D = br.d[k]; if (!D || Date.now() - D.at > 30_000) { br.yuk = ""; br.tk++; brYukle(k, false); } };
+window.borcDaha = function () { if (!br.yuk) brYukle(br.donem, true); };
+window.borcSatirAc = function (uid) { if (!/^\d{3,15}$/.test(String(uid))) return; closeModal(); pick(String(uid)); };
 function renderCoins() { const c = coinData; if (!c) return; const td = c.today || {}, wk = c.week || {}, du = c.dm_unpaid || {}, db = c.debt || {}, low = c.stock != null && c.low_coin > 0 && c.stock < c.low_coin;
   if ($("hStock")) $("hStock").style.color = low && !ustSabit() ? "#f87171" : ""; // 🪙 "960K" açıkken düşük bakiye rengi de görünmez
   $("coinBody").innerHTML = `${low ? `<div class="card" style="border-color:#ef4444;background:rgba(239,68,68,.12)">🔻 <b>Coin bakiyesi düşük:</b> ${nf(c.stock)} · eşik ${nf(c.low_coin)}. Coin alın.</div>` : ""}<div class="grid"><div class="card" style="grid-column:1/-1;border-color:#f59e0b"><div class="k"><span class="gc"></span> Coin bakiyemiz (bayi paneli)</div><div class="v" style="font-size:28px;color:#fbbf24">${c.stock != null ? nf(c.stock) : "—"}</div><div class="s">${c.stock_at ? "son okuma " + rel(Date.parse(c.stock_at)) : ""}${c.stock != null ? " · ≈ " + azn(Math.round(c.stock / 1000 * 100) / 100) + " değerinde (1000 coin = 1 ₼)" : ""}</div>${c.recall && c.recall.pending_n > 0 ? `<div class="s rcsum">↩️ İade bekleyen: <b>${nf(c.recall.pending_coins)} coin</b> (${c.recall.pending_n} sipariş)</div>` : ""}</div>
       <div class="card"><div class="k">📅 Bugün gönderilen</div><div class="v">${nf(td.coins)}</div><div class="s">${td.n || 0} satış · ${azn(td.azn || 0)}</div></div>
       <div class="card"><div class="k">🗓️ Son 7 gün</div><div class="v">${nf(wk.coins)}</div><div class="s">${wk.n || 0} satış · ${azn(wk.azn || 0)}</div></div>
       <div class="card" onclick="tab('dm')" style="cursor:pointer"><div class="k">💎 Ödenmemiş elmas</div><div class="v">${azn(du.pay || 0)}</div><div class="s">${du.n || 0} bozum › Elmas</div></div>
-      <div class="card"><div class="k">🧾 Bize açık borç</div><div class="v">${azn(db.azn || 0)}</div><div class="s">${db.n || 0} borç</div></div></div>
+      <div class="card" id="borcKart" role="button" tabindex="0" onclick="borcAc()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();borcAc()}" style="cursor:pointer"><div class="k">🧾 Bize açık borç</div><div class="v">${azn(db.azn || 0)}</div><div class="s">${db.n || 0} borç › Bugün · Dün · Tümü</div></div></div>
     ${cbBtnHtml()}
     <div class="csub" role="tablist">${[["gon", "📤 Gönderdiklerimiz"], ["io", "↕️ Giriş / Çıkış"]].map(([k, l]) => `<button role="tab" data-cs="${k}" class="${coinSub === k ? "on" : ""}" aria-selected="${coinSub === k}" onclick="coinSubSet('${k}')">${l}</button>`).join("")}</div>
     ${coinSub === "io" ? `<div id="ioBox">${ioHtml()}</div>` : `<div style="padding:0 10px"><button class="fullbtn" onclick="crOpen()"><span class="gc"></span> Tüm coin hareketleri (gönderilen / alınan)</button></div>
@@ -8789,11 +8821,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.223"></script>
-<script src="durum.js?v=2.1.223"></script>
-<script src="odaemoji.js?v=2.1.223"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.223"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.223"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.223"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.224"></script>
+<script src="durum.js?v=2.1.224"></script>
+<script src="odaemoji.js?v=2.1.224"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.224"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.224"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.224"></script><!-- </sugo-veri> -->
 </body>
 </html>
