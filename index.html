@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.230">
+<meta name="build" content="2.1.231">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.230">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.230">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.230">
+<link rel="manifest" href="manifest.json?v=2.1.231">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.231">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.231">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -191,6 +191,9 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .hsplan { color: var(--text); font-weight: 600; overflow-wrap: anywhere; } /* 🧭 W29b: alış / kalem nasıl kapanacak (onaydan önce) */
   /* 🤝 W29d: özet + onay pencerenin altına YAPIŞIK (tek kaydırma: pencerenin kendisi; liste altından akar). Pencerenin alt dolgusunu da örter */
   .hsalt { position: sticky; bottom: calc(-16px - env(safe-area-inset-bottom)); z-index: 2; margin: 12px -16px calc(-16px - env(safe-area-inset-bottom)); padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 -6px 12px rgba(0,0,0,.18); }
+  .cbk { border-bottom: 1px solid var(--line); } .cbkb { display: flex; gap: 8px; align-items: center; padding: 6px 0; } .cbka { flex: 1; min-width: 0; min-height: 48px; text-align: left; display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; }
+  .cbkad { overflow-wrap: anywhere; unicode-bidi: plaintext; } .cbkk { flex: none; min-height: 48px; padding: 0 12px; } .cbfi { display: flex; flex-wrap: wrap; gap: 6px; } .cbfi button { min-height: 44px; }
+  #cbKM .paychips button { min-height: 44px; } #cbSAt .cbat { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line, #333); } .cbkap { margin-top: 10px; } .cbkap summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; } #cbKNot { width: 100%; height: 44px; font-size: 16px; }
   .hsalt .hssonuc { margin: 0 0 8px; padding: 6px 10px; font-size: 15px; }
   .hsparca { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px 10px; margin-top: 8px; min-width: 0; } .hspbas { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
   .hspx { min-width: 44px; min-height: 44px; padding: 0; } .hsptut { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; margin-top: 8px; }
@@ -1055,7 +1058,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.230" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.231" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1064,7 +1067,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.230" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.231" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1128,7 +1131,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.230"></script>
+<script src="emoji.js?v=2.1.231"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -4764,9 +4767,65 @@ function cbBtnHtml() { if (!cbOk()) return ""; const n = cbN();
   return `<button type="button" class="cbbtn" id="cbBtn" onclick="cbAc()"><span class="cbl">🪙 Coin bekleyen ödemeler</span><span id="cbSay">${!cbD ? "" : n ? `<b class="cbn">${n}</b>` : `<span class="cby">yok ✅</span>`}</span><span class="cbo">›</span></button>`; }
 function cbSatir(x) { const tut = x.tutar == null ? "—" : azn(x.tutar), dn = Number(x.deneme) || 0;
   return `<div class="row cbr"${x.conv ? ` role="button" data-cbc="${esc(String(x.conv))}"` : ""}><div class="b"><div class="cbt"><span><b>${tut}</b> · kart ···${esc(String(x.kart_son4 || "????"))}</span><span class="s">${pSaat(x.at)}</span></div>
-    <div class="s cbne">${esc(x.neden_tr || x.neden || "neden bilinmiyor")}</div><div class="s cbz">${dn ? `${dn} deneme` : "deneme yok"} · ${cbBekler(x.at)}${x.conv ? "" : " · sohbet yok"}</div>${x.neden === "fazla_isaretsiz" && isSahip() ? `<div class="cbfi"><button type="button" data-cbfi="${Number(x.bank_event_id) || 0}">🧾 Siparişe işaretle</button></div>` : ""}</div>${x.conv ? `<span class="cbo">›</span>` : ""}</div>`; }
+    <div class="s cbne">${esc(x.neden_tr || x.neden || "neden bilinmiyor")}</div><div class="s cbz">${dn ? `${dn} deneme` : "deneme yok"} · ${cbBekler(x.at)}${x.conv ? "" : " · sohbet yok"}</div><div class="cbfi">${x.neden === "fazla_isaretsiz" && isSahip() ? `<button type="button" data-cbfi="${Number(x.bank_event_id) || 0}">🧾 Siparişe işaretle</button>` : ""}${isSahip() ? `<button type="button" data-cbk1="${Number(x.bank_event_id) || 0}">🔒 Bu ödemeyi kapat</button>` : ""}</div></div>${x.conv ? `<span class="cbo">›</span>` : ""}</div>`; }
+// 🔒 (01.12) KAPATMA — kullanıcı (aynen): "coin bekleyen ödemeleri kapatabilelim web bayide" · "yani bazılarına kart veriyoruz ama coin göndermiyoruz borcundan düşüyorum ben o yüzden
+//   kişi bazında kapatabileyim". Liste kişiye (conv) göre gruplanır: ad · N ödeme · toplam → "Kapat" o kişinin O AN listede olan ödemelerini kapatır (neden + not → PIN). Kişi satırı açılınca
+//   tek tek ödeme + tek tek kapat. Kapatma yalnız bekleyen işaretini kapatır (borca yazmaz); Gölge kapalı ödemeye sonradan coin göndermez (koruma veritabanında, Gölge oturumu).
+//   Uçlar (Gölge): oto_golge_odeme_kapat { bank_event_ids, neden, not, istek, pin } · oto_golge_odeme_ac { bank_event_id, istek, pin } · oto_golge_coin_bekleyen { kapali: true } (son 7 gün). Yalnız sahip + PIN.
+const CB_NEDEN = [["borca", "Borca sayıldı"], ["elle_coin", "Coin elle gönderildi"], ["gonderilmeyecek", "Coin gönderilmeyecek"]];
+let cbKapali = new Set(), cbK = null, cbKap = null, cbKapAcik = false;
+const cbAd = (x) => String(x.ad || (x.conv ? ((inbox.find((y) => String(y.id) === String(x.conv)) || {}).n || "UID " + x.conv) : "Sohbeti bilinmeyen"));
+function cbGruplar() { const m = new Map(); for (const x of (cbD && cbD.bekleyen) || []) { const k = x.conv ? String(x.conv) : "-"; if (!m.has(k)) m.set(k, { k, ad: cbAd(x), L: [] }); m.get(k).L.push(x); }
+  return [...m.values()].map((g) => ({ ...g, top: Math.round(g.L.reduce((a, x) => a + (Number(x.tutar) || 0), 0) * 100) / 100, ilk: g.L.reduce((a, x) => (!a || x.at < a ? x.at : a), "") })); }
 function cbListeHtml() { const l = (cbD && cbD.bekleyen) || [];
-  return !cbD ? `<div class="s" style="padding:14px">${cbHata ? "⚠️ " + esc(cbHata) : "Okunuyor…"}</div>` : (l.length ? l.map(cbSatir).join("") : `<div style="padding:18px;text-align:center;font-size:15px">Bekleyen ödeme yok ✅</div>`) + `<div class="s cbh">${cbHata ? "⚠️ Son yenileme olmadı: " + esc(cbHata) : ""}</div>`; } // hata satırı hep yer tutar (kayma yok)
+  if (!cbD) return `<div class="s" style="padding:14px">${cbHata ? "⚠️ " + esc(cbHata) : "Okunuyor…"}</div>`;
+  const G = cbGruplar(), kap = isSahip() ? `<details class="cbkap" id="cbKapL"${cbKapAcik ? " open" : ""} ontoggle="cbKapToggle(this.open)"><summary>🔒 Kapatılanlar (son 7 gün)</summary><div id="cbKapIc">${cbKapHtml()}</div></details>` : "";
+  return (l.length ? G.map((g) => { const ac = !cbKapali.has(g.k); // varsayılan açık: ödemeler hemen görünür, başlığa dokununca katlanır
+    return `<div class="cbk" data-cbk="${esc(g.k)}"><div class="cbkb"><button type="button" class="cbka" data-cbka="${esc(g.k)}" aria-expanded="${ac}"><b class="cbkad">${esc(g.ad)}</b><span class="s">${g.L.length} ödeme · ${azn(g.top)} · ${cbBekler(g.ilk)}</span></button>${isSahip() ? `<button type="button" class="cbkk" data-cbkk="${esc(g.k)}">🔒 Kapat</button>` : ""}</div>${ac ? g.L.map(cbSatir).join("") : ""}</div>`; }).join("")
+    : `<div style="padding:18px;text-align:center;font-size:15px">Bekleyen ödeme yok ✅</div>`) + kap + `<div class="s cbh">${cbHata ? "⚠️ Son yenileme olmadı: " + esc(cbHata) : ""}</div>`; } // hata satırı hep yer tutar (kayma yok)
+function cbKapHtml() { if (!cbKap) return `<div class="s" style="padding:10px">Okunuyor…</div>`; if (cbKap.hata) return `<div class="s" style="padding:10px">⚠️ ${esc(cbKap.hata)}</div>`;
+  return cbKap.L.length ? cbKap.L.map((x) => `<div class="row cbr"><div class="b"><div class="cbt"><span><b>${esc(cbAd(x))}</b> · ${x.tutar == null ? "—" : azn(x.tutar)} · ···${esc(String(x.kart_son4 || "????"))}</span><span class="s">${pSaat(x.at)}</span></div>
+    <div class="s">${esc((CB_NEDEN.find((n) => n[0] === x.neden) || [0, x.neden || ""])[1])}${x.not ? " · " + esc(x.not) : ""} · ${esc(x.kim || "")} ${x.kapat_at ? pSaat(x.kapat_at) : ""}</div><div class="cbfi"><button type="button" data-cbgeri="${Number(x.bank_event_id) || 0}">↩️ Geri aç</button></div></div></div>`).join("") : `<div class="s" style="padding:10px">Son 7 günde kapatılan yok.</div>`; }
+async function cbKapToggle(acik) { cbKapAcik = acik; if (!acik) return; let r = null; try { r = await api("oto_golge_coin_bekleyen", { saat: 168, kapali: true }); } catch (e) { r = { error: "Bağlantı yok" }; }
+  cbKap = r && !r.error && Array.isArray(r.kapali) ? { L: r.kapali } : { L: [], hata: (r && r.error) || "Okunamadı" }; const e = $("cbKapIc"); if (e) e.innerHTML = cbKapHtml(); }
+/** Kapatma penceresi (aynı modal): özet + neden + not → PIN. ids = O AN ekranda olanlar (sunucu yalnız hâlâ bekleyenleri kapatır) */
+function cbKapatAc(k, be) { if (!isSahip()) return; const g = cbGruplar().find((x) => x.k === k); if (!g) return; const L = be ? g.L.filter((x) => Number(x.bank_event_id) === be) : g.L; if (!L.length) return;
+  const top = Math.round(L.reduce((a, x) => a + (Number(x.tutar) || 0), 0) * 100) / 100, bv = L.find((x) => x.borc != null), borc = bv ? Number(bv.borc) : null;
+  const borcaOlur = borc != null && borc > 0.009 && top <= borc + 0.005; // borçtan fazlaysa sunucu reddeder (kısmi kayıt yok): seçenek baştan kapalı
+  cbK = { ad: g.ad, L, ids: L.map((x) => Number(x.bank_event_id)), top, borc, borcaOlur, neden: borcaOlur ? "borca" : "", not: "", busy: false, hata: "", istek: dzUuid(), imza: "" }; cbKCiz(); }
+/** "Borca sayıldı" seçilince kart borç özetini söyler; olmuyorsa nedenini */
+function cbBorcMetni(st) { if (st.borc == null) return "Bu kişinin borcu okunamadı; \"Borca sayıldı\" seçilemez.";
+  if (st.borc <= 0.009) return "Bu kişinin açık borcu yok; \"Borca sayıldı\" seçilemez.";
+  if (!st.borcaOlur) return `Ödemeler (${azn(st.top)}) borçtan (${azn(st.borc)}) fazla; "Borca sayıldı" seçilemez. Başka neden seçin ya da tek tek kapatın.`;
+  return `Borç ${azn(st.borc)} → ${azn(Math.round((st.borc - st.top) * 100) / 100)}; ${azn(st.top)} borçtan düşülecek.`; }
+function cbKCiz() { const st = cbK; if (!st) return;
+  openModal(`<div class="dzm" id="cbKM"><h3>🔒 Bekleyen ödemeyi kapat</h3><div class="card" style="margin:0" id="cbKOz"><b class="cbkad">${esc(st.ad)}</b> · ${st.ids.length} ödeme · <b>${azn(st.top)}</b> kapatılacak</div>
+    <div class="s" style="margin-top:8px">Neden</div><div class="paychips" id="cbKN">${CB_NEDEN.map(([k, t]) => `<button type="button" data-cbn="${k}" class="${st.neden === k ? "on" : ""}" aria-pressed="${st.neden === k}" ${st.busy || (k === "borca" && !st.borcaOlur) ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>
+    <div class="s cbkbo" id="cbKB">${st.neden === "borca" || !st.borcaOlur ? esc(cbBorcMetni(st)) : "Borca dokunulmaz; yalnız \"coin bekliyor\" işareti kapanır."}</div>
+    <div class="s">Kapatılan ödemeye Gölge sonradan coin göndermez, para alarmı susar. Kayıt silinmez; "Kapatılanlar"dan geri açılabilir${st.neden === "borca" ? " (borçtan düşme de birlikte geri alınır)" : ""}.</div>
+    <div class="s" style="margin-top:8px">Not (isteğe bağlı)</div><input type="text" id="cbKNot" maxlength="200" autocomplete="off" value="${esc(st.not)}" ${st.busy ? "disabled" : ""}>
+    <div class="dzl"></div><div class="dzhata" id="cbKH" role="alert">${st.hata ? esc(st.hata) : ""}</div>
+    <div class="dzalt"><button type="button" ${st.busy ? "disabled" : ""} onclick="cbK=null;cbAc()">Vazgeç</button><button type="button" class="go" id="cbKGo" ${st.busy ? "disabled" : ""} onclick="cbKapatGo()" ${st.neden ? "" : "disabled"}>${st.busy ? "⏳ Kaydediliyor…" : !st.neden ? "Neden seçin" : st.neden === "borca" ? `🔒 Kapat ve ${azn(st.top)} borçtan düş` : `🔒 ${st.ids.length} ödemeyi kapat`}</button></div></div>`, true); }
+async function cbKapatGo() { const st = cbK; if (!st || st.busy || !isSahip() || !st.neden || (st.neden === "borca" && !st.borcaOlur)) return; st.busy = true; const n = $("cbKNot"); st.not = n ? n.value.trim() : st.not;
+  const body = { bank_event_ids: st.ids, neden: st.neden, not: st.not }, imza = JSON.stringify(body); if (imza !== st.imza) { st.imza = imza; st.istek = dzUuid(); } // girdi aynıysa AYNI kimlik: yeniden deneme ikinci kayıt açmaz
+  cbKCiz(); const pin = await askPin("Kapatmak için işlem PIN'iniz"); if (cbK !== st) return; if (!pin) { st.busy = false; cbKCiz(); return; }
+  let d; try { d = await api("oto_golge_odeme_kapat", { ...body, istek: st.istek, pin }); } catch (e) { d = { error: "Bağlantı hatası" }; }
+  if (cbK !== st) return; st.busy = false; if (d && d.pin === "wrong") pinCache = null;
+  if (!d || d.error) { st.hata = String((d && d.error) || "Olmadı"); cbKCiz(); return; }
+  const r = d.report || d, kn = Number(r.kapanan) || 0, at = Array.isArray(r.atlanan) ? r.atlanan.length : 0;
+  const ozet = `🔒 ${kn} ödeme kapatıldı${r.toplam != null ? " (" + azn(r.toplam) + ")" : ""}${r.borc_sonra != null ? " · borç " + azn(r.borc_once) + " → " + azn(r.borc_sonra) : ""}`;
+  cbK = null; cbKap = null; if (!at) { toast(ozet); cbAc(); return; }
+  // atlananlar tek tek gösterilir (ör. arada satış işareti bağlanmış ödeme): sayı yetmez, hangisi olduğu görünmeli
+  const sat = r.atlanan.map((y) => { const x = st.L.find((z) => Number(z.bank_event_id) === Number(y.bank_event_id)) || {};
+    return `<div class="row cbat"><span>${x.at ? esc(cbBekler(x.at)) + " · " : ""}<b>${x.tutar == null ? "—" : azn(x.tutar)}</b></span><span class="s">atlandı — ${y.neden === "zaten_kapali" ? "zaten kapalı" : "artık bekleyen değil (satış işareti bağlanmış olabilir)"}</span></div>`; }).join("");
+  cbKap = null; openModal(`<div id="cbKM" class="dz"><h3>Sonuç</h3><div class="s" id="cbSOz">${esc(ozet)}</div><div class="s" style="margin-top:8px"><b>${at} ödeme atlandı, dokunulmadı:</b></div><div id="cbSAt">${sat}</div>
+    <div class="dzalt"><button type="button" class="go" id="cbSTamam" onclick="closeModal();cbAc()">Tamam</button></div></div>`, true); }
+async function cbGeriAc(be) { if (!isSahip()) return; const x = ((cbKap && cbKap.L) || []).find((y) => Number(y.bank_event_id) === be); if (!x) return;
+  if (!(await onayKart({ baslik: "Ödeme yeniden açılsın mı?", metin: `${cbAd(x)} · ${x.tutar == null ? "—" : azn(x.tutar)} yeniden "coin bekliyor" olur.`, ayrinti: "Geri açınca ödeme yeniden bekleyen olur; coini elle gönderin." + (x.neden === "borca" ? " Borçtan düşülen tutar da geri alınır (borç yeniden artar)." : ""), onay: "Evet, geri aç" }))) return;
+  const pin = await askPin("Geri açmak için işlem PIN'iniz"); if (!pin) return;
+  let d; try { d = await api("oto_golge_odeme_ac", { bank_event_id: be, istek: dzUuid(), pin }); } catch (e) { d = { error: "Bağlantı hatası" }; }
+  if (d && d.pin === "wrong") pinCache = null; if (!d || d.error) { toast("❌ " + String((d && d.error) || "Olmadı"), true); return; }
+  toast(typeof d.ok === "string" ? d.ok : "↩️ Ödeme yeniden bekleyen"); cbKap = null; cbAc(); }
 function cbCiz() { const ok = cbOk(), n = ok ? cbN() : 0, rz = $("nCoin"); if (rz) { rz.hidden = !n; const t = n > 99 ? "99+" : String(n); if (rz.textContent !== t) rz.textContent = t; }
   const b = $("cbBtn"); if (!ok) { if (b) b.remove(); if ($("cbList")) closeModal(); return; } if (b) { const h = cbBtnHtml(); const y = h.match(/<span id="cbSay">([\s\S]*)<\/span><span class="cbo">/); if (y && $("cbSay").innerHTML !== y[1]) $("cbSay").innerHTML = y[1]; } else if (coinData && $("coinBody")) renderCoins();
   const L = $("cbList"); if (L) { const h = cbListeHtml(); if (L.innerHTML !== h) L.innerHTML = h; } }
@@ -4800,7 +4859,12 @@ async function fiSec(oid) { const x = fiAc.x, a = (fiAc.l || []).find((y) => Str
   const bel = !r || r.error === "Bağlantı yok" || r._http >= 500; // sonuç bilinmiyor: liste yenilenince anlaşılır
   onayKart({ baslik: bel ? "⚠️ Sonuç belirsiz" : "İşaretlenemedi", metin: bel ? "Bağlantı koptu; işaret yazılmış olabilir. Tekrar denemeden önce listeye bakın: satır kalktıysa yazılmıştır." : String((r && r.error) || "Olmadı") + "\nHiçbir şey yazılmadı.", onay: "Tamam", vazgec: "Kapat" }); if (bel) cbYukle(true); }
 document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("#cbList [data-cbfi], #fiList [data-fio]"); if (!t) return; e.stopPropagation(); if (t.dataset.cbfi) fiAc(Number(t.dataset.cbfi)); else fiSec(t.dataset.fio); }, true);
-document.addEventListener("click", (e) => { const r = e.target.closest && e.target.closest("#cbList [data-cbc]"); if (!r) return; const c = r.dataset.cbc; closeModal(); pick(c); });
+document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("#cbList [data-cbka], #cbList [data-cbkk], #cbList [data-cbgeri], #cbKM [data-cbn]"); if (t) { e.stopPropagation();
+    if (t.dataset.cbka != null) { const k = t.dataset.cbka; cbKapali.has(k) ? cbKapali.delete(k) : cbKapali.add(k); const L = $("cbList"); if (L) L.innerHTML = cbListeHtml(); }
+    else if (t.dataset.cbkk != null) cbKapatAc(t.dataset.cbkk); else if (t.dataset.cbgeri) cbGeriAc(Number(t.dataset.cbgeri));
+    else if (t.dataset.cbn && cbK && !cbK.busy && !(t.dataset.cbn === "borca" && !cbK.borcaOlur)) { const n = $("cbKNot"); if (n) cbK.not = n.value; cbK.neden = t.dataset.cbn; cbKCiz(); } return; }
+  const b1 = e.target.closest && e.target.closest("#cbList [data-cbk1]"); if (b1) { e.stopPropagation(); const k = b1.closest("[data-cbk]"); if (k) cbKapatAc(k.dataset.cbk, Number(b1.dataset.cbk1)); return; }
+  const r = e.target.closest && e.target.closest("#cbList [data-cbc]"); if (!r || e.target.closest("button")) return; const c = r.dataset.cbc; closeModal(); pick(c); });
 setInterval(() => { if (!cbOk() || document.visibilityState !== "visible") return; if (Date.now() - cbAt >= ($("cbList") ? 45_000 : 90_000) - 1500) cbYukle(true); }, 15_000);
 /** 🪙 W55 (0207): sonucu belirsiz kalan gönderim — listede "⏳ Askıda"; yalnız sahipte (dzOk) "Gitti / Gitmedi" düğmeleri (sunucu da yalnız sahip + PIN ister) */
 function askRow(x) { const ad = x.ad || "UID " + x.uid;
@@ -8910,11 +8974,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.230"></script>
-<script src="durum.js?v=2.1.230"></script>
-<script src="odaemoji.js?v=2.1.230"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.230"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.230"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.230"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.231"></script>
+<script src="durum.js?v=2.1.231"></script>
+<script src="odaemoji.js?v=2.1.231"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.231"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.231"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.231"></script><!-- </sugo-veri> -->
 </body>
 </html>
