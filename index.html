@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.231">
+<meta name="build" content="2.1.232">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.231">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.231">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.231">
+<link rel="manifest" href="manifest.json?v=2.1.232">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.232">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.232">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -691,6 +691,8 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .dzit { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; margin: 0 0 6px; padding: 6px 10px; text-align: left; } .dzit .b { flex: 1; min-width: 0; } .dzit .b b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dzit .s { font-size: 12.5px; font-weight: 400; white-space: normal; } .dzrozet { flex: none; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--go) 22%, transparent); color: var(--text); }
   .dzgd { flex-wrap: wrap; cursor: default; padding-bottom: 8px; } .dzgd .dzb { flex: 1 1 100%; } .dzfazla { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 10px 2px; font-size: 13px; line-height: 1.35; } .dzfazla input { flex: none; width: 22px; height: 22px; margin: 0; }
+  .ukk .ucmt input { font-size: 16px; } .skkurgit { width: 100%; min-height: 44px; margin-top: 6px; }
+  .skusdt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; } .skusdt .full { grid-column: 1 / -1; } .skusdt label.s { display: grid; gap: 4px; } .skusdt input { min-height: 44px; font-size: 16px; } #skTx { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; } #skAzn { min-height: 20px; }
   .dzhata { min-height: 40px; color: #f87171; font-size: 13.5px; } .dzhata.k { color: #facc15; } .dzalt { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; } .dzalt button { min-height: 48px; }
   .dzm input[type=text] { width: 100%; box-sizing: border-box; min-height: 44px; font-size: 16px; }
   .skbas { margin: 10px 2px 6px; font-size: 13px; font-weight: 600; color: var(--text); } .skbas:first-child { margin-top: 2px; } .skmev { cursor: default; } .skmev .dzb { flex: none; } .skodeme { overflow-wrap: anywhere; } /* 💳 Ödeme kime geldi? */
@@ -840,6 +842,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .ocrow .ocgv { flex: 1 0 100%; order: 9; } .ocrow .ocgv .swrow { min-height: 40px; padding: 2px 0; } .ocrow .ocgv .st { font-size: 14px; } .ocrow .ocgv.pasif .swrow { opacity: .5; } .ocrow .ocgv small { font-size: 11.5px; } .ogv { color: #a78bfa; white-space: nowrap; } /* 🌘 Gölge bu kartı versin */
   .ocrow.off .b { opacity: .55; } .ocb { display: flex; gap: 4px; flex: none; } .ocb button { width: 38px; height: 38px; padding: 0; font-size: 15px; } .ocb button:disabled { opacity: .3; }
   .ocform { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--tint, var(--panel)); border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin: 8px; } .ocform .full { grid-column: 1 / -1; } .ocform label.s { display: grid; gap: 4px; }
+  .ocag { display: grid; gap: 6px; } #ocAg button { min-height: 44px; min-width: 72px; } .ocnh { min-height: 20px; overflow-wrap: anywhere; } .ocnh.bad { color: var(--bad); } .ocnh.ok { color: #4ade80; } .ockop { margin-top: 6px; min-height: 44px; padding: 0 12px; } #ocN { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .ocform select, .auhead select { height: 42px; width: 100%; } .occk { display: flex; gap: 8px; align-items: center; } .occk input, .ouck input { width: 22px; height: 22px; flex: none; }
   .ocprev { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; } .ocprev select { height: 34px; width: auto; } .ocprev button { padding: 3px 9px; margin-left: auto; }
   .okc { color: #4ade80; font-weight: 700; } .badc { color: #f87171; font-weight: 700; }
@@ -1058,7 +1061,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.231" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.232" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1067,7 +1070,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.231" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.232" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1131,7 +1134,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.231"></script>
+<script src="emoji.js?v=2.1.232"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -2253,7 +2256,26 @@ function oyAyHtml() { if (oyAyD === null) oyAyD = oyAyOku(); const d = oyAyD, al
     + (d && d.acik && oySahipMi() ? `<div class="grid" style="margin-top:8px">${ogKartHtml()}</div>` : ""); } // menuHtml'deki row() ile aynı biçim (o yerel)
 let oyAySon = ""; function oyAyCiz() { const k = $("oyAyK"); if (!k) return; if (!isSahip()) { k.innerHTML = ""; return; } const h = oyAyHtml(); if (oyAySon !== h || k.innerHTML === "") { oyAySon = h; k.innerHTML = h; } if (ogAcikMi() && !ogD) ogYukle(); }
 // ✨ (29.11, kullanıcı: "Ayarlarda oyunlar içinde olsun hepsi oyun switchi de oyun geliri de ve oyunlar kısmıda. dışarıda hiç bir şey görünmesin. adı da … Özellikler olsun")
-function ozPage() { if (!me || !isSahip()) return; sheet("ozel", `<h3>✨ Özellikler</h3><div id="oyAyK">${oyAyHtml()}</div><div id="ucAyK" style="margin-top:8px">${ucAyHtml()}</div>`); ogYukle(); ucAyYukle(); }
+function ozPage() { if (!me || !isSahip()) return; sheet("ozel", `<h3>✨ Özellikler</h3><div id="oyAyK">${oyAyHtml()}</div><div id="ucAyK" style="margin-top:8px">${ucAyHtml()}</div><div id="ukK" style="margin-top:8px">${ukHtml()}</div>`); ogYukle(); ucAyYukle(); ukYukle(); }
+// 💠 (01.12) USDT kuru (muhasebe 0406: settings.usdt_kur; uç usdt_kur_ayar — okuma her rol, yazma yalnız sahip). USDT satış ödemesinde kur kutusu bununla dolar,
+// veritabanı bu değerin ±%5'i dışını reddeder. İlk değeri kullanıcı girer; kendiliğinden yazılmaz.
+let ukD = null, ukBusy = false;
+const ukSay = (v) => String(v).replace(".", ",");
+function ukHtml() { const pas = ukBusy || yedekMod || !ukD || ukD.hata ? " disabled" : "", d = ukD;
+  const dur = !d ? "Okunuyor…" : d.hata ? "⚠️ " + esc(d.hata) : d.kur == null ? "Henüz girilmedi: USDT satış ödemesi kur girilene kadar yazılamaz." : `Şu an 1 USDT = <b>${esc(ukSay(d.kur))} ₼</b>${d.by ? " · " + esc(d.by) : ""}${d.at ? " · " + esc(nkSaat(d.at)) : ""}`;
+  return `<div class="card ukk"><b>💠 USDT kuru (₼)</b><div class="s">1 USDT kaç manat. USDT satış ödemesinde kur kutusu bununla dolar; bunun ±%5 dışındaki kur reddedilir.</div>
+    <div class="ucmt"><input id="ukKur" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="USDT kuru" placeholder="ör. 1,70" value="${d && d.kur != null ? esc(ukSay(d.kur)) : ""}" onkeydown="if(event.key==='Enter'){event.preventDefault();ukKaydet()}"${pas}><button type="button" id="ukKaydet" onclick="ukKaydet()"${pas}>Kaydet</button></div>
+    <div class="s" id="ukDurum" aria-live="polite">${dur}</div></div>`; }
+function ukCiz() { const k = $("ukK"); if (k) k.innerHTML = ukHtml(); }
+async function ukYukle() { let d; try { d = await api("usdt_kur_ayar", {}); } catch (e) { d = { error: "Bağlantı hatası" }; }
+  const x = d && (d.report || d); ukD = !d || d.error ? { hata: (d && d.error) || "Okunamadı" } : { kur: x.kur == null ? null : Number(x.kur), by: x.by || "", at: x.at || "" }; ukCiz(); return ukD; }
+async function ukKaydet() { if (ukBusy || !isSahip() || yedekMod) return; const i = $("ukKur"), kur = dzUsdtSay(i ? i.value : "", 4);
+  if (!kur || kur > 10) { toast("Kur: 0'dan büyük, en çok 10, en çok 4 ondalık (ör. 1,70)", true); return; }
+  if (ukD && ukD.kur === kur) { toast("Kur zaten " + ukSay(kur)); return; }
+  if (!(await onayKart({ baslik: "USDT kuru değişsin mi?", metin: `1 USDT = ${ukD && ukD.kur != null ? ukSay(ukD.kur) + " → " : ""}${ukSay(kur)} ₼`, ayrinti: "Bundan sonraki USDT satış ödemelerinde kur kutusu bununla dolar; ±%5 dışı reddedilir. Yazılmış ödemeler değişmez.", onay: "Evet, kaydet" }))) return;
+  ukBusy = true; ukCiz(); let d; try { d = await api("usdt_kur_ayar", { kur }); } catch (e) { d = { error: "Bağlantı hatası" }; } ukBusy = false;
+  if (!d || d.error) { toast("❌ " + String((d && d.error) || "Kaydedilemedi"), true); ukCiz(); return; }
+  const x = d.report || d; ukD = { kur: Number(x.kur), by: x.by || "", at: x.at || "" }; ukCiz(); toast(x.degisti === false ? "Kur zaten " + ukSay(ukD.kur) : "💠 USDT kuru kaydedildi: " + ukSay(ukD.kur) + " ₼"); }
 // 🪙 (29.11) Üstteki coin alanı anahtarı. Kullanıcı (aynen): "web bayide üstte yazan coins kısmı için ayarlara bir switch koy açınca orada sadece 960K yazsın
 // başka bişey yazmasın kapalıysa şuanki gibi normal coins miktarını göstersin". Sunucu ayarı (settings.ust_coin, me.ust_coin_sabit): herkeste aynı; yalnız
 // yönetici değiştirir. YALNIZ GÖRÜNTÜ: Coins sekmesi, stok, Gölge, muhasebe gerçek miktarla sürer. Kapalı (varsayılan) = bugünkü görünüm aynen.
@@ -3440,6 +3462,13 @@ function dzCiz() { const st = dz; if (!st) return; let h;
         + `<div class="s skbas" id="skDiger">Öteki hesaplar</div>${k.diger.map((x) => sec(x, false)).join("")}` : `<div class="s" id="skKalanYok" style="padding:10px 2px">Bu satışın ödenecek kalanı yok. Başka hesaba yazmak için önce yukarıdaki kaydı geri alın.</div>`;
       h = `${bas}${st.hata ? dzHata(st) : ""}<div class="dzl">${mev}${liste}</div>${dzAlt(st, "Kaydet", "", "dzDon()").replace("‹ Geri", "Kapat")}`; }
     else if (st.hedef && st.hedef.borc) h = `${bas}<div class="card" style="margin:0" id="dzOzet"><b>${azn(kal)}</b> → <b>📒 ${esc(o.buyer_name || "UID " + o.buyer_uid)} borcu</b><div class="s">Satışın kalanı müşterinin borcu olarak yazılır; müşterinin açık borcu varsa üstüne eklenir. Telegram muhasebe sohbetine de yazılır. Bu ekrandan geri alınamaz.</div></div><div class="dzl"></div>${dzHata(st)}${dzAlt(st, "📒 Borç olarak kaydet", "dzGo(false)", "dzKartListe()")}`;
+    else if (st.hedef.usdt) { const x = st.hedef, u = dzUsdtSay(st.usdt, 2), kr = dzUsdtSay(st.kur, 4), az = u && kr ? Math.round(u * kr * 100) / 100 : null; // 💠 USDT hesabı: tutar + kur elle (kur ayardaki günlük kurla dolu gelir)
+      h = `${bas}<div class="card" style="margin:0" id="dzOzet"><b>${ad(x)}</b> <span class="dzrozet">USDT</span>${x.v ? ' <span class="dzrozet">verilen kart</span>' : ""}<div class="s">Satışın kalanı ${azn(kal)}. Gelen USDT'yi ve alınan kuru yazın; manat karşılığı (USDT × kur) yazılır, kalan satışta açık kalır.</div></div>
+        <div class="skusdt"><label class="s">USDT tutarı<input id="skUsdt" inputmode="decimal" autocomplete="off" placeholder="ör. 11,7" value="${esc(st.usdt || "")}" oninput="dzUsdtOku(1)"></label>
+        <label class="s">Kur (1 USDT = ₼)<input id="skKur" inputmode="decimal" autocomplete="off" placeholder="${k && k.usdt_kur ? esc(String(k.usdt_kur).replace(".", ",")) : "ör. 1,70"}" value="${esc(st.kur || "")}" oninput="dzUsdtOku(1)"></label>
+        <label class="s full">İşlem özeti (tx, isteğe bağlı)<input id="skTx" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="ör. 9f3c… (ağdaki işlem kodu)" value="${esc(st.tx || "")}" oninput="dzUsdtOku(1)"></label>
+        <div class="s full" id="skAzn" aria-live="polite">${az != null ? `≈ <b>${azn(az)}</b>${az > kal + 0.009 ? " · ⚠️ kalandan fazla" : ""}${k && k.usdt_kur ? ` · günlük kur ${esc(String(k.usdt_kur).replace(".", ","))}` : ""}` : k && k.usdt_kur ? `Günlük kur ${esc(String(k.usdt_kur).replace(".", ","))}` : "Günlük kur ayarlı değil: kuru yazın"}</div></div>
+        <div class="dzl"></div>${dzHata(st)}${st.kurHata && isSahip() ? `<button type="button" class="skkurgit" onclick="dz=null;closeModal();ozPage()">✨ USDT kurunu ayarla (Ayarlar › Özellikler)</button>` : st.kurHata ? '<div class="s">USDT kurunu ajans sahibi Ayarlar › Özellikler\'den girer.</div>' : ""}${dzAlt(st, st.kural ? "⚠️ Yine de yaz" : "💠 USDT'yi kaydet", `dzGo(${st.kural ? "true" : "false"})`, "dzKartListe()")}`; }
     else { const x = st.hedef; h = `${bas}<div class="card" style="margin:0" id="dzOzet"><b>${azn(kal)}</b> → <b>${ad(x)}</b>${x.v ? ' <span class="dzrozet">verilen kart</span>' : ""}<div class="s">Satışın kalanının tamamı bu hesaba yazılır; Telegram'daki satış mesajı da güncellenir. Yanlışsa buradan geri alınabilir (kayıt silinmez).</div></div><div class="dzl"></div>${dzHata(st)}${dzAlt(st, st.kural ? "⚠️ Yine de yaz" : "💳 Kaydet", `dzGo(${st.kural ? "true" : "false"})`, "dzKartListe()")}`; }
   } else if (st.tur === "iade") { const r = st.r, t = r.tutar;
     h = `<h3>↩️ İade işaretini kaldır</h3><div class="card" style="margin:0" id="dzOzet"><b>${t == null ? "Tutar okunamadı" : azn(Math.abs(t))}</b> · ${esc(st.hesap || "Hesap")} · ${esc(nkSaat(r.at))}<div class="s">Banka bu bildirimi iade (geri dönen para) olarak gönderdi; sistem otomatik "banka iadesi" işaretledi.</div></div>
@@ -3476,9 +3505,18 @@ function dzAskidaAc(id, sonuc) { if (!dzOk() || (sonuc !== "gitti" && sonuc !== 
 function dzKartAc(oid) { if (!dzOk()) return; const o = ((coinData && coinData.orders) || []).find((x) => String(x.order_id) === String(oid)); if (!o) return;
   const st = dz = { tur: "kart", o, faz: "yukle", k: null, hedef: null, nk: false, hata: "", kural: false, busy: false, istek: dzUuid(), imza: "" }; dzCiz(); dzKartYukle(st); }
 async function dzKartYukle(st) { let d; try { d = await api("satis_kart_adaylar", { order_id: String(st.o.order_id) }); } catch (e) { d = { error: "Bağlantı hatası" }; }
-  if (dz !== st) return; if (!d || d.error || !d.report || !d.report.satis_kart) { st.faz = "hata"; st.hata = (d && d.error) || "Liste alınamadı"; } else { st.k = d.report.satis_kart; st.faz = "liste"; st.hedef = null; } dzCiz(); }
+  if (dz !== st) return; if (!d || d.error || !d.report || !d.report.satis_kart) { st.faz = "hata"; st.hata = (d && d.error) || "Liste alınamadı"; } else { st.k = d.report.satis_kart; st.faz = "liste"; st.hedef = null; } dzCiz();
+  if (st.k && [...(st.k.verilen || []), ...(st.k.diger || [])].some((x) => x.usdt)) { const u = await ukYukle(); if (dz !== st || !st.k) return; st.k.usdt_kur = u && u.kur != null ? u.kur : null; // 💠 günlük kur kutuyu doldurur
+    if (st.hedef && st.hedef.usdt && !st.kur && st.k.usdt_kur) { st.kur = ukSay(st.k.usdt_kur); dzCiz(); } } }
 function dzKartSec(cid) { const st = dz; if (!st || st.busy || st.tur !== "kart" || !st.k) return;
-  const x = [...st.k.verilen.map((v) => ({ ...v, v: true })), ...st.k.diger].find((y) => Number(y.card_id) === Number(cid)); if (!x) return; st.hedef = x; st.faz = "ozet"; st.hata = ""; st.kural = false; dzCiz(); }
+  const x = [...st.k.verilen.map((v) => ({ ...v, v: true })), ...st.k.diger].find((y) => Number(y.card_id) === Number(cid)); if (!x) return; st.hedef = x; st.faz = "ozet"; st.hata = ""; st.kural = false;
+  if (x.usdt) { st.usdt = ""; st.tx = ""; st.yineDe = false; st.kur = st.k.usdt_kur ? String(st.k.usdt_kur).replace(".", ",") : ""; } dzCiz(); }
+/** 💠 "11,7" / "11.7" → 11.7; boş / bozuk / fazla hane → null */
+function dzUsdtSay(v, hane) { const t = String(v || "").trim().replace(",", "."); return new RegExp(`^\\d+(\\.\\d{1,${hane}})?$`).test(t) && Number(t) > 0 ? Number(t) : null; }
+function dzUsdtOku(gir) { const st = dz; if (!st || st.tur !== "kart" || !st.hedef || !st.hedef.usdt) return; const v = (id) => { const e = $(id); return e ? String(e.value || "") : ""; };
+  st.usdt = v("skUsdt"); st.kur = v("skKur"); st.tx = v("skTx").trim(); if (gir) st.yineDe = false; /* girdi değişince "yine de" onayı düşer */ const kal = Number(st.k.satis.kalan) || 0, u = dzUsdtSay(st.usdt, 2), kr = dzUsdtSay(st.kur, 4), e = $("skAzn"); if (!e) return;
+  const az = u && kr ? Math.round(u * kr * 100) / 100 : null, gk = st.k.usdt_kur ? ` · günlük kur ${String(st.k.usdt_kur).replace(".", ",")}` : "";
+  e.innerHTML = az != null ? `≈ <b>${azn(az)}</b>${az > kal + 0.009 ? " · ⚠️ kalandan fazla" : ""}${esc(gk)}` : st.usdt && !u ? "USDT tutarı: sayı, en çok 2 ondalık (ör. 11,7)" : st.kur && !kr ? "Kur: sayı, en çok 4 ondalık (ör. 1,7)" : esc(gk.slice(3) || "Günlük kur ayarlı değil: kuru yazın"); }
 /** 📒 (20.11) "Borç olarak kalsın": hesap yerine borç seçilir (özet → PIN → satis_borc; tutar gönderilmez, sunucu kalanı yazar) */
 function dzKartBorc() { const st = dz; if (!st || st.busy || st.tur !== "kart" || !st.k) return; st.hedef = { borc: true }; st.faz = "ozet"; st.hata = ""; st.kural = false; dzCiz(); }
 function dzKartListe() { const st = dz; if (!st || st.busy || st.tur !== "kart") return; st.faz = "liste"; st.hedef = null; st.hata = ""; st.kural = false; dzCiz(); }
@@ -3504,6 +3542,9 @@ async function dzGo(force) { const st = dz; if (!st || st.busy || !dzOk()) retur
   if (st.tur === "tasi") { if (!st.hedef || (dzFazla(st) && !st.fazlaOk)) { st.busy = false; return; } eylem = "odeme_tasi"; body = { claim: st.r.claim, yeni_order: st.hedef.order_id, ...(force === true ? { force: true } : {}) }; }
   else if (st.tur === "oda") { eylem = "sale_gider_kapat"; body = { order_id: String(st.o.order_id) }; }
   else if (st.tur === "kart" && st.hedef && st.hedef.borc) { eylem = "satis_borc"; body = { order_id: String(st.o.order_id) }; } // 📒 tutar gönderilmez: sunucu kalanı borç yazar
+  else if (st.tur === "kart" && st.hedef && st.hedef.usdt) { dzUsdtOku(); const u = dzUsdtSay(st.usdt, 2), kr = dzUsdtSay(st.kur, 4); // 💠 USDT: tutar + kur (+ tx); "aynı tutar" kartından sonra yine_de (gövde değişir → yeni istek kimliği)
+    if (!u || !kr || kr > 10) { st.busy = false; st.hata = !u ? "USDT tutarını yazın (en çok 2 ondalık)." : "Kuru yazın (0'dan büyük, en çok 10, en çok 4 ondalık)."; st.kural = false; dzCiz(); return; } // sunucu sınırı aynı: boşuna istek gitmez
+    eylem = "satis_kart_yaz"; body = { order_id: String(st.o.order_id), card_id: Number(st.hedef.card_id), usdt: u, kur: kr, ...(st.tx ? { tx: st.tx.slice(0, 120) } : {}), ...(st.yineDe ? { yine_de: true } : {}), ...(force === true ? { force: true } : {}) }; }
   else if (st.tur === "kart") { if (!st.hedef) { st.busy = false; return; } eylem = "satis_kart_yaz"; body = { order_id: String(st.o.order_id), card_id: Number(st.hedef.card_id), ...(force === true ? { force: true } : {}) }; } // 💳 tutar gönderilmez: sunucu satışın kalanını yazar
   else if (st.tur === "iade") { eylem = "event_iade_kaldir"; body = { event_id: Number(st.r.iade) }; }
   else if (st.tur === "askida") { eylem = "coin_askida_coz"; body = { id: Number(st.x.id), sonuc: st.sonuc }; }
@@ -3518,8 +3559,13 @@ async function dzGo(force) { const st = dz; if (!st || st.busy || !dzOk()) retur
     if (st.tur === "gider" && (kd === "gider_var" || kd === "bagla_gecersiz") && d.report && Array.isArray(d.report.adaylar)) { st.faz = "var"; st.adaylar = d.report.adaylar; st.sec = null; if (kd === "gider_var") st.hata = ""; } // benzer gider: bağla / yine de yeni yaz seçtirilir
     else if (st.tur === "tasi" && (kd === "hedef_kapali" || kd === "hedef_geri_cagrildi")) { st.liste = (st.liste || []).filter((x) => x !== st.hedef); st.hedef = null; st.faz = "liste"; st.fazlaOk = false; } // kapalı / geri çekilmiş hedef listeden düşer
     if (st.tur === "askida" && kd === "askida_degil" && coinData) loadCoins(); // başka biri kapatmış: satır listeden kalkar
+    if (st.tur === "kart") st.kurHata = kd === "usdt" && (d.report.neden === "kur_yok" || d.report.neden === "kur_bant");
+    if (st.tur === "kart" && kd === "usdt" && d.report.neden === "zaten" && !st.yineDe) { dzCiz(); // 💠 aynı USDT tutarı son 10 dk'da yazılmış: yerel confirm değil, kart
+      if (await onayKart({ baslik: "Aynı tutar az önce yazılmış", metin: String(d.error || "Bu satışa aynı USDT tutarı son 10 dakikada yazılmış."), ayrinti: "Aynı ödemeyi iki kez yazmamak için kontrol edin. Ayrı bir ödemeyse yine de yazabilirsiniz.", onay: "Yine de yaz" })) {
+        if (dz !== st) return; st.yineDe = true; st.hata = ""; dzGo(false); } return; }
     dzCiz(); return; } // pencere açık; aynı kimlikle yeniden denenebilir
   const z = (d.report && d.report.duzeltme) || {}, tg = d.report && d.report.telegram;
+  if (st.tur === "kart" && d.report && d.report.satis_kart && d.report.satis_kart.tekrar) z.tekrar = true; // 💠 USDT yolu tekrarı report.satis_kart.tekrar ile söyler
   let msg = z.tekrar ? (st.tur === "kart" ? (eylem === "satis_borc" ? "ℹ️ Bu satış zaten borç olarak kayıtlıydı; ikinci kez yazılmadı." : "ℹ️ Bu ödeme zaten bu hesaba kayıtlıydı; ikinci kez yazılmadı.") : "ℹ️ Bu düzeltme zaten yapılmıştı; ikinci kez yazılmadı.") : (typeof d.ok === "string" ? "✅ " + d.ok : "✅ Düzeltme yapıldı");
   if (st.tur === "gider" && z.bagla === true && !z.tekrar) msg = "✅ Mevcut gider bu çıkışa bağlandı.";
   if (st.tur === "tasi" && z.kaynak_acik === true) msg += " Ödemesi alınan eski satış artık ödemesiz/eksik; sahipsiz satış uyarısı açıldı.";
@@ -4583,14 +4629,22 @@ function shrink(file) { return new Promise((res) => { const img = new Image(); c
   img.onerror = () => res(""); img.src = u; }); }
 
 // ---------- kart ver (sıradaki kart; hakkı dolan verilemez)
-const PCB = { ABB: "ABB", BIRBANK: "Birbank (Kapital)", UNIBANK: "Unibank", LEOBANK: "Leobank", M10: "M10", AFB: "AFB Bank", DOSTBANK: "Dostbank", DIGER: "Diğer" };
+const PCB = { ABB: "ABB", BIRBANK: "Birbank (Kapital)", UNIBANK: "Unibank", LEOBANK: "Leobank", M10: "M10", AFB: "AFB Bank", DOSTBANK: "Dostbank", DIGER: "Diğer", USDT: "💠 Kripto (USDT)" }; // USDT yalnız formda: kayıtta "USDT <AĞ>"
 const PCS = { ABB: "ABB", BIRBANK: "Birbank", UNIBANK: "Unibank", LEOBANK: "Leobank", M10: "M10", AFB: "AFB", DOSTBANK: "Dostbank", DIGER: "Diğer" };
 // 📱 M10 (W56): M10'da "numara" telefondur (0XXXXXXXXX; müşteriler M10'da telefona gönderir); öteki bankalarda 16 haneli kart. Sunucu da aynı kuralı doğrular (_shared/pcardno.ts).
 const pcM10 = (b) => String(b || "").trim().toUpperCase() === "M10";
+// 💠 Kripto (USDT, 0405): bank "USDT <AĞ>", number = cüzdan adresinin TAMAMI. Sunucu (_shared/pcardno.ts) ve veritabanı aynı biçimi denetler.
+const PC_AG = { TRC20: [/^T[1-9A-HJ-NP-Za-km-z]{33}$/, "T ile başlar, 34 karakter"], BEP20: [/^0x[0-9a-fA-F]{40}$/, "0x ile başlar, 42 karakter"], ERC20: [/^0x[0-9a-fA-F]{40}$/, "0x ile başlar, 42 karakter"], TON: [/^(EQ|UQ)[A-Za-z0-9_-]{46}$/, "EQ ya da UQ ile başlar, 48 karakter"] };
+const pcAg = (b) => { const m = /^USDT (TRC20|BEP20|ERC20|TON)$/.exec(String(b || "").trim().toUpperCase()); return m ? m[1] : ""; };
+const pcKripto = (b) => !!pcAg(b);
+const pcAdres = (raw) => String(raw || "").replace(/\s+/g, "");
+const pcAdresOk = (ag, a) => !!(PC_AG[ag] && PC_AG[ag][0].test(a));
+/** kısa gösterim (yalnız ekran): kripto "TQn9…Ab12", kart "···1234" */
+const pcKisa = (c) => { const n = String((c && c.number) || "").trim(); return pcKripto(c && c.bank) ? (n.length > 12 ? n.slice(0, 4) + "…" + n.slice(-4) : n) : "···" + n.slice(-4); };
 const pcTel = (raw) => { let d = String(raw || "").replace(/\D/g, ""); if (d.startsWith("00994")) d = d.slice(2); if (d.startsWith("994") && d.length === 12) d = "0" + d.slice(3); return /^0\d{9}$/.test(d) ? d : ""; };
-const pcBic = (bank, n) => { const d = String(n || "").replace(/\D/g, ""); return pcM10(bank) ? (/^0\d{9}$/.test(d) ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6, 8)} ${d.slice(8)}` : d) : d.replace(/(\d{4})(?=\d)/g, "$1 "); }; // M10: "050 123 45 67"; kart: 4'lü gruplar
-const pcTxt = (c) => pcM10(c.bank) ? "M10 " + pcBic("M10", c.number) : String(c.number); // müşteriye giden metin: kartta yalnız numara (kopyalaması kolay; banka adı gitmez); M10'da "M10 050 123 45 67" (telefon tek başına hangi banka olduğunu söylemez)
-const pcNoOk = (bank, n) => pcM10(bank) ? /^0\d{9}$/.test(n) : pcLuhn(n);
+const pcBic = (bank, n) => { if (pcKripto(bank)) return String(n || "").trim(); const d = String(n || "").replace(/\D/g, ""); return pcM10(bank) ? (/^0\d{9}$/.test(d) ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6, 8)} ${d.slice(8)}` : d) : d.replace(/(\d{4})(?=\d)/g, "$1 "); }; // M10: "050 123 45 67"; kart: 4'lü gruplar
+const pcTxt = (c) => pcKripto(c.bank) ? String(c.number).trim() + "\nUSDT · Şəbəkə: " + pcAg(c.bank) : pcM10(c.bank) ? "M10 " + pcBic("M10", c.number) : String(c.number); // müşteriye giden metin: kartta yalnız numara (kopyalaması kolay; banka adı gitmez); M10'da "M10 050 123 45 67" (telefon tek başına hangi banka olduğunu söylemez)
+const pcNoOk = (bank, n) => pcKripto(bank) ? pcAdresOk(pcAg(bank), n) : pcM10(bank) ? /^0\d{9}$/.test(n) : pcLuhn(n);
 /** Mesaj bir kart numarası ya da "M10 050 …" ise rakamları (yoksa "") */
 const pcMsgNo = (text) => { const t = String(text || "").trim(), mm = /^m10[\s:·-]*(\+?[\d\s()-]{9,20})$/i.exec(t); if (mm) return pcTel(mm[1]); const d = t.replace(/[\s-]/g, ""); return /^\d{12,20}$/.test(d) ? d : ""; };
 /** Kartın sahibi + bankası "Zara ABB" (13.11): yalnız bizim ekranımızda; müşteriye giden metne (pcTxt) asla girmez */
@@ -4660,14 +4714,14 @@ function kcHtml(c) { const biz = pcs && pcs.cards ? pcs.cards.find((x) => String
 document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".kcip[data-kc]"); if (!b) return; e.stopPropagation(); const no = b.dataset.kc;
   try { navigator.clipboard.writeText(no).then(() => toast("📋 Kart numarası kopyalandı"), () => toast("Kopyalanamadı", true)); } catch (x) { toast("Kopyalanamadı", true); } }, true);
 // </kart-cip>
-const pcCan = (c) => c.active && c.number && c.uses < c.max_uses && !c.dolu; // 💳 dolu = bugünlük dolu (sunucu işaretler: Bakü günü)
+const pcCan = (c) => c.active && c.number && (pcKripto(c.bank) || (c.uses < c.max_uses && !c.dolu)); // 💠 kriptoda hak / dolu sayılmaz // 💳 dolu = bugünlük dolu (sunucu işaretler: Bakü günü)
 const pcU = (c) => c.dolu ? c.max_uses : c.uses; // görünen kullanılan hak: bugünlük doluysa 5/5 (gerçek sayaç değişmez)
 const pcFull = (c) => c.dolu ? " · ⛔ bugünlük dolu" : " · ⛔ hakkı doldu";
 async function toggleCards() { const el = $("cards"), low = stick, keep = () => { if (low) { toBottom(); requestAnimationFrame(toBottom); } }; // en alttaysa altta kalsın (mesajlar kaymasın)
   if (el.classList.contains("on")) { el.classList.remove("on"); keep(); return; }
   const draw = () => { const cards = ((pcs && pcs.cards) || []).filter((x) => x.active && x.number), cu = pcs && pcs.current && pcCan(pcs.current) ? pcs.current : null;
     const list = [...(cu ? [cu] : []), ...cards.filter((x) => pcCan(x) && (!cu || x.id !== cu.id)), ...cards.filter((x) => !pcCan(x))];
-    const h = list.length ? list.map((x) => `<button class="${cu && x.id === cu.id ? "next" : ""} ${pcCan(x) ? "" : "full"}" ${pcCan(x) ? `onclick="giveCard(${x.id})"` : "disabled"}>💳 ${esc(x.owner)} ${esc(PCS[x.bank] || x.bank)} ···${esc(String(x.number).slice(-4))}<div class="s">${pcU(x)}/${x.max_uses} hak${cu && x.id === cu.id ? " · ⭐ sıradaki" : pcCan(x) ? "" : pcFull(x)}</div></button>`).join("")
+    const h = list.length ? list.map((x) => `<button class="${cu && x.id === cu.id ? "next" : ""} ${pcCan(x) ? "" : "full"}" ${pcCan(x) ? `onclick="giveCard(${x.id})"` : "disabled"}>${pcKripto(x.bank) ? "💠" : "💳"} ${esc(x.owner)} ${esc(PCS[x.bank] || x.bank)} ${esc(pcKisa(x))}<div class="s">${pcKripto(x.bank) ? "USDT · elle verilir" : `${pcU(x)}/${x.max_uses} hak`}${cu && x.id === cu.id ? " · ⭐ sıradaki" : pcCan(x) ? "" : pcFull(x)}</div></button>`).join("")
       : `<div class="s">Kart yok</div>`; if (el.innerHTML !== h) el.innerHTML = h; };
   if (pcs && (pcs.cards || []).length) draw(); else el.innerHTML = `<button disabled><span class="sk" style="width:12em"></span></button><button disabled><span class="sk" style="width:10em"></span></button>`; // bilinen kartlar hemen
   el.classList.add("on"); keep();
@@ -5186,7 +5240,7 @@ function renderDm() { const d = dmData; if (!d) return; const open = (d.open || 
 // 💳 Kartlar: verilecek kart sırası (düzenleme sadece tablette)
 async function loadCards() { if (!canSee("kart_gor")) return; ocgYukle(false); const d = await api("pcards"); pcs = (d.report && d.report.pcards) || { cards: [] }; const cards = (pcs.cards || []).filter((x) => x.number), cu = pcs.current;
   $("cardBody").innerHTML = `${cu ? `<div class="card" style="border-color:#d97706"><div class="k">⭐ Sıradaki kart</div><div class="v">${esc(cu.owner)} ${esc(PCS[cu.bank] || cu.bank)}</div><div style="font-variant-numeric:tabular-nums;font-size:18px;margin:4px 0">${esc(pcBic(cu.bank, cu.number))}</div><div class="s">${cu.uses}/${cu.max_uses} hak kullanıldı</div></div>` : `<div class="card">⛔ Verilecek kart yok: tüm kartların hakkı dolmuş.</div>`}
-    <h3>🗂️ Kart sırası</h3>${cards.map((x) => `<div class="row pcr"><div class="av" style="${pcCan(x) ? "" : "opacity:.5"}">💳</div><div class="b" style="${pcCan(x) ? "" : "opacity:.5;text-decoration:line-through"}"><b>${esc(x.owner)} ${esc(PCS[x.bank] || x.bank)} ···${esc(String(x.number).slice(-4))}</b><div class="s">${ocgIsaret(x.id, 1)}${pcU(x)}/${x.max_uses} hak${x.active ? "" : " · pasif"}${pcCan(x) ? "" : x.dolu ? " · dolu" : " · hakkı doldu"}</div></div>${isYetkili() ? `<div style="display:flex;gap:4px;align-items:center;flex:none"><button class="pcrb" style="width:40px;height:40px;padding:0" onclick="cardUses(${x.id},${x.uses - 1})" ${x.uses <= 0 ? "disabled" : ""} aria-label="Kullanılanı azalt">−</button><button class="pcrb" style="width:40px;height:40px;padding:0" onclick="cardUses(${x.id},${x.uses + 1})" ${x.uses >= x.max_uses ? "disabled" : ""} aria-label="Kullanılanı artır">+</button></div>` : ""}${isYetkili() ? swHtml("pcd" + x.id, "Dolu", "", x.dolu, `cardDolu(${x.id},${!x.dolu})`, 1) : ""}</div>`).join("")}
+    <h3>🗂️ Kart sırası</h3>${cards.map((x) => `<div class="row pcr"><div class="av" style="${pcCan(x) ? "" : "opacity:.5"}">💳</div><div class="b" style="${pcCan(x) ? "" : "opacity:.5;text-decoration:line-through"}"><b>${esc(x.owner)} ${esc(PCS[x.bank] || x.bank)} ${esc(pcKisa(x))}</b><div class="s">${pcKripto(x.bank) ? `💠 USDT · ağ ${esc(pcAg(x.bank))} · hak sayılmaz · Gölge vermez${x.active ? "" : " · pasif"}` : `${ocgIsaret(x.id, 1)}${pcU(x)}/${x.max_uses} hak${x.active ? "" : " · pasif"}${pcCan(x) ? "" : x.dolu ? " · dolu" : " · hakkı doldu"}`}</div></div>${isYetkili() && !pcKripto(x.bank) ? `<div style="display:flex;gap:4px;align-items:center;flex:none"><button class="pcrb" style="width:40px;height:40px;padding:0" onclick="cardUses(${x.id},${x.uses - 1})" ${x.uses <= 0 ? "disabled" : ""} aria-label="Kullanılanı azalt">−</button><button class="pcrb" style="width:40px;height:40px;padding:0" onclick="cardUses(${x.id},${x.uses + 1})" ${x.uses >= x.max_uses ? "disabled" : ""} aria-label="Kullanılanı artır">+</button></div>` : ""}${isYetkili() && !pcKripto(x.bank) ? swHtml("pcd" + x.id, "Dolu", "", x.dolu, `cardDolu(${x.id},${!x.dolu})`, 1) : ""}</div>`).join("")}
     <div class="s" style="padding:10px 12px">${can("kart") ? "" : "👁 <b>Sadece görüntüleme:</b> kart verme ve düzeltme Bayi Yetkilisinde. "}Kart vermek için sohbette 💳 Kart ver'e basın. ${isSahip() ? "Kart ekleme / düzenleme: ⚙️ Ayarlar › 👑 Kartları yönet" : "Kart ekleme tabletten yapılır"}${isYetkili() ? "; kullanılan hakkı − / + ile düzeltebilirsiniz (ör. 4/5 → 5/5, işlem PIN'i); toplam hak değişmez" : "; kullanılan hakkı Bayi Yetkilisi düzeltir"}.</div>
     <h3>⚡ Hazır mesajlar <span class="s">(sohbetin altında düğme olur)</span></h3>
     ${!can("duzen") ? `<div id="tplEd">${tpls.map((x) => `<div class="card" style="margin:6px 10px;white-space:pre-wrap">${esc(x)}</div>`).join("") || '<div class="s" style="margin:6px 12px">Hazır mesaj yok.</div>'}</div><div class="s" style="margin:4px 12px 20px">👁 Düzenleme Bayi Yetkilisinde.</div>` : `<div id="tplEd">${tpls.map((x, i) => `<div style="display:flex;gap:6px;margin:6px 10px"><textarea rows="2" data-i="${i}" oninput="tpls[${i}]=this.value">${esc(x)}</textarea><button onclick="tpls.splice(${i},1);loadCards()">🗑️</button></div>`).join("")}</div>
@@ -8158,18 +8212,21 @@ function kartSurukle(liste, satirSel, gripSel, bitti) {
 
 const ocSet = (d) => { if (d.report && d.report.pcards) pcs = d.report.pcards; ocDraw(); if (curTab === "card") loadCards(); };
 function ocHtml() { const cards = (pcs && pcs.cards) || [], cu = pcs && pcs.current;
-  const form = (x) => `<div class="ocform" id="ocF"><input id="ocO" placeholder="Sahibi (ör. Günel)" value="${esc(x.owner)}"><select id="ocB" onchange="ocBanka()">${Object.entries(PCB).map(([k, v]) => `<option value="${k}" ${String(x.bank).toUpperCase() === k ? "selected" : ""}>${v}</option>`).join("")}</select>
-    <label class="s full" id="ocNL">${pcM10(x.bank) ? "Telefon numarası (M10)" : "Kart numarası (16 hane)"}</label>
-    <input id="ocN" class="full" inputmode="${pcM10(x.bank) ? "tel" : "numeric"}" autocomplete="off" placeholder="${pcM10(x.bank) ? "0XX XXX XX XX" : "Kart numarası (16 hane)"}" aria-labelledby="ocNL" value="${esc(x.number ? (pcM10(x.bank) ? pcBic(x.bank, x.number) : x.number) : "")}">
-    <label class="s">Ay/Yıl (varsa)<input id="ocS" inputmode="numeric" autocomplete="off" placeholder="12/29" maxlength="7" value="${esc(x.son_kullanma || "")}"></label>
-    <label class="s">Toplam hak<input id="ocM" type="number" inputmode="numeric" min="1" max="100" value="${Number(x.max_uses) || 5}"></label>
+  const form = (x) => { const kr = pcKripto(x.bank), ag = pcAg(x.bank) || "TRC20"; ocAgSec = ag; // 💠 kripto: banka listesinde "Kripto (USDT)" → ağ çipleri + cüzdan adresi (canlı biçim denetimi)
+    return `<div class="ocform" id="ocF"><input id="ocO" placeholder="Sahibi (ör. Günel)" value="${esc(x.owner)}"><select id="ocB" onchange="ocBanka()">${Object.entries(PCB).map(([k, v]) => `<option value="${k}" ${(kr ? "USDT" : String(x.bank).toUpperCase()) === k ? "selected" : ""}>${v}</option>`).join("")}</select>
+    <div class="full ocag" id="ocAgW"${kr ? "" : " hidden"}><div class="s">Ağ (müşteri bu ağdan gönderir; yanlış ağa giden USDT kaybolur)</div><div class="paychips" id="ocAg" role="radiogroup" aria-label="Ağ">${Object.keys(PC_AG).map((k) => `<button type="button" role="radio" data-ag="${k}" aria-checked="${k === ag}" class="${k === ag ? "on" : ""}">${k}</button>`).join("")}</div></div>
+    <label class="s full" id="ocNL">${ocNEtiket(x.bank, ag)}</label>
+    <input id="ocN" class="full" inputmode="${kr ? "text" : pcM10(x.bank) ? "tel" : "numeric"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ocNIpucu(x.bank, ag)}" aria-labelledby="ocNL" aria-describedby="ocNH" oninput="ocNDenetle()" value="${esc(x.number ? (kr ? x.number : pcM10(x.bank) ? pcBic(x.bank, x.number) : x.number) : "")}">
+    <div class="s full ocnh" id="ocNH" aria-live="polite">${kr ? ocNHMetin(ag, x.number || "") : ""}</div>
+    <label class="s ockr"${kr ? " hidden" : ""}>Ay/Yıl (varsa)<input id="ocS" inputmode="numeric" autocomplete="off" placeholder="12/29" maxlength="7" value="${esc(x.son_kullanma || "")}"></label>
+    <label class="s ockr"${kr ? " hidden" : ""}>Toplam hak<input id="ocM" type="number" inputmode="numeric" min="1" max="100" value="${Number(x.max_uses) || 5}"></label>
     <div class="occk full">${swHtml("ocA", "Aktif (sırada)", "", x.active, "swTik(this)")}</div>
-    <button onclick="ocEdit=null;ocDraw()">Vazgeç</button><button class="go" onclick="ocSave(${Number(x.id) || 0})">💾 Kaydet</button></div>`;
+    <button onclick="ocEdit=null;ocDraw()">Vazgeç</button><button class="go" onclick="ocSave(${Number(x.id) || 0})">💾 Kaydet</button></div>`; };
   return `${cu ? `<div class="card ocnext"><div class="k">⭐ Sıradaki kart</div><div class="v">${esc(cu.owner)} ${esc(PCS[cu.bank] || cu.bank)}</div><div class="ocnum">${esc(pcNum(cu.number, cu.bank))}</div><div class="s">${cu.uses}/${cu.max_uses} hak kullanıldı</div></div>` : `<div class="card ocnext">⛔ Verilecek kart yok: tüm kartların hakkı dolmuş ya da pasif.</div>`}
   <div class="ownacts"><button class="go" onclick="ocEdit=0;ocBulk=null;ocDraw()">➕ Kart ekle</button><button onclick="ocBulk=ocBulk?null:{text:'',owner:'',items:[]};ocEdit=null;ocDraw()">📋 Toplu ekle</button><button onclick="ocReset()">🔄 Tüm hakları sıfırla</button></div>
   ${ocEdit === 0 ? form({ id: 0, owner: "", bank: "ABB", number: "", max_uses: 5, active: true }) : ""}${ocBulk ? ocBulkHtml() : ""}
-  <div class="setlbl">Kart sırası · ${cards.length} kart</div><div class="setlist">${cards.map((x, i) => `<div class="ocrow${x.active ? "" : " off"}${x.dolu ? " dolu" : ""}" data-id="${x.id}">${ocEdit === null ? `<span class="ocgrip" role="button" aria-label="Sırayı değiştirmek için sürükleyin" title="Sürükleyin">⠿</span>` : ""}<div class="b"><b>${esc(x.owner)} ${esc(PCS[x.bank] || x.bank)} ···${esc(String(x.number || "").slice(-4) || "????")}</b><div class="s">${ocgIsaret(x.id, 1)}${pcU(x)}/${x.max_uses} hak${x.dolu ? " · 🔒 dolu" : ""}${x.active ? "" : " · ⏸ pasif"}${cu && cu.id === x.id ? " · ⭐ sıradaki" : ""}${x.number ? "" : " · ⚠️ numara yok"}${x.son_kullanma ? " · 📅 " + esc(x.son_kullanma) : ""}</div></div>
-    <div class="ocb"><button onclick="ocMove(${x.id},'up')" ${i ? "" : "disabled"} aria-label="Yukarı">▲</button><button onclick="ocMove(${x.id},'down')" ${i < cards.length - 1 ? "" : "disabled"} aria-label="Aşağı">▼</button><button onclick="ocEdit=${x.id};ocBulk=null;ocDraw()" aria-label="Düzenle">✏️</button><button onclick="ocReset(${x.id})" ${x.uses ? "" : "disabled"} aria-label="Hakkı sıfırla">🔄</button></div>${swHtml("ocd" + x.id, "Dolu", "", x.dolu, `cardDolu(${x.id},${!x.dolu})`, 1)}${ocgRow(x.id)}</div>${ocEdit === x.id ? form(x) : ""}`).join("") || '<div class="s" style="padding:12px">Kart yok.</div>'}</div>
+  <div class="setlbl">Kart sırası · ${cards.length} kart</div><div class="setlist">${cards.map((x, i) => `<div class="ocrow${x.active ? "" : " off"}${x.dolu ? " dolu" : ""}" data-id="${x.id}">${ocEdit === null ? `<span class="ocgrip" role="button" aria-label="Sırayı değiştirmek için sürükleyin" title="Sürükleyin">⠿</span>` : ""}<div class="b"><b>${esc(x.owner)} ${esc(PCS[x.bank] || x.bank)} ${x.number ? esc(pcKisa(x)) : "···????"}</b><div class="s">${pcKripto(x.bank) ? `💠 hak sayılmaz · sıraya girmez · Gölge vermez${x.active ? "" : " · ⏸ pasif"}${x.number ? "" : " · ⚠️ adres yok"}` : `${ocgIsaret(x.id, 1)}${pcU(x)}/${x.max_uses} hak${x.dolu ? " · 🔒 dolu" : ""}${x.active ? "" : " · ⏸ pasif"}${cu && cu.id === x.id ? " · ⭐ sıradaki" : ""}${x.number ? "" : " · ⚠️ numara yok"}${x.son_kullanma ? " · 📅 " + esc(x.son_kullanma) : ""}`}</div>${pcKripto(x.bank) && x.number ? `<button type="button" class="ockop" data-ockop="${x.id}">📋 Adresi kopyala</button>` : ""}</div>
+    <div class="ocb"><button onclick="ocMove(${x.id},'up')" ${i ? "" : "disabled"} aria-label="Yukarı">▲</button><button onclick="ocMove(${x.id},'down')" ${i < cards.length - 1 ? "" : "disabled"} aria-label="Aşağı">▼</button><button onclick="ocEdit=${x.id};ocBulk=null;ocDraw()" aria-label="Düzenle">✏️</button><button onclick="ocReset(${x.id})" ${x.uses && !pcKripto(x.bank) ? "" : "disabled"} aria-label="Hakkı sıfırla">🔄</button></div>${pcKripto(x.bank) ? "" : swHtml("ocd" + x.id, "Dolu", "", x.dolu, `cardDolu(${x.id},${!x.dolu})`, 1) + ocgRow(x.id)}</div>${ocEdit === x.id ? form(x) : ""}`).join("") || '<div class="s" style="padding:12px">Kart yok.</div>'}</div>
   <div class="s" style="margin:10px 4px">Kartlar silinmez: kullanılmayacak kartı ✏️ ile <b>pasif</b> yapın. Değişiklikler işlem PIN'inizle kaydedilir; tablet ve açık sayfalar hemen görür.</div>`; }
 function ocBulkHtml() { const b = ocBulk, known = (pcs && pcs.cards) || [], ok = b.items.length && b.items.every((x) => x.bank && pcNoOk(x.bank, x.number));
   return `<div class="ocform"><textarea id="ocPaste" class="full" rows="4" placeholder="Kart bilgilerini yapıştırın (ad, numara, banka; birden çok kart olabilir)" oninput="ocBulk.text=this.value">${esc(b.text)}</textarea>
@@ -8191,17 +8248,30 @@ function ocParse() { const text = ($("ocPaste") || {}).value || "", owners = ocO
   if (pend) out.push(pend); ocBulk.items = out.map(({ owner, bank, number }) => ({ owner, bank, number })); ocBulk.parsed = true; ocDraw(); }
 async function ocBulkSave() { if (!ocBulk || !ocBulk.items.length) return; const items = ocBulk.items.map(({ owner, bank, number }) => ({ owner, bank, number }));
   const d = await ownAct("pcard_bulk", { items }, `${items.length} kartı kaydetmek için işlem PIN'iniz`); if (!d) return; ocBulk = null; ocSet(d); }
-function ocBanka() { const m = pcM10($("ocB").value), n = $("ocN"); $("ocNL").textContent = m ? "Telefon numarası (M10)" : "Kart numarası (16 hane)"; n.placeholder = m ? "0XX XXX XX XX" : "Kart numarası (16 hane)"; n.inputMode = m ? "tel" : "numeric"; }
-async function ocSave(id) { const bank = $("ocB").value, ham = $("ocN").value, owner = $("ocO").value.trim(), number = pcM10(bank) ? pcTel(ham) : ham.replace(/\D/g, ""), max_uses = Math.round(Number($("ocM").value) || 0), active = swDeger("ocA");
+let ocAgSec = "TRC20";
+const ocBankDeger = () => { const b = $("ocB").value; return b === "USDT" ? "USDT " + ocAgSec : b; };
+const ocNEtiket = (bank, ag) => pcKripto(bank) ? `Cüzdan adresi (USDT · ${ag})` : pcM10(bank) ? "Telefon numarası (M10)" : "Kart numarası (16 hane)";
+const ocNIpucu = (bank, ag) => pcKripto(bank) ? (ag === "TRC20" ? "T ile başlayan adres" : ag === "TON" ? "EQ… / UQ… adres" : "0x ile başlayan adres") : pcM10(bank) ? "0XX XXX XX XX" : "Kart numarası (16 hane)";
+/** canlı adres denetimi metni (boşsa ipucu) */
+const ocNHMetin = (ag, ham) => { const a = pcAdres(ham); if (!a) return `${ag}: ${PC_AG[ag][1]}`; return pcAdresOk(ag, a) ? `✓ Geçerli ${ag} adresi · ${a.length} karakter` : `✗ ${ag} adresine benzemiyor (${PC_AG[ag][1]}) — ağı ve adresi kontrol edin`; };
+function ocNDenetle() { const h = $("ocNH"), n = $("ocN"); if (!h || !n || !pcKripto(ocBankDeger())) return; const t = ocNHMetin(ocAgSec, n.value), a = pcAdres(n.value);
+  h.textContent = t; h.classList.toggle("bad", !!a && !pcAdresOk(ocAgSec, a)); h.classList.toggle("ok", !!a && pcAdresOk(ocAgSec, a)); }
+function ocBanka() { const bank = ocBankDeger(), kr = pcKripto(bank), m = pcM10(bank), n = $("ocN"); $("ocNL").textContent = ocNEtiket(bank, ocAgSec); n.placeholder = ocNIpucu(bank, ocAgSec); n.inputMode = kr ? "text" : m ? "tel" : "numeric";
+  $("ocAgW").hidden = !kr; document.querySelectorAll("#ocF .ockr").forEach((e) => { e.hidden = kr; }); if (kr) ocNDenetle(); else { $("ocNH").textContent = ""; $("ocNH").className = "s full ocnh"; } }
+document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("#ocAg [data-ag]"); if (t) { ocAgSec = t.dataset.ag; document.querySelectorAll("#ocAg [data-ag]").forEach((b) => { const on = b.dataset.ag === ocAgSec; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); }); ocBanka(); return; }
+  const k = e.target.closest && e.target.closest("[data-ockop]"); if (!k) return; const c = ((pcs && pcs.cards) || []).find((x) => x.id === Number(k.dataset.ockop)); if (!c) return;
+  try { navigator.clipboard.writeText(pcTxt(c)).then(() => toast(`📋 Adres kopyalandı (USDT · ${pcAg(c.bank)})`), () => toast("Kopyalanamadı", true)); } catch (x) { toast("Kopyalanamadı", true); } });
+async function ocSave(id) { const bank = ocBankDeger(), kr = pcKripto(bank), ham = $("ocN").value, owner = $("ocO").value.trim(), number = kr ? pcAdres(ham) : pcM10(bank) ? pcTel(ham) : ham.replace(/\D/g, ""), max_uses = kr ? 5 : Math.round(Number($("ocM").value) || 0), active = swDeger("ocA");
+  if (kr && number && !pcAdresOk(pcAg(bank), number)) { ocNDenetle(); toast(`${pcAg(bank)} cüzdan adresi hatalı görünüyor — ağı ve adresi kontrol edin`, true); return; }
   if (pcM10(bank) && ham.trim() && !number) { toast("M10 için telefon numarası: 10 hane, 0 ile başlar (ör. 050 123 45 67)", true); return; }
   if (!owner) { toast("Kartın sahibini yazın", true); return; } if (!(max_uses >= 1 && max_uses <= 100)) { toast("Hak 1–100 arası olmalı", true); return; }
-  if (number && !pcM10(bank) && !pcLuhn(number) && !(await onayKart({baslik:"Kart numarası hatalı olabilir",metin:"Kart numarası hatalı görünüyor (kontrol hanesi tutmuyor). Yine de kaydedilsin mi?",ayrinti:"Numarayı kontrol edip düzeltmek daha güvenli; yine de kaydederseniz sonradan düzenleyebilirsiniz.",onay:"Yine de kaydet"}))) return;
-  const son_kullanma = ($("ocS") ? $("ocS").value : "").trim(); // 💳 0293: kart ay/yılı (boş = yok); biçimi sunucu düzeltir / reddeder
+  if (number && !kr && !pcM10(bank) && !pcLuhn(number) && !(await onayKart({baslik:"Kart numarası hatalı olabilir",metin:"Kart numarası hatalı görünüyor (kontrol hanesi tutmuyor). Yine de kaydedilsin mi?",ayrinti:"Numarayı kontrol edip düzeltmek daha güvenli; yine de kaydederseniz sonradan düzenleyebilirsiniz.",onay:"Yine de kaydet"}))) return;
+  const son_kullanma = kr ? "" : ($("ocS") ? $("ocS").value : "").trim(); // 💳 0293: kart ay/yılı (boş = yok); biçimi sunucu düzeltir / reddeder
   if (son_kullanma && !/^(0?[1-9]|1[0-2])\s*[/.\- ]?\s*(\d{2}|\d{4})$/.test(son_kullanma)) { toast("Ay/yıl biçimi: AA/YY (ör. 12/29)", true); return; }
   const d = await ownAct("pcard_save", { ...(id ? { id } : {}), owner, bank, number, max_uses, active, son_kullanma }, "Kartı kaydetmek için işlem PIN'iniz"); if (!d) return; ocEdit = null; ocSet(d); }
 async function ocMove(id, dir) { const d = await ownAct("pcard_move", { id, dir }, "Sırayı değiştirmek için işlem PIN'iniz"); if (d) ocSet(d); }
 async function ocReset(id) { const x = id ? ((pcs && pcs.cards) || []).find((c) => c.id === id) : null;
-  if (!(await onayKart({baslik:x ? "Kart hakkı sıfırlansın mı?" : "Tüm kart hakları sıfırlansın mı?",metin:x ? `${x.owner} ···${String(x.number || "").slice(-4)}: kullanılan hak sıfırlansın mı? (${x.uses}/${x.max_uses} → 0/${x.max_uses})` : "Tüm kartların kullanılan hakları sıfırlansın mı?",ayrinti:"Yalnız kullanılan hak sayacı sıfırlanır; kartlar silinmez. Sonradan elle düzeltilebilir.",onay:"Evet, sıfırla",tehlike:!x}))) return;
+  if (!(await onayKart({baslik:x ? "Kart hakkı sıfırlansın mı?" : "Tüm kart hakları sıfırlansın mı?",metin:x ? `${x.owner} ${pcKisa(x)}: kullanılan hak sıfırlansın mı? (${x.uses}/${x.max_uses} → 0/${x.max_uses})` : "Tüm kartların kullanılan hakları sıfırlansın mı?",ayrinti:"Yalnız kullanılan hak sayacı sıfırlanır; kartlar silinmez. Sonradan elle düzeltilebilir.",onay:"Evet, sıfırla",tehlike:!x}))) return;
   const d = await ownAct("pcard_reset", id ? { id } : {}, "Hak sıfırlamak için işlem PIN'iniz"); if (d) ocSet(d); }
 
 // 👥 Web kullanıcıları: ekle, rol, izinler, coin limiti, geçici şifre, PIN, oturumları kapat, pasif / aktif (kendi satırında rol / pasif yok)
@@ -8974,11 +9044,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.231"></script>
-<script src="durum.js?v=2.1.231"></script>
-<script src="odaemoji.js?v=2.1.231"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.231"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.231"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.231"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.232"></script>
+<script src="durum.js?v=2.1.232"></script>
+<script src="odaemoji.js?v=2.1.232"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.232"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.232"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.232"></script><!-- </sugo-veri> -->
 </body>
 </html>
