@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.234">
+<meta name="build" content="2.1.235">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.234">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.234">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.234">
+<link rel="manifest" href="manifest.json?v=2.1.235">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.235">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.235">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -198,6 +198,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .hsalt .hssonuc { margin: 0 0 8px; padding: 6px 10px; font-size: 15px; }
   .hsparca { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px 10px; margin-top: 8px; min-width: 0; } .hspbas { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
   .hspx { min-width: 44px; min-height: 44px; padding: 0; } .hsptut { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; margin-top: 8px; }
+  .hsod { display: block; margin: 12px 0 4px; } .hsod label { display: block; margin-bottom: 6px; } .hsod input { width: 100%; } .hsbin { margin-top: 4px; } .hsbin.kirmizi { color: #f87171; font-weight: 700; }
   .hsptut input { min-width: 0; height: 44px; font-size: 16px; font-variant-numeric: tabular-nums; } .hspalt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .hspek { min-height: 44px; padding: 0 14px; }
   .hspkal { margin-top: 8px; padding: 6px 10px; border-radius: 10px; font-weight: 700; font-variant-numeric: tabular-nums; } .hspkal.eksik { color: #f87171; background: rgba(239,68,68,.1); } .hspkal.tamam { color: #34d399; background: rgba(16,185,129,.1); }
   .hspuy { color: #facc15; margin-top: 6px; }
@@ -1064,7 +1065,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.234" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.235" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1073,7 +1074,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.234" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.235" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1137,7 +1138,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.234"></script>
+<script src="emoji.js?v=2.1.235"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -3300,11 +3301,34 @@ const hsHesap = () => { const st = hsSt, D = st.d || {}, ku = (x) => Math.round(
   return { A, K, pa, pk, borc: B / 100, alacak: Al / 100, mahsup: M / 100, gonder: (B - M) / 100, kalan: (Al - M) / 100 }; };
 const HS_KALEM = 10; // sunucu sınırı (0200: alış 1–10, kalem 0–10) — bir işlem kısa kilit tutsun
 /** 🧭 alış satırının planı: "💳 kartla 47 ₼" · "🧾 mahsupla 33 ₼" · "💳 47 ₼ + 🧾 17 ₼" */
-const hsPlanA = (a, h) => { const m = h.pa.get(String(a.batch)) || 0, k = Math.round((Number(a.tutar) - m) * 100) / 100;
+const hsPlanA = (a, h) => { const m = h.pa.get(String(a.batch)) || 0; let k = Math.round((Number(a.tutar) - m) * 100) / 100;
+  if (h.ko) { const o = h.ko.get(String(a.batch)) || 0, ac = Math.round((k - o) * 100) / 100; k = o; // ✂️ kısmi: alışa düşen kart payı; kalanı açık kalır
+    if (ac > 0.009) { const p = [o > 0.009 ? `💳 ${payN(o)} ₼` : "", m > 0.009 ? `🧾 ${payN(m)} ₼ mahsup` : ""].filter(Boolean).join(" + "); return `→ ${p ? p + " · " : "bu sefer ödenmez · "}⏳ ${payN(ac)} ₼ açık kalır`; } }
   return m > 0.009 && k > 0.009 ? `→ 💳 kartla ${payN(k)} ₼ + 🧾 mahsupla ${payN(m)} ₼` : m > 0.009 ? `→ 🧾 tamamı mahsupla ${payN(m)} ₼` : `→ 💳 tamamı kartla ${payN(k)} ₼`; };
 const hsPlanK = (k, h) => { const m = h.pk.get(k.tur + ":" + k.ref) || 0, r = Math.round((Number(k.tutar) - m) * 100) / 100;
   return m <= 0.009 ? "→ bu sefer mahsup edilmez (açık kalır)" : r > 0.009 ? `→ 🧾 ${payN(m)} ₼ mahsup · ${payN(r)} ₼ açık kalır` : `→ 🧾 tamamı mahsup (${payN(m)} ₼)`; };
-const hsSonuc = (h) => `Gönderilecek: ${payN(h.gonder)} ₼${h.mahsup > 0.009 ? ` · Mahsup: ${payN(h.mahsup)} ₼` : ""}${h.kalan > 0.009 ? ` · Onun kalan borcu: ${payN(h.kalan)} ₼` : ""}`;
+// ✂️ (02.12) KISMİ ödeme — kullanıcı (aynen): "Hesaplaş kısmında parça tutar yazarak ödeyemiyorum hala". Sunucu 0409 (gövdede gonder = ödenen T; T = gönderilecek → bugünkü yol).
+// Dağıtım sunucuyla AYNI: önce mahsup TAM (en son alıştan, bugünkü gibi); ödenen T alışlara EN ESKİDEN (batch küçükten); T bitince sıradaki kısmen, sonrakiler ödenmez.
+/** Ödenen tutar kutusu: elle yazılmadıkça gönderilecekle dolu (alış seçimi değişince o da değişir) */
+function hsOdenen(h) { const st = hsSt, G = h.gonder; if (!(G > 0.009)) return { t: null, kismi: false, hata: "" }; if (!st.odElle) return { t: G, kismi: false, hata: "" };
+  const v = String(st.od ?? "").trim(); if (!v) return { t: null, kismi: false, hata: "Ödenen tutarı yazın" }; const t = hsTutarOku(v), ku = (x) => Math.round(x * 100);
+  if (!Number.isFinite(t) || !(t > 0)) return { t: null, kismi: false, hata: "Ödenen tutar geçersiz (ör. 120 ya da 120,50; binlik ayırıcı yok)" };
+  if (ku(t) > ku(G)) return { t: null, kismi: false, hata: `Ödenen tutar gönderilecekten (${payN(G)} ₼) fazla olamaz` };
+  if (ku(t) < ku(G)) { const h2 = { ...h }, ko = hsKismi(h2, t); for (const a of [...h.A].sort((x, y) => Number(x.batch) - Number(y.batch))) { const ac = ku(a.tutar) - ku(h.pa.get(String(a.batch)) || 0) - ku(ko.get(String(a.batch)) || 0);
+      if (ac > 0 && ac <= 1) return { t: null, kismi: false, hata: `Alış #${a.batch}'te yalnız 0,01 ₼ kalıyor — tamamını yazın ya da tutarı azaltın` }; } } // 0409 kismi_kurus ile aynı (sunucu da reddeder)
+  return { t, kismi: ku(t) < ku(G), hata: "" }; }
+const hsBinlik = (v) => /\d[.,]\d{3}(?!\d)/.test(String(v || "")); // "1.000" / "1,000": binlik ayırıcı
+const hsKismi = (h, T) => { const ku = (x) => Math.round(Number(x) * 100); let r = ku(T); const ko = new Map();
+  for (const a of [...h.A].sort((x, y) => Number(x.batch) - Number(y.batch))) { const kal = ku(a.tutar) - ku(h.pa.get(String(a.batch)) || 0), o = Math.max(0, Math.min(kal, r)); r -= o; ko.set(String(a.batch), o / 100); } return ko; };
+/** hsHesap + ödenen (od) + kısmide alış başına kart payı (ko) */
+const hsHesapK = () => { const h = hsHesap(), od = hsOdenen(h); h.od = od; if (od.kismi) h.ko = hsKismi(h, od.t); return h; };
+/** Kısmi ödemenin açık özeti (onaydan önce kartta): kapanan / kısmen / dokunulmayan / mahsup */
+function hsKismiOzet(h) { const T = h.od.t, kap = [], kis = [], dok = [], mah = []; let mT = 0;
+  for (const a of [...h.A].sort((x, y) => Number(x.batch) - Number(y.batch))) { const b = String(a.batch), m = h.pa.get(b) || 0, o = h.ko.get(b) || 0, ac = Math.round((Number(a.tutar) - m - o) * 100) / 100;
+    if (m > 0.009) { mah.push("#" + b); mT += m; } if (ac <= 0.009) kap.push("#" + b); else if (o > 0.009 || m > 0.009) kis.push(`#${b} (ödenen ${payN(Math.round((o + m) * 100) / 100)} / kalan ${payN(ac)} ₼)`); else dok.push(`#${b} (kalan ${payN(ac)} ₼)`); }
+  return [`${payN(T)} ₼ gönderildi · ⏳ ${payN(Math.round((h.gonder - T) * 100) / 100)} ₼ borç kalır`, kap.length ? "Kapanır: " + kap.join(", ") : "", kis.length ? "Kısmen: " + kis.join(", ") : "", dok.length ? "Dokunulmayan: " + dok.join(", ") : "", mah.length ? `Mahsup: ${payN(Math.round(mT * 100) / 100)} ₼ (${mah.join(", ")})` : ""].filter(Boolean).join("\n"); }
+const hsDugmeMetni = (h, n) => h.od && h.od.kismi ? `✅ Onayla · ${payN(h.od.t)} ₼ gönderildi${n ? ` (${n + 1} kart)` : ""} · kalan ${payN(Math.round((h.gonder - h.od.t) * 100) / 100)} ₼ borç kalır` : `✅ Onayla · ${payN(h.gonder)} ₼ gönderildi${n ? ` (${n + 1} kart)` : ""}${h.mahsup > 0.009 ? ` + ${payN(h.mahsup)} ₼ mahsup` : ""}`;
+const hsSonuc = (h) => h.od && h.od.kismi ? `Ödenen: ${payN(h.od.t)} ₼ · ⏳ Kalan borç: ${payN(Math.round((h.gonder - h.od.t) * 100) / 100)} ₼${h.mahsup > 0.009 ? ` · Mahsup: ${payN(h.mahsup)} ₼` : ""}${h.kalan > 0.009 ? ` · Onun kalan borcu: ${payN(h.kalan)} ₼` : ""}` : `Gönderilecek: ${payN(h.gonder)} ₼${h.mahsup > 0.009 ? ` · Mahsup: ${payN(h.mahsup)} ₼` : ""}${h.kalan > 0.009 ? ` · Onun kalan borcu: ${payN(h.kalan)} ₼` : ""}`;
 const hsKartlar = (pid) => { const seen = new Map(); for (const c of ((hsSt.d || {}).cards || []).filter((c) => String(c.person_id) === String(pid))) { const k = String(c.bank); if (!seen.has(k)) seen.set(k, { bank: c.bank, label: c.label, l4: [] }); if (c.last4) seen.get(k).l4.push(c.last4); } return [...seen.values()]; };
 // 💳 (02.12) Kullanıcı (aynen): "Ödeme yaparken elmascilara hesaplaş kısmında kişiyi seçtiğimizde banka yi da seçtiğimizde orada hangi hesap olduğunu da seçebilelim birden fazla varsa eğer"
 // Sunucu (muhasebe, hesaplasma_onizle): pkartlar [{pcard, card, son4}] = hesaba (cards.id) bağlı ETKİN banka kartları (kripto yok, tam numara yok); cards satırında id.
@@ -3327,9 +3351,9 @@ async function hsYukle() { const st = hsSt; if (!st) return; let d = null;
   (st.d.kalemler || []).slice(HS_KALEM).forEach((k) => st.offK.add(k.tur + ":" + k.ref)); (st.d.alislar || []).slice(HS_KALEM).forEach((a) => st.offA.add(String(a.batch)));
   hsCiz(); }
 function hsKapat() { hsSt = null; closeModal(); }
-function hsCiz() { const st = hsSt, D = st && st.d, w = $("hsBody"); if (!D || !w) return; const h = hsHesap(), kisi = new Set(h.A.map((a) => String(a.uid))).size;
+function hsCiz() { const st = hsSt, D = st && st.d, w = $("hsBody"); if (!D || !w) return; const h = hsHesapK(), kisi = new Set(h.A.map((a) => String(a.uid))).size;
   const ppl = D.people || [], kurulu = D.kurulu !== false;
-  const ar = (D.alislar || []).map((a) => { const on = !st.offA.has(String(a.batch)); return `<div class="hsrow${on ? " on" : ""}"><button type="button" data-hs="a" data-k="${esc(String(a.batch))}" onclick="hsTik(this)" aria-pressed="${on}">${on ? "☑️" : "⬜"} ${esc(hsAd(a.ad) || "UID " + a.uid)}<div class="s">UID ${esc(String(a.uid || "?"))} · alış #${esc(String(a.batch))}${a.at ? " · " + esc(nkSaat(a.at)) : ""}${a.parca > 1 ? ` · ${a.parca} parça` : ""}</div>${on ? `<div class="s hsplan">${esc(hsPlanA(a, h))}</div>` : ""}</button><b>${payN(a.tutar)} ₼</b></div>`; }).join("");
+  const ar = (D.alislar || []).map((a) => { const on = !st.offA.has(String(a.batch)); return `<div class="hsrow${on ? " on" : ""}"><button type="button" data-hs="a" data-k="${esc(String(a.batch))}" onclick="hsTik(this)" aria-pressed="${on}">${on ? "☑️" : "⬜"} ${esc(hsAd(a.ad) || "UID " + a.uid)}<div class="s">UID ${esc(String(a.uid || "?"))} · alış #${esc(String(a.batch))}${a.at ? " · " + esc(nkSaat(a.at)) : ""}${a.parca > 1 ? ` · ${a.parca} parça` : ""}</div>${on ? `<div class="s hsplan" data-plan-a="${esc(String(a.batch))}">${esc(hsPlanA(a, h))}</div>` : ""}</button><b>${payN(a.tutar)} ₼</b></div>`; }).join("");
   const kr = (D.kalemler || []).map((k) => { const on = !st.offK.has(k.tur + ":" + k.ref); return `<div class="hsrow${on ? " on" : ""}"><button type="button" data-hs="k" data-k="${esc(k.tur + ":" + k.ref)}" onclick="hsTik(this)" aria-pressed="${on}">${on ? "☑️" : "⬜"} ${k.tur === "satis" ? "🪙" : "🧾"} ${esc(k.etiket || (k.tur === "satis" ? "coin satışı" : "eski borç"))}<div class="s">${esc(hsAd(k.ad))}${k.at ? " · " + esc(nkSaat(k.at)) : ""}${Number(k.toplam) > Number(k.tutar) + 0.009 ? ` · toplam ${payN(k.toplam)} ₼, açık` : " · açık"}</div>${on ? `<div class="s hsplan">${esc(hsPlanK(k, h))}</div>` : ""}</button><b>${payN(k.tutar)} ₼</b></div>`; }).join("");
   const otoL = Array.isArray(D.oto) ? D.oto.filter((o) => o && o.oto) : [], yonO = !!(me && me.yon);
   const otoHtml = otoL.length ? `<div class="s" style="margin:12px 0 2px">🔁 Kendiliğinden eşleşmiş (son 48 saat)</div>` + otoL.map((o) => { const on = yonO && st.onO.has(String(o.oto.claim)), hd = o.oto.hedef;
@@ -3346,15 +3370,16 @@ function hsCiz() { const st = hsSt, D = st && st.d, w = $("hsBody"); if (!D || !
       <select ${i ? `data-i="${i}" class="hsotherx"` : 'id="hsOther"'} onchange="hsBanka(this.value,${i})" style="width:100%;height:44px;margin-top:8px;font-size:16px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 10px"><option value="">Diğer banka…</option>${(D.banks || []).map((b) => `<option value="${esc(String(b.code))}" ${!ink && String(b.code) === bank ? "selected" : ""}>${esc(b.label || b.code)}</option>`).join("")}</select>` : ""}
       ${pk.length > 1 ? `<div class="s" style="margin:10px 0 6px">Hangi karttan ödendi?</div><div class="paychips hskart" role="radiogroup" aria-label="Kart">${pk.map((k) => `<button type="button" role="radio" data-hs="c${P}"${di} data-k="${esc(String(k.pcard))}" aria-checked="${Number(k.pcard) === Number(pcard)}" class="${Number(k.pcard) === Number(pcard) ? "on" : ""}" onclick="hsTik(this)">💳 ···${esc(String(k.son4 || "????"))}</button>`).join("")}</div>` : ""}`; };
   const tutarK = (i, v) => `<div class="hsptut"><label class="s" for="hsT${i}">Tutar (₼)</label><input id="hsT${i}" data-i="${i}" inputmode="decimal" autocomplete="off" value="${esc(v)}" oninput="hsParcaGir(this)" ${st.busy ? "disabled" : ""}></div>`;
-  const kartHtml = h.gonder > 0.009 ? `<div class="s" style="margin:12px 0 6px">💳 ${payN(h.gonder)} ₼ hangi karttan gönderildi? <b>Kişi</b></div>
+  const odV = st.odElle ? st.od : hsTutarYaz(h.gonder), odKutu = `<div class="hsptut hsod"><label class="s" for="hsOd">${cok ? "Ödenen toplam (₼)" : "Tutar (₼)"} <span class="s">· gönderilecek ${payN(h.gonder)} ₼; azını yazarsanız kalanı borç kalır</span></label><input id="hsOd" inputmode="decimal" autocomplete="off" value="${esc(odV)}" oninput="hsOdGir(this)" ${st.busy ? "disabled" : ""}><div class="s hsbin${hsBinlik(odV) ? " kirmizi" : ""}" id="hsBin">Binlik ayırıcı yazmayın (1000 ya da 1000,50)</div></div>`;
+  const kartHtml = h.gonder > 0.009 ? `${odKutu}<div class="s" style="margin:12px 0 6px">💳 ${payN(h.od.t != null ? h.od.t : h.gonder)} ₼ hangi karttan gönderildi? <b>Kişi</b></div>
       ${cok ? `<div class="hsparca" data-parca="0"><div class="hspbas"><b>1. parça</b></div>${kartSec(0, st.person, st.bank, st.pcard)}${tutarK(0, st.t0)}${pc.ayni.has(0) ? `<div class="s hspuy">Bu hesap başka parçada da seçili</div>` : ""}${st.hataI === 0 ? `<div class="s hspuy" role="alert">⚠️ Bu parça reddedildi (yukarıdaki uyarı)</div>` : ""}</div>`
         + st.ek.map((e, n) => `<div class="hsparca" data-parca="${n + 1}"><div class="hspbas"><b>${n + 2}. parça</b><button type="button" class="hspx" data-hs="x" data-i="${n + 1}" onclick="hsTik(this)" aria-label="${n + 2}. parçayı çıkar" ${st.busy ? "disabled" : ""}>✕</button></div>${kartSec(n + 1, e.person, e.bank, e.pcard)}${tutarK(n + 1, e.tutar)}${pc.ayni.has(n + 1) ? `<div class="s hspuy">Bu hesap başka parçada da seçili</div>` : ""}${st.hataI === n + 1 ? `<div class="s hspuy" role="alert">⚠️ Bu parça reddedildi (yukarıdaki uyarı)</div>` : ""}</div>`).join("")
         : kartSec(0, st.person, st.bank, st.pcard)}
       <div class="hspalt">${st.ek.length < HS_PARCA - 1 ? `<button type="button" class="hspek" data-hs="ek" onclick="hsTik(this)" ${st.busy ? "disabled" : ""}>＋ Parça ekle</button>` : ""}${cok ? `<button type="button" class="hspek" data-hs="dol" onclick="hsTik(this)" ${st.busy || Math.abs(pc.kalan) < 0.005 ? "disabled" : ""}>Kalanı son parçaya yaz</button>` : ""}</div>
       ${cok ? `<div class="hspkal${Math.abs(pc.kalan) < 0.005 ? " tamam" : " eksik"}" id="hsKalan" aria-live="polite">${esc(hsKalanMetni(pc))}</div>` : ""}` : "";
   const dugme = !kurulu ? "Hesaplaşma henüz kurulmadı" : st.busy ? "⏳ Kaydediliyor…" : !h.A.length ? "Ödenecek alış seçin" : kartYok ? pc.neden
-    : h.gonder > 0.009 ? `✅ Onayla · ${payN(h.gonder)} ₼ gönderildi${cok ? ` (${st.ek.length + 1} kart)` : ""}${h.mahsup > 0.009 ? ` + ${payN(h.mahsup)} ₼ mahsup` : ""}` : `🧾 Mahsupla kapat · ${payN(h.mahsup)} ₼`;
-  const yon = !!(me && me.yon), son = (D.son || []).map((x) => `<div class="hsrow"><span>${x.voided ? "↩️" : "✅"} ${esc(nkSaat(x.at))} · ${x.n} alış · borç ${payN(x.borc)} ₼ · gönderilen ${payN(x.gonderilen)} ₼${Number(x.parca_n) > 1 ? ` (${Number(x.parca_n)} kart)` : ""}${x.mahsup > 0 ? ` · mahsup ${payN(x.mahsup)} ₼` : ""}${x.kalan_alacak > 0 ? ` · kalan ${payN(x.kalan_alacak)} ₼` : ""} · ${esc(x.kim || "")}${x.voided ? ` · geri alındı${x.voided_kim ? " (" + esc(x.voided_kim) + ")" : ""}` : ""}</span>${!x.voided && yon ? `<button type="button" data-hs="g" data-k="${esc(String(x.id))}" onclick="hsTik(this)" ${st.busy ? "disabled" : ""}>↩️ Geri al</button>` : ""}</div>`).join("");
+    : h.gonder > 0.009 ? hsDugmeMetni(h, st.ek.length) : `🧾 Mahsupla kapat · ${payN(h.mahsup)} ₼`;
+  const yon = !!(me && me.yon), son = (D.son || []).map((x) => `<div class="hsrow"><span>${x.voided ? "↩️" : "✅"} ${esc(nkSaat(x.at))} · ${x.n} alış · ${Number(x.kalan_borc) > 0.009 ? `KISMİ · ödenen ${payN(x.borc)} ₼ · ⏳ kalan ${payN(x.kalan_borc)} ₼` : `borç ${payN(x.borc)} ₼`} · gönderilen ${payN(x.gonderilen)} ₼${Number(x.parca_n) > 1 ? ` (${Number(x.parca_n)} kart)` : ""}${x.mahsup > 0 ? ` · mahsup ${payN(x.mahsup)} ₼` : ""}${x.kalan_alacak > 0 ? ` · kalan ${payN(x.kalan_alacak)} ₼` : ""} · ${esc(x.kim || "")}${x.voided ? ` · geri alındı${x.voided_kim ? " (" + esc(x.voided_kim) + ")" : ""}` : ""}</span>${!x.voided && yon ? `<button type="button" data-hs="g" data-k="${esc(String(x.id))}" onclick="hsTik(this)" ${st.busy ? "disabled" : ""}>↩️ Geri al</button>` : ""}</div>`).join("");
   w.innerHTML = `<div class="s" style="margin:6px 0 2px">💎 Bizim borcumuz — ödenmemiş bozumlar (dokunarak çıkarın)</div>${ar || `<div class="s">Ödenecek alış kalmadı</div>`}
     <div class="hstop">Toplam borç: ${payN(h.borc)} ₼ (${kisi} kişi)</div>${D.bekleyen > 0 ? `<div class="s" style="color:#facc15">⏳ ${D.bekleyen} bozum henüz alışa dönüşmedi — birkaç dakika sonra yeniden açın</div>` : ""}
     <div class="s" style="margin:12px 0 2px">🪙 ${esc(hsAd(st.ad))}'ın bize borcu — bizden aldığı coin / eski borç</div>${(D.kalemler || []).some((k) => /^🆔/.test(k.etiket || "")) ? `<div class="s" style="color:#facc15">🆔 ${esc(hsAd(st.ad))} ID verdi, o kişilere coin yüklendi: mahsup edilsin mi? İstemediğinizin işaretini kaldırın.</div>` : ""}${kr || `<div class="s">Açık coin satışı ya da borç yok: mahsupsuz toplu ödeme</div>`}
@@ -3370,21 +3395,24 @@ const HS_PARCA = 5;
 const hsTutarOku = (v) => { const t = String(v ?? "").trim().replace(/\s/g, "").replace(",", "."); if (!t) return null; if (!/^\d+(\.\d{1,2})?$/.test(t)) return NaN; return Number(t); };
 const hsTutarYaz = (n) => (Math.round(n * 100) / 100).toFixed(2).replace(".", ",").replace(",00", "");
 /** Parçalar: tek parçada tutar = gönderilecek; çok parçada her satır kişi + banka + tutar, Σ = gönderilecek (kuruş), aynı kart (kişi + banka) iki kez yok */
-function hsParca(h) { const st = hsSt, ku = (x) => Math.round(x * 100), L = [{ person: st.person, bank: st.bank, pcard: st.pcard, tutar: st.ek.length ? st.t0 : null }, ...st.ek];
+function hsParca(h) { const st = hsSt, ku = (x) => Math.round(x * 100), od = h.od || hsOdenen(h), G = od.t != null ? od.t : h.gonder, L = [{ person: st.person, bank: st.bank, pcard: st.pcard, tutar: st.ek.length ? st.t0 : null }, ...st.ek];
   const ayni = new Set(), gor = new Map(); L.forEach((p, i) => { if (!p.person || !p.bank) return; const a = p.person + "|" + p.bank; if (gor.has(a)) { ayni.add(i); ayni.add(gor.get(a)); } else gor.set(a, i); });
-  const parts = L.map((p) => ({ person: p.person, bank: p.bank, pcard: hsPkSec(p), tutar: p.tutar == null ? h.gonder : hsTutarOku(p.tutar) }));
+  const parts = L.map((p) => ({ person: p.person, bank: p.bank, pcard: hsPkSec(p), tutar: p.tutar == null ? G : hsTutarOku(p.tutar) }));
   const kartSecilmedi = parts.some((p) => p.person && p.bank && !p.pcard && hsPk(p.person, p.bank).length > 1); // 💳 2+ kartlı hesapta hangi kart: tahmin yok
-  const top = parts.reduce((a, p) => a + (Number.isFinite(p.tutar) ? ku(p.tutar) : 0), 0), kalan = (ku(h.gonder) - top) / 100;
+  const top = parts.reduce((a, p) => a + (Number.isFinite(p.tutar) ? ku(p.tutar) : 0), 0), kalan = (ku(G) - top) / 100;
   const kartEksik = parts.some((p) => !p.person || !p.bank), gecersiz = parts.some((p) => p.tutar !== null && Number.isNaN(p.tutar)), bos = parts.some((p) => p.tutar == null || !(p.tutar > 0));
-  const neden = kartEksik ? (L.length > 1 ? "Her parçanın kartını seçin (kişi + banka)" : st.person ? "Banka seçin" : "Kart seçin (kişi + banka)") : kartSecilmedi ? (L.length > 1 ? "Her parçada hangi karttan ödendiğini seçin" : "Hangi karttan ödendiğini seçin") : gecersiz ? "Tutar geçersiz (ör. 120 ya da 120,50)" : bos ? "Her parçaya tutar yazın"
+  const neden = od.hata ? od.hata : od.kismi && hsOtoOn().length ? "Kendiliğinden eşleşme çevirme kısmi ödemede yok — tamamını ödeyin ya da çevirmeyi kaldırın" : kartEksik ? (L.length > 1 ? "Her parçanın kartını seçin (kişi + banka)" : st.person ? "Banka seçin" : "Kart seçin (kişi + banka)") : kartSecilmedi ? (L.length > 1 ? "Her parçada hangi karttan ödendiğini seçin" : "Hangi karttan ödendiğini seçin") : gecersiz ? "Tutar geçersiz (ör. 120 ya da 120,50)" : bos ? "Her parçaya tutar yazın"
     : ayni.size ? "Aynı hesap iki parçada seçili — her hesap bir kez" : L.length > 1 && hsOtoOn().length ? "Kendiliğinden eşleşme çevirme parçalı ödemede yok" : Math.abs(kalan) >= 0.005 ? (kalan > 0 ? `Toplam tutmuyor: ${payN(kalan)} ₼ eksik` : `Toplam tutmuyor: ${payN(-kalan)} ₼ fazla`) : "";
   return { ok: !neden, neden, kalan, ayni, parts }; }
 const hsKalanMetni = (pc) => Math.abs(pc.kalan) < 0.005 ? "✅ Toplam tuttu" : pc.kalan > 0 ? `Kalan: ${payN(pc.kalan)} ₼` : `Fazla: ${payN(-pc.kalan)} ₼`;
 /** Tutar yazılırken pencere yeniden çizilmez (odak kaybolmasın): yalnız kalan satırı ve onay düğmesi güncellenir */
 function hsParcaGir(el) { const st = hsSt; if (!st || st.busy) return; const i = Number(el.dataset.i); if (i) { const e = st.ek[i - 1]; if (e) e.tutar = el.value; } else st.t0 = el.value; hsAltGuncelle(); }
-function hsAltGuncelle() { const st = hsSt, D = st && st.d; if (!D) return; const h = hsHesap(), pc = hsParca(h), g = $("hsGo"), k = $("hsKalan"), d = document.querySelector('#hsBody [data-hs="dol"]');
+function hsOdGir(el) { const st = hsSt; if (!st || st.busy) return; st.odElle = true; st.od = el.value; const b = $("hsBin"); if (b) b.classList.toggle("kirmizi", hsBinlik(el.value)); hsAltGuncelle(); }
+function hsAltGuncelle() { const st = hsSt, D = st && st.d; if (!D) return; const h = hsHesapK(), pc = hsParca(h), g = $("hsGo"), k = $("hsKalan"), d = document.querySelector('#hsBody [data-hs="dol"]');
   if (k) { k.textContent = hsKalanMetni(pc); k.className = "hspkal" + (Math.abs(pc.kalan) < 0.005 ? " tamam" : " eksik"); } if (d) d.disabled = st.busy || Math.abs(pc.kalan) < 0.005;
-  if (g && h.A.length && D.kurulu !== false && !st.busy && h.gonder > 0.009) { g.disabled = !pc.ok; g.textContent = !pc.ok ? pc.neden : `✅ Onayla · ${payN(h.gonder)} ₼ gönderildi${st.ek.length ? ` (${st.ek.length + 1} kart)` : ""}${h.mahsup > 0.009 ? ` + ${payN(h.mahsup)} ₼ mahsup` : ""}`; } }
+  if (g && h.A.length && D.kurulu !== false && !st.busy && h.gonder > 0.009) { g.disabled = !pc.ok; g.textContent = !pc.ok ? pc.neden : hsDugmeMetni(h, st.ek.length); }
+  for (const a of h.A) { const e = document.querySelector(`#hsBody [data-plan-a="${CSS.escape(String(a.batch))}"]`); if (e) e.textContent = hsPlanA(a, h); } // ✂️ ödenen değişince alış planı yerinde
+  const so = $("hsSonuc"); if (so) so.textContent = hsSonuc(h); }
 function hsBanka(code, i) { const st = hsSt; if (!st || st.busy) return; const P = i ? st.ek[i - 1] : st; if (!P) return;
   const b0 = P.bank; if (code) P.bank = String(code); else if (!hsKartlar(P.person).some((c) => String(c.bank) === P.bank)) P.bank = ""; if (P.bank !== b0) P.pcard = null; hsCiz(); }
 function hsTik(el) { const st = hsSt; if (!st || st.busy) return; const t = el.dataset.hs, k = String(el.dataset.k || "");
@@ -3396,19 +3424,22 @@ function hsTik(el) { const st = hsSt; if (!st || st.busy) return; const t = el.d
   else if (t === "b") { if (st.bank !== k) st.pcard = null; st.bank = k; }
   else if (t === "c") st.pcard = Number(k);
   else if (t === "p2" || t === "b2" || t === "c2") { const e = st.ek[Number(el.dataset.i) - 1]; if (!e) return; if (t === "c2") e.pcard = Number(k); else if (t === "b2") { if (e.bank !== k) e.pcard = null; e.bank = k; } else if (e.person !== k) { e.person = k; e.bank = ""; e.pcard = null; } }
-  else if (t === "ek") { if (st.ek.length >= HS_PARCA - 1) return; const g = hsHesap().gonder; if (!st.ek.length) st.t0 = hsTutarYaz(g); st.ek.push({ person: "", bank: "", pcard: null, tutar: "" }); } // 1. parça gönderilecekle dolu başlar
+  else if (t === "ek") { if (st.ek.length >= HS_PARCA - 1) return; const h0 = hsHesapK(), g = h0.od.t != null ? h0.od.t : h0.gonder; if (!st.ek.length) st.t0 = hsTutarYaz(g); st.ek.push({ person: "", bank: "", pcard: null, tutar: "" }); } // 1. parça gönderilecekle dolu başlar
   else if (t === "x") { st.ek.splice(Number(el.dataset.i) - 1, 1); if (!st.ek.length) st.t0 = ""; }
-  else if (t === "dol") { const pc = hsParca(hsHesap()); if (!st.ek.length) return; const e = st.ek[st.ek.length - 1], v = (hsTutarOku(e.tutar) || 0) + pc.kalan; if (v > 0.004) e.tutar = hsTutarYaz(v); }
+  else if (t === "dol") { const pc = hsParca(hsHesapK()); if (!st.ek.length) return; const e = st.ek[st.ek.length - 1], v = (hsTutarOku(e.tutar) || 0) + pc.kalan; if (v > 0.004) e.tutar = hsTutarYaz(v); }
   else if (t === "g") { hsGeri(k); return; }
   hsCiz(); }
-async function hsGo() { const st = hsSt; if (!st || st.busy || !st.d) return; const h = hsHesap();
+async function hsGo() { const st = hsSt; if (!st || st.busy || !st.d) return; const h = hsHesapK(), kismi = !!(h.od && h.od.kismi);
   if (!h.A.length) { toast("Ödenecek alış seçin", true); return; }
   if (h.gonder > 0.009 && !hsParca(h).ok) { toast(st.ek.length ? hsParca(h).neden : "Gönderilen tutarın kartını seçin (kişi + banka)", true); return; }
   const pc = hsParca(h), cok = h.gonder > 0.009 && st.ek.length > 0, kartAd = (p) => { const c = hsKartlar(p.person).find((x) => String(x.bank) === String(p.bank)), b = ((st.d.banks || []).find((x) => String(x.code) === String(p.bank)) || {});
     const kisi = ((st.d.people || []).find((x) => String(x.id) === String(p.person)) || {}).name || ""; const pk = p.pcard ? hsPk(p.person, p.bank).find((k) => Number(k.pcard) === Number(p.pcard)) : null;
     return c ? `${c.label || kisi + " " + c.bank}${pk ? " ···" + pk.son4 : c.l4.length ? " ···" + c.l4.join(", ···") : ""}` : `${kisi} ${b.label || p.bank}`.trim(); };
-  if (cok) { // 💳 açıklamalı özet kartı (yerel confirm yok); PIN aşağıda bugünkü gibi tek
-    if (st.onayda) return; st.onayda = true; let evet = false; try { evet = await onayKart({ baslik: `${payN(h.gonder)} ₼ ${pc.parts.length} karttan`, metin: pc.parts.map((p) => `${payN(p.tutar)} ₼ · ${kartAd(p)}`).join("\n"),
+  if (cok || kismi) { // 💳 / ✂️ açıklamalı özet kartı (yerel confirm yok); PIN aşağıda bugünkü gibi tek
+    const kartS = cok ? pc.parts.map((p) => `${payN(p.tutar)} ₼ · ${kartAd(p)}`).join("\n") : "";
+    if (st.onayda) return; st.onayda = true; let evet = false; try { evet = await onayKart(kismi ? { baslik: `✂️ Kısmi ödeme · ${payN(h.od.t)} ₼${cok ? ` · ${pc.parts.length} karttan` : ""}`, metin: hsKismiOzet(h) + (kartS ? "\n" + kartS : ""),
+      ayrinti: "Ödenen tutar alışlara en eskiden başlayarak dağıtılır; mahsup her zamanki gibi tamdır. Kalan borç açık kalır, alış listede güncel kalanıyla yeniden görünür. Geri alma tek düğmeyle hepsini geri alır.", onay: "Evet, kaydet" }
+      : { baslik: `${payN(h.gonder)} ₼ ${pc.parts.length} karttan`, metin: kartS,
       ayrinti: "Her kart ayrı ödeme kaydı olur; alışlara numara sırasıyla dağıtılır. Her kart için ayrı dekont gelebilir. Geri alma tek düğmeyle hepsini birlikte geri alır.", onay: "Evet, kaydet" }); } finally { st.onayda = false; } // çift dokunuş: ikinci kart açılmaz
     if (!evet || hsSt !== st || st.busy) return; }
   st.busy = true; st.hataI = null; hsCiz();
@@ -3416,6 +3447,7 @@ async function hsGo() { const st = hsSt; if (!st || st.busy || !st.d) return; co
   const body = { conv: st.c, conv_ad: hsAd(st.ad).slice(0, 60), alis: h.A.map((a) => ({ batch: Number(a.batch), tutar: a.tutar })), kalem: h.K.map((k) => ({ tur: k.tur, ref: k.ref, tutar: k.tutar, ...(k.dost ? { dost: true } : {}) })), idem: st.idem, pin,
     ...(cok ? { parcalar: pc.parts.map((p) => ({ person_id: isNaN(Number(p.person)) ? p.person : Number(p.person), bank: p.bank, tutar: Math.round(p.tutar * 100) / 100, ...(p.pcard ? { pcard: p.pcard } : {}) })) } // 2+ parça: tekil kişi / banka GİTMEZ (eski sunucu kart seçilmedi diye reddeder, tek karta yazmaz)
       : h.gonder > 0.009 ? { person_id: pid, bank: st.bank, ...(pc.parts[0].pcard ? { pcard: pc.parts[0].pcard } : {}) } : {}), /* 💳 kart yoksa alan gitmez (eski sunucu aynen) */
+    ...(kismi ? { gonder: Math.round(h.od.t * 100) / 100 } : {}), /* ✂️ yalnız kısmide (T < gönderilecek); tamda alan gitmez → bugünkü yol birebir */
     ...(hsOtoOn().length ? { cevir: hsOtoOn().map((o) => ({ claim: o.oto.claim, hedef: (o.oto.hedef && o.oto.hedef.order) ?? null })) } : {}) }; // 🔁 hiçbiri işaretli değilse alan hiç gitmez
   let d, ag = false; try { d = await api("hesaplasma_yap", body); } catch (e) { ag = true; d = { error: "Bağlantı hatası: " + (e && e.message || e) }; }
   // sunucu KESİN hata dediyse (hiçbir şey yazılmadı) yeni kimlik; yanıt alınamadıysa aynısı kalır — ilk istek işlenmiş olabilir, yeniden deneme ikinci kez yazmaz
@@ -3425,7 +3457,7 @@ async function hsGo() { const st = hsSt; if (!st || st.busy || !st.d) return; co
   // TEK mesaj (W29d): sunucunun özeti + dekont varsa nereden ekleneceği (📎 şeridi sohbet LİSTESİNİN üstünde; sohbet açıkken görünmez)
   const dk = d.report && d.report.dekont, ok0 = (typeof d.ok === "string" ? d.ok : "✅ Hesaplaşma kaydedildi").replace(/ · 📎 [^·]*$/, "");
   const pn = ((d.report && d.report.hesap && d.report.hesap.parcalar) || []).length;
-  hsSt = null; closeModal(); toast(dk ? `${ok0} · 📎 Dekont: sohbetlere dönünce listenin üstündeki 📎 şeridinden ekleyin${pn > 1 ? ` (her kart için ayrı dekont: ${pn} parça)` : ""}` : ok0);
+  st.idem = mhIdem(); hsSt = null; closeModal(); toast(dk ? `${ok0} · 📎 Dekont: sohbetlere dönünce listenin üstündeki 📎 şeridinden ekleyin${pn > 1 ? ` (her kart için ayrı dekont: ${pn} parça)` : ""}` : ok0);
   if (dk) { clearTimeout(toast.h); toast.h = setTimeout(() => { $("toast").style.display = "none"; }, 6000); } // uzun özet okunabilsin
   idStaleAll(); if (cur) { loadChat(); idRefresh(cur); } loadDm();
   if (dk) dkOzetYenile(); }
@@ -3434,7 +3466,7 @@ async function hsKartTazele(st) { let d = null; try { d = await api("hesaplasma_
   if (hsSt !== st || !st.d) return; const y = d && d.report && d.report.hesap; if (y) { st.d.cards = y.cards || st.d.cards; st.d.pkartlar = y.pkartlar || []; }
   for (const P of [st, ...st.ek]) if (P.pcard && !hsPk(P.person, P.bank).some((k) => Number(k.pcard) === Number(P.pcard))) P.pcard = null; hsCiz(); }
 /** hata tostu kısa (390 px'te 2–3 satır): " — hiçbir şey kaydedilmedi…" kuyruğu tek kelimeye iner, parantez içi açıklama düşer */
-const hsKisa = (e) => { const t = String(e || ""), ana = t.split(" — ")[0].replace(/ \((başka biri|şu an açık)[^)]*\)/g, "").trim(); return /hiçbir şey kaydedilmedi/.test(t) && !/hiçbir şey kaydedilmedi/.test(ana) ? `${ana} — kaydedilmedi` : ana; }; // 📎 dekont isteği kartlı ödemeyle aynı kuralla açıldı
+const hsKisa = (e) => { const t = String(e || ""), pp = t.split(" — "), ana = (pp[0] + (pp[1] && /^(tamamını yazın|önce sonraki|otomatik ödeme)/.test(pp[1]) ? " — " + pp[1] : "")).replace(/ \((başka biri|şu an açık)[^)]*\)/g, "").trim(); return /hiçbir şey kaydedilmedi/.test(t) && !/hiçbir şey kaydedilmedi/.test(ana) ? `${ana} — kaydedilmedi` : ana; }; // 📎 dekont isteği kartlı ödemeyle aynı kuralla açıldı
 async function hsGeri(id) { const st = hsSt; if (!st || st.busy) return; if (!(me && me.yon)) { toast("Hesaplaşmayı yalnız yönetici geri alabilir", true); return; }
   if (!(await onayKart({baslik:"Hesaplaşma geri alınsın mı?",metin:"🤝 Bu hesaplaşma TÜMÜYLE geri alınsın mı?\n\nAlışlar yeniden \"ödenmedi\" olur; karttan gönderilen ödeme ve mahsup (iki taraf) geçersiz sayılır. Kayıtlar silinmez.".replace(/^[^\n]*\n+/, ""),ayrinti:"Alışlar yeniden ödenecek duruma döner; gerekirse hesaplaşma yeniden yapılır. Hiçbir kayıt silinmez.",onay:"Evet, geri al",tehlike:true}))) return;
   st.busy = true; hsCiz(); const pin = pinGecerli() ? pinCache.pin : st.pin;
@@ -9107,11 +9139,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.234"></script>
-<script src="durum.js?v=2.1.234"></script>
-<script src="odaemoji.js?v=2.1.234"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.234"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.234"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.234"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.235"></script>
+<script src="durum.js?v=2.1.235"></script>
+<script src="odaemoji.js?v=2.1.235"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.235"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.235"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.235"></script><!-- </sugo-veri> -->
 </body>
 </html>
