@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.235">
+<meta name="build" content="2.1.236">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.235">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.235">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.235">
+<link rel="manifest" href="manifest.json?v=2.1.236">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.236">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.236">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -192,6 +192,25 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .hsplan { color: var(--text); font-weight: 600; overflow-wrap: anywhere; } /* 🧭 W29b: alış / kalem nasıl kapanacak (onaydan önce) */
   /* 🤝 W29d: özet + onay pencerenin altına YAPIŞIK (tek kaydırma: pencerenin kendisi; liste altından akar). Pencerenin alt dolgusunu da örter */
   .hsalt { position: sticky; bottom: calc(-16px - env(safe-area-inset-bottom)); z-index: 2; margin: 12px -16px calc(-16px - env(safe-area-inset-bottom)); padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 -6px 12px rgba(0,0,0,.18); }
+  .sovser { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; height: 11.5em; overflow-y: auto; } /* sabit boy: durum gelince alttakiler kaymaz */ .sovser.kapali { opacity: .9; } .sovbil span { white-space: nowrap; }
+  .sovhd { height: 6px; border-radius: 3px; background: var(--line); margin-top: 6px; overflow: hidden; } .sovhd i { display: block; height: 100%; background: var(--go); }
+  .sovbk.dogrulanmadi { background: #b91c1c; color: #fff; font-weight: 700; }
+  .sovbk { display: flex; gap: 8px; align-items: center; margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(239,68,68,.12); } .sovbk span { flex: 1; min-width: 0; } .sovbk button { min-height: 44px; flex: none; }
+  .sovson { margin-top: 8px; } .sovson summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; } .sovsk { padding: 6px 2px; border-top: 1px solid var(--line); overflow-wrap: anywhere; } .sovsk.iyi b { color: #34d399; }
+  /* 📌 üst bant (durum + KES) ve alt bant (yazı kutusu + hata / öneri) kaydırınca da yerinde: acil düğmeye ve yazıya kaydırmadan ulaşılır */
+  .sovust { position: sticky; top: -12px; z-index: 3; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin: -12px -14px 10px; padding: 8px 14px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .sovozet { min-width: 0; font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sovkes { min-width: 120px; min-height: 56px; padding: 4px 14px; font-size: 22px; font-weight: 800; color: #fff; background: #dc2626; border-color: #b91c1c; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+  .sovkes span { font-size: 11px; font-weight: 600; opacity: .9; }
+  .sovalt { position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom)); z-index: 3; margin: 10px -14px calc(-24px - env(safe-area-inset-bottom)); padding: 8px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+  .sovdug { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; } .sovdug button { min-height: 44px; } .sovdug button.yakinda { opacity: .5; }
+  .sovsayil { display: grid; gap: 8px; margin-top: 10px; } .sovsayi { display: grid; grid-template-columns: 7.5em 1fr auto; gap: 8px; align-items: center; } .sovsayi input { min-width: 0; height: 44px; font-size: 16px; } .sovsayi button { min-height: 44px; } .sovsayi.yakinda { opacity: .5; }
+  .sovkil { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 0 10px 10px; } .sovkil summary { min-height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; }
+  .sovkg { margin: 10px 0 2px; font-weight: 700; color: var(--muted, inherit); } .sovkr { padding: 6px 0; border-top: 1px solid var(--line); } .sovkr.yakinda { opacity: .5; }
+  .sovyk { font-size: 12px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); } .sovyk.kes { color: #f87171; border-color: #f87171; }
+  .sovor { display: block; width: 100%; text-align: left; min-height: 44px; margin-top: 4px; padding: 6px 10px; } .sovor code { overflow-wrap: anywhere; font-size: 15px; }
+  .sovyaz { display: grid; grid-template-columns: 1fr auto; gap: 8px; } .sovyaz input { min-width: 0; height: 48px; font-size: 16px; } .sovyaz button { min-height: 48px; }
+  #sovAlt { min-height: 24px; margin-top: 6px; } .sovhata { color: #f87171; font-weight: 600; } .soviyi { color: #4ade80; font-weight: 800; font-size: 17px; } .sovkh { color: #fff; background: #b91c1c; border-radius: 12px; padding: 10px 12px; font-size: 18px; font-weight: 800; }
   .cbk { border-bottom: 1px solid var(--line); } .cbkb { display: flex; gap: 8px; align-items: center; padding: 6px 0; } .cbka { flex: 1; min-width: 0; min-height: 48px; text-align: left; display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; }
   .cbkad { overflow-wrap: anywhere; unicode-bidi: plaintext; } .cbkk { flex: none; min-height: 48px; padding: 0 12px; } .cbfi { display: flex; flex-wrap: wrap; gap: 6px; } .cbfi button { min-height: 44px; }
   #cbKM .paychips button { min-height: 44px; } #cbSAt .cbat { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line, #333); } .cbkap { margin-top: 10px; } .cbkap summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; } #cbKNot { width: 100%; height: 44px; font-size: 16px; }
@@ -741,7 +760,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   /* ⚡ Ayarlar › Komutlar */
   .kmtf { padding: 4px 12px 24px; } .kmtal { margin: 0 0 14px; } .kmtb { display: flex; align-items: center; gap: 6px; margin: 0 2px 6px; } .kmtb .kmtv { margin-left: auto; padding: 4px 10px; font-size: 12px; }
   .kmtf textarea { width: 100%; box-sizing: border-box; font-size: 15px; line-height: 1.4; }
-  .kmtg { display: flex; flex-direction: column; gap: 6px; } .kmtgs { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 6px 10px; min-height: 56px; } .kmtgs.on { border-color: var(--go, #22c55e); box-shadow: inset 0 0 0 1px var(--go, #22c55e); }
+  .kmtg { display: flex; flex-direction: column; gap: 6px; height: 217px; overflow-y: auto; overscroll-behavior: contain; padding: 1px 2px; } /* 02.12: SABİT boy (3,5 satır) — resim eklenince / liste gelince alttaki "Yeni resim yükle" ve /elmas kaymaz; fazlası kutu içinde kayar */ .kmtgs { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 6px 10px; min-height: 56px; } .kmtgs.on { border-color: var(--go, #22c55e); box-shadow: inset 0 0 0 1px var(--go, #22c55e); }
   .kmtgs small { display: block; font-size: 11px; opacity: .7; } .kmtgi { width: 42px; height: 42px; flex: none; border-radius: 8px; overflow: hidden; display: grid; place-items: center; background: var(--tint, #ffffff10); font-size: 20px; } .kmtgi img { width: 100%; height: 100%; object-fit: cover; }
   .kmtsv { display: block; width: 100%; min-height: 48px; font-size: 16px; } .kmtsk { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 10px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; }
   .kmtup { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 10px 14px; border: 1px dashed var(--line); border-radius: 12px; cursor: pointer; font-size: 14px; min-height: 44px; box-sizing: border-box; }
@@ -1065,7 +1084,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.235" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.236" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1074,7 +1093,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.235" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.236" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1138,7 +1157,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.235"></script>
+<script src="emoji.js?v=2.1.236"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -3379,7 +3398,7 @@ function hsCiz() { const st = hsSt, D = st && st.d, w = $("hsBody"); if (!D || !
       ${cok ? `<div class="hspkal${Math.abs(pc.kalan) < 0.005 ? " tamam" : " eksik"}" id="hsKalan" aria-live="polite">${esc(hsKalanMetni(pc))}</div>` : ""}` : "";
   const dugme = !kurulu ? "Hesaplaşma henüz kurulmadı" : st.busy ? "⏳ Kaydediliyor…" : !h.A.length ? "Ödenecek alış seçin" : kartYok ? pc.neden
     : h.gonder > 0.009 ? hsDugmeMetni(h, st.ek.length) : `🧾 Mahsupla kapat · ${payN(h.mahsup)} ₼`;
-  const yon = !!(me && me.yon), son = (D.son || []).map((x) => `<div class="hsrow"><span>${x.voided ? "↩️" : "✅"} ${esc(nkSaat(x.at))} · ${x.n} alış · ${Number(x.kalan_borc) > 0.009 ? `KISMİ · ödenen ${payN(x.borc)} ₼ · ⏳ kalan ${payN(x.kalan_borc)} ₼` : `borç ${payN(x.borc)} ₼`} · gönderilen ${payN(x.gonderilen)} ₼${Number(x.parca_n) > 1 ? ` (${Number(x.parca_n)} kart)` : ""}${x.mahsup > 0 ? ` · mahsup ${payN(x.mahsup)} ₼` : ""}${x.kalan_alacak > 0 ? ` · kalan ${payN(x.kalan_alacak)} ₼` : ""} · ${esc(x.kim || "")}${x.voided ? ` · geri alındı${x.voided_kim ? " (" + esc(x.voided_kim) + ")" : ""}` : ""}</span>${!x.voided && yon ? `<button type="button" data-hs="g" data-k="${esc(String(x.id))}" onclick="hsTik(this)" ${st.busy ? "disabled" : ""}>↩️ Geri al</button>` : ""}</div>`).join("");
+  const yon = !!(me && me.yon), son = (D.son || []).map((x) => `<div class="hsrow"><span>${x.voided ? "↩️" : "✅"} ${esc(nkSaat(x.at))} · ${x.n} alış · ${Number(x.kalan_borc) > 0.009 ? `KISMİ · ödenen ${payN(x.borc)} ₼ · ⏳ kalan ${payN(x.kalan_borc)} ₼` : `borç ${payN(x.borc)} ₼`} · gönderilen ${payN(x.gonderilen)} ₼${Number(x.parca_n) > 1 ? ` (${Number(x.parca_n)} kart)` : ""}${hsKartlarMetni(x.kartlar)}${x.mahsup > 0 ? ` · mahsup ${payN(x.mahsup)} ₼` : ""}${x.kalan_alacak > 0 ? ` · kalan ${payN(x.kalan_alacak)} ₼` : ""} · ${esc(x.kim || "")}${x.voided ? ` · geri alındı${x.voided_kim ? " (" + esc(x.voided_kim) + ")" : ""}` : ""}</span>${!x.voided && yon ? `<button type="button" data-hs="g" data-k="${esc(String(x.id))}" onclick="hsTik(this)" ${st.busy ? "disabled" : ""}>↩️ Geri al</button>` : ""}</div>`).join("");
   w.innerHTML = `<div class="s" style="margin:6px 0 2px">💎 Bizim borcumuz — ödenmemiş bozumlar (dokunarak çıkarın)</div>${ar || `<div class="s">Ödenecek alış kalmadı</div>`}
     <div class="hstop">Toplam borç: ${payN(h.borc)} ₼ (${kisi} kişi)</div>${D.bekleyen > 0 ? `<div class="s" style="color:#facc15">⏳ ${D.bekleyen} bozum henüz alışa dönüşmedi — birkaç dakika sonra yeniden açın</div>` : ""}
     <div class="s" style="margin:12px 0 2px">🪙 ${esc(hsAd(st.ad))}'ın bize borcu — bizden aldığı coin / eski borç</div>${(D.kalemler || []).some((k) => /^🆔/.test(k.etiket || "")) ? `<div class="s" style="color:#facc15">🆔 ${esc(hsAd(st.ad))} ID verdi, o kişilere coin yüklendi: mahsup edilsin mi? İstemediğinizin işaretini kaldırın.</div>` : ""}${kr || `<div class="s">Açık coin satışı ya da borç yok: mahsupsuz toplu ödeme</div>`}
@@ -3404,6 +3423,8 @@ function hsParca(h) { const st = hsSt, ku = (x) => Math.round(x * 100), od = h.o
   const neden = od.hata ? od.hata : od.kismi && hsOtoOn().length ? "Kendiliğinden eşleşme çevirme kısmi ödemede yok — tamamını ödeyin ya da çevirmeyi kaldırın" : kartEksik ? (L.length > 1 ? "Her parçanın kartını seçin (kişi + banka)" : st.person ? "Banka seçin" : "Kart seçin (kişi + banka)") : kartSecilmedi ? (L.length > 1 ? "Her parçada hangi karttan ödendiğini seçin" : "Hangi karttan ödendiğini seçin") : gecersiz ? "Tutar geçersiz (ör. 120 ya da 120,50)" : bos ? "Her parçaya tutar yazın"
     : ayni.size ? "Aynı hesap iki parçada seçili — her hesap bir kez" : L.length > 1 && hsOtoOn().length ? "Kendiliğinden eşleşme çevirme parçalı ödemede yok" : Math.abs(kalan) >= 0.005 ? (kalan > 0 ? `Toplam tutmuyor: ${payN(kalan)} ₼ eksik` : `Toplam tutmuyor: ${payN(-kalan)} ₼ fazla`) : "";
   return { ok: !neden, neden, kalan, ayni, parts }; }
+/** 💳 (02.12, 0412) kayıtta saklanan seçilen kart(lar): "· 💳 ···9166 + ···8496" — yalnız son 4; eski kayıtta alan yok → boş */
+const hsKartlarMetni = (k) => { const L = (Array.isArray(k) ? k : []).map((x) => String((x && x.son4) || "").replace(/\D/g, "").slice(-4)).filter((x) => x.length === 4); return L.length ? ` · 💳 ${L.map((x) => "···" + x).join(" + ")}` : ""; };
 const hsKalanMetni = (pc) => Math.abs(pc.kalan) < 0.005 ? "✅ Toplam tuttu" : pc.kalan > 0 ? `Kalan: ${payN(pc.kalan)} ₼` : `Fazla: ${payN(-pc.kalan)} ₼`;
 /** Tutar yazılırken pencere yeniden çizilmez (odak kaybolmasın): yalnız kalan satırı ve onay düğmesi güncellenir */
 function hsParcaGir(el) { const st = hsSt; if (!st || st.busy) return; const i = Number(el.dataset.i); if (i) { const e = st.ek[i - 1]; if (e) e.tutar = el.value; } else st.t0 = el.value; hsAltGuncelle(); }
@@ -3456,8 +3477,8 @@ async function hsGo() { const st = hsSt; if (!st || st.busy || !st.d) return; co
   if (d.error) { st.hataI = Number.isInteger(d.parca) ? d.parca : null; toast(hsKisa(d.error) + (d.kart && !String(d.error).includes(d.kart) ? " · " + d.kart : ""), true); if (d.yenile) { st.d = null; st.onO = new Set(); st.onD = new Set(); $("hsBody").innerHTML = `<div class="s" style="padding:18px 0">⏳ Yenileniyor…</div>`; await hsYukle(); if (hsSt === st && st.d && Array.isArray(st.d.oto) && st.d.oto.length) toast("Liste yenilendi — kendiliğinden eşleşme seçimleri sıfırlandı"); } else if (/seçilen kart/.test(String(d.error))) await hsKartTazele(st); else hsCiz(); return; }
   // TEK mesaj (W29d): sunucunun özeti + dekont varsa nereden ekleneceği (📎 şeridi sohbet LİSTESİNİN üstünde; sohbet açıkken görünmez)
   const dk = d.report && d.report.dekont, ok0 = (typeof d.ok === "string" ? d.ok : "✅ Hesaplaşma kaydedildi").replace(/ · 📎 [^·]*$/, "");
-  const pn = ((d.report && d.report.hesap && d.report.hesap.parcalar) || []).length;
-  st.idem = mhIdem(); hsSt = null; closeModal(); toast(dk ? `${ok0} · 📎 Dekont: sohbetlere dönünce listenin üstündeki 📎 şeridinden ekleyin${pn > 1 ? ` (her kart için ayrı dekont: ${pn} parça)` : ""}` : ok0);
+  const pn = ((d.report && d.report.hesap && d.report.hesap.parcalar) || []).length, kkHata = !!(d.report && d.report.hesap && d.report.hesap.kart_kayit === "hata"); /* 💳 0412: kart bilgisi yazılamadı ama hesaplaşma tamam → yumuşak not, hata tostu değil */
+  st.idem = mhIdem(); hsSt = null; closeModal(); toast((kkHata ? "ℹ️ Kart bilgisi kaydedilemedi, hesaplaşma tamam · " : "") + (dk ? `${ok0} · 📎 Dekont: sohbetlere dönünce listenin üstündeki 📎 şeridinden ekleyin${pn > 1 ? ` (her kart için ayrı dekont: ${pn} parça)` : ""}` : ok0));
   if (dk) { clearTimeout(toast.h); toast.h = setTimeout(() => { $("toast").style.display = "none"; }, 6000); } // uzun özet okunabilsin
   idStaleAll(); if (cur) { loadChat(); idRefresh(cur); } loadDm();
   if (dk) dkOzetYenile(); }
@@ -4661,11 +4682,14 @@ function kmtGorselCiz() { const el = $("kmtGorsel"); if (!el || !kmtS) return; c
     .concat(g.map((x) => `<button type="button" class="kmtgs${sec === x.id ? " on" : ""}" onclick="kmtSec(${Number(x.id)})"><span class="kmtgi">${kmtS.onizleme[x.id] ? `<img src="${esc(kmtS.onizleme[x.id])}" alt="">` : "🖼️"}</span><span>${esc(x.baslik)}<small>#${Number(x.id)}</small></span></button>`)).join("");
   for (const x of g) if (!kmtS.onizleme[x.id] && !kmtS["iz" + x.id]) { kmtS["iz" + x.id] = 1; api("fiyat_gorsel", { id: x.id }).then((r) => { if (!kmtS || !r || r.error || !r.data) return; kmtS.onizleme[x.id] = r.data; kmtGorselCiz(); }); } }
 function kmtSec(id) { if (!kmtS) return; kmtS.gorsel = id || null; kmtGorselCiz(); }
+/** seçili resmi sabit boylu kutunun İÇİNDE görünür yap (sayfa kaydırılmaz) */
+function kmtSeciliGoster() { const el = $("kmtGorsel"), on = el && el.querySelector(".kmtgs.on"); if (!on) return; const a = on.offsetTop - el.offsetTop, b = a + on.offsetHeight;
+  if (a < el.scrollTop) el.scrollTop = a; else if (b > el.scrollTop + el.clientHeight) el.scrollTop = b - el.clientHeight; }
 async function kmtYukle(inp) { const f = inp.files && inp.files[0]; inp.value = ""; if (!f || !kmtS || kmtS.busy) return; if (yedekMod) { toast("🛟 Yedekte resim yüklenemez", true); return; }
   const ad = await girisKart({ baslik: "Resmin adı", metin: "Listede bu adla görünür.", etiket: "Ad", deger: "Fiyat listesi (yeni)", onay: "Yükle" }); if (ad == null) return;
   kmtS.busy = true; toast("📷 Resim yükleniyor…"); const url = await shrink(f); let r = null; try { r = url ? await api("komut_gorsel_yukle", { data: url, baslik: String(ad).trim() || "Fiyat listesi (yeni)" }) : { error: "Resim okunamadı" }; } finally { if (kmtS) kmtS.busy = false; }
   if (!r || r.error || !r.id) { onayKart({ baslik: "Resim yüklenemedi", metin: String((r && r.error) || "Resim yüklenemedi"), onay: "Tamam", vazgec: "Kapat" }); return; }
-  const g = await kmtTazele(true); if (!kmtS) return; if (g && Array.isArray(g.gorseller)) kmtS.gorseller = g.gorseller; kmtS.onizleme[r.id] = url; kmtS.gorsel = Number(r.id); kmtGorselCiz(); toast(r.durum === "tekrar" ? "Bu resim zaten vardı, seçildi — kaydetmeyi unutmayın" : "✅ Resim yüklendi ve seçildi — kaydetmeyi unutmayın"); }
+  const g = await kmtTazele(true); if (!kmtS) return; if (g && Array.isArray(g.gorseller)) kmtS.gorseller = g.gorseller; kmtS.onizleme[r.id] = url; kmtS.gorsel = Number(r.id); kmtGorselCiz(); kmtSeciliGoster(); toast(r.durum === "tekrar" ? "Bu resim zaten vardı, seçildi — kaydetmeyi unutmayın" : "✅ Resim yüklendi ve seçildi — kaydetmeyi unutmayın"); }
 async function kmtKaydet() { if (!kmtS || kmtS.busy || yedekMod) return; const v = (k) => { const t = ($("kmt_" + k) || {}).value || ""; return t.trim() === komutVarsayilan(k).trim() ? "" : t; };
   kmtS.busy = true; const b = $("kmtKaydet"); if (b) b.disabled = true; let r = null; try { r = await api("komut_ayar_kaydet", { id: v("id"), coins: v("coins"), elmas: v("elmas"), gorsel: kmtS.gorsel }); } finally { if (kmtS) kmtS.busy = false; if (b) b.disabled = !!yedekMod; }
   if (!r || r.error) { $("kmtHata").textContent = "❌ " + ((r && r.error) || "Kaydedilemedi"); return; } $("kmtHata").textContent = ""; kmtAyar = r.ayar || {}; kmtAt = Date.now(); try { localStorage.setItem("bw_kmt", JSON.stringify(kmtAyar)); } catch (e) {} toast("✅ Komutlar kaydedildi"); }
@@ -8114,16 +8138,283 @@ function menuHtml() { const row = (ic, bg, t, sub, fn) => `<button class="setrow
   ${grp("👑 Ajans sahibi", isSahip() ? [row("💳", "", "Kartları yönet", "ekle · düzenle · sıra · hak sıfırla · pasif", "ownCards()"), row("👥", "", "Web kullanıcıları", "ekle · rol · izin · şifre / PIN · pasif", "ownUsers()"), yonOk() ? row("🔐", "", "İzinler", "rol rol: kim neyi görür, ne yapar", "izinAc()") : "",
     row("🔀", "", "Hesaplar arası geçiş", "şifresiz başka kullanıcının paneline geç", "acSwitch()"),
     row("🏆", "", "Maaş puanı", "koltuk · konuşma · görüntü · yazı · karşılama · başka oda", "mpPage()"),
+    sov.gizli ? "" : row("🎬", "", "Şov", "canlı şovun uzaktan kumandası · kes · ses · konuş", "sovPage()"), // sunucu "yetki" dediyse gizli
     liteRow(), lite2Row(), skRow(), bwgRow(), waRow(), row("📜", "", "İşlem kaydı", "kim ne yaptı (mesaj, onay, coin, kart, giriş)", "ownAudit()"), row("🔌", "", "Bayi bağlantısı", "sunucu / tablet · Sugo Bayi aç / kapa", "ownLink()")]
     : swOn() ? [row("🔀", "", "Hesaplar arası geçiş", "başka kullanıcıya doğrudan geç", "acSwitch()")] : [])}
   ${swOn() ? "" : grp("Hesabım", [row("🔑", "", "Şifremi değiştir", "", "pwChange()"), me && !can("pin_kendi") ? "" : row("🔢", "", "İşlem PIN'imi değiştir", "coin gönderme ve ödendi işareti", "pinChange()")])}
   ${grp("Diğer", [row("📐", "", "Ekran ölçüsü", "", "screenInfo()")])}
   <button class="setout" onclick="logout()">${swOn() ? "↩️ Kendi hesabıma dön" : "🚪 Çıkış yap"}</button>`); }
+/* SOV-KOMUT-BASI */
+const SOV_KOMUT = (() => {
+  "use strict";
+  const SURUM = 1, METIN_EN_COK = 200;
+  /* deger: yok | sayi | metin | sarki | duzey · onay: "yok" | "hep" | "kosullu" (durumdan hesaplanır) · asama: A | B | C (şov "desteklenen" listesinde yoksa "yakında") */
+  const KOMUTLAR = [
+    { ad: "kes", grup: "Acil", deger: "yok", onay: "yok", asama: "A", acik: "Yayını ANINDA keser: ses hemen susar, Aysu vedalaşmadan koltuktan iner. Acil durum içindir.", ornek: ["/kes"] },
+    { ad: "ses-yok", grup: "Ses ve görüntü", deger: "yok", onay: "yok", asama: "A", acik: "Sesi kapatır (Aysu da müzik de susar); görüntü sürer.", ornek: ["/ses-yok"] },
+    { ad: "ses-var", grup: "Ses ve görüntü", deger: "yok", onay: "yok", asama: "A", acik: "Sesi yeniden açar. Yayın sessiz başlatıldıysa açılmaz.", ornek: ["/ses-var"] },
+    { ad: "goruntu-yok", grup: "Ses ve görüntü", deger: "yok", onay: "yok", asama: "C", acik: "Görüntüyü perdeye indirir (\"Az sonra dönüyoruz\"); yayın bitmez.", ornek: ["/goruntu-yok"] },
+    { ad: "goruntu-var", grup: "Ses ve görüntü", deger: "yok", onay: "yok", asama: "C", acik: "Perdeyi kaldırır, görüntü geri gelir.", ornek: ["/goruntu-var"] },
+    { ad: "duraklat", grup: "Akış", deger: "yok", onay: "yok", asama: "C", acik: "Şovu duraklatır: perde iner, ses kapanır, program bekler.", ornek: ["/duraklat"] },
+    { ad: "devam", grup: "Akış", deger: "yok", onay: "yok", asama: "C", acik: "Duraklatılan şov kaldığı yerden sürer.", ornek: ["/devam"] },
+    { ad: "sov-bitir", es: ["bitir"], grup: "Akış", deger: "yok", onay: "hep", asama: "A", acik: "Şovu düzgün bitirir: kapanışı yapar, hoşça kal der, perde iner, gider. (/kes'ten farkı: vedalaşır.)", ornek: ["/sov-bitir"] },
+    { ad: "konus", es: ["soyle", "de"], grup: "Konuşma", deger: "metin", onay: "yok", asama: "A", acik: "Aysu yazdığını hemen söyler, sonra kaldığı yerden devam eder (en çok 200 harf).", ornek: ["/konus Hayır Ahmet Bey, öyle bir şey yok yahuuu"] },
+    { ad: "cal", es: ["sarki", "parca"], grup: "Müzik", deger: "sarki", onay: "yok", asama: "C", acik: "Seçtiğin şarkıya geçer (adıyla ya da numarasıyla); dans da ona uyar.", ornek: ["/cal lezginka", "/cal 6"] },
+    { ad: "sonraki", grup: "Müzik", deger: "yok", onay: "yok", asama: "C", acik: "Sıradaki şarkıya geçer.", ornek: ["/sonraki"] },
+    { ad: "muzik-yok", grup: "Müzik", deger: "yok", onay: "yok", asama: "C", acik: "Yalnız müzik susar; Aysu konuşmaya devam eder.", ornek: ["/muzik-yok"] },
+    { ad: "muzik-var", grup: "Müzik", deger: "yok", onay: "yok", asama: "C", acik: "Müzik yeniden çalar.", ornek: ["/muzik-var"] },
+    { ad: "muzik-duzey", es: ["muzik-ses"], grup: "Müzik", deger: "duzey", onay: "yok", asama: "C", acik: "Müziğin sesini ayarlar: kısık ya da normal.", ornek: ["/muzik-duzey kisik", "/muzik-duzey normal"] },
+    { ad: "esik-kisi", grup: "Eşik ve hedef", deger: "sayi", en: 1, ec: 500, onay: "kosullu", asama: "B", acik: "Asıl şov odada bu sayıdan FAZLA kişi olunca başlar (varsayılan 30).", ornek: ["/esik-kisi 20"] },
+    { ad: "esik-hediye", grup: "Eşik ve hedef", deger: "sayi", en: 1000, ec: 5000000, sifir: true, onay: "kosullu", asama: "B", acik: "Hediyeler bu kadar coin olunca şov erken başlar (varsayılan 50 000). 0 yazarsan hediyeyle erken başlatma kapanır.", ornek: ["/esik-hediye 30000", "/esik-hediye 0"] },
+    { ad: "hedef", grup: "Eşik ve hedef", deger: "sayi", en: 1000, ec: 50000000, onay: "kosullu", asama: "B", acik: "Ekrandaki yayın hedefini değiştirir (varsayılan 500 000 coin). Toplanandan az olamaz.", ornek: ["/hedef 300000"] },
+    { ad: "sov-basla", es: ["basla"], grup: "Eşik ve hedef", deger: "yok", onay: "hep", asama: "B", acik: "Eşiği beklemeden asıl şovu HEMEN başlatır (yalnız ısınmadayken).", ornek: ["/sov-basla"] },
+    { ad: "isinma-uzat", grup: "Akış", deger: "sayi", en: 5, ec: 180, onay: "yok", asama: "C", acik: "Isınma süresini dakika olarak uzatır.", ornek: ["/isinma-uzat 30"] },
+  ];
+  const NEDEN = {
+    bagli_degil: "Şov bağlı değil; komut gönderilmedi (sonradan da çalışmaz).", bilet_bitti: "Oturum süresi doldu; sayfayı yenileyin.", hiz: "Çok hızlı; bir an bekleyip yeniden deneyin.", konus_hiz: "/konus en sık 3 saniyede bir.",
+    bilinmeyen_komut: "Bu komut tanınmıyor.", sayi_bekleniyor: "Sayı bekleniyor.", metin_bekleniyor: "Metin bekleniyor.", metin_bos: "Metin boş.", metin_uzun: "Metin en çok 200 harf olabilir.", bicim: "Komut biçimi bozuk.",
+    bayat: "Komut geç ulaştı (15 saniyeden eski); uygulanmadı.", desteklenmiyor: "Bu komut henüz hazır değil (yakında).", yayin_yok: "Şu an yayın yok.", sessiz_yayin: "Yayın sessiz başlatıldı; ses için yayını --ses ile başlat.",
+    muhur: "Ses acil durdurmayla kapatıldı; bu yayında yeniden açılmaz.", ses_dogrulama: "Ses aygıtı doğrulanamadı (yalnız CABLE Output kabul edilir); ses açılmadı.", p7: "Şov öncesi denetim geçmiyor; ses açılmadı.",
+    iddia: "Aysu \"gerçek insanım / bot değilim\" demez; bu cümle söylenmedi.", ses_kapali: "Ses kapalı; yalnız altyazıda gösterildi.", sinir_disi: "Değer izin verilen aralığın dışında.", hedef_kucuk: "Hedef, toplanan hediyeden az olamaz.",
+    durum_degisti: "Durum değişti; yeniden onaylayın.", evre_uygun_degil: "Bu komut yalnız ısınma sırasında geçerli.", sarki_yok: "Böyle bir şarkı yok.", zaten: "Zaten o durumda.", yanit_yok: "Şovdan yanıt gelmedi.", surucu_yok: "Yayın sürücüsü çalışmıyor.",
+    isaret_kondu: "Şu an yayın görünmüyor; \"ses kapalı\" işareti kondu — yayın sürüyorsa / açılırsa ses kapalı kalır.", isaret_yazilamadi: "Ses kapatma işareti yazılamadı; güvenlik için yayın acil kesildi.",
+    dogrulanmadi: "Şov henüz doğrulamadı; yeniden deneniyor.", kes_yazilamadi: "Acil işareti yazılamadı; tam kapanış yine de başlatıldı.",
+    koken: "Bu sayfadan kumanda edilemez.", yetki: "Şov kumandası yalnız Ajans sahibinde.", bilet: "Oturum doğrulanamadı; yeniden giriş yapın.", kapali: "Kumanda şu an kapalı.", kaynak: "Bağlantı reddedildi.",
+  };
+  const katla = (s) => String(s ?? "").normalize("NFKC").replace(/İ/g, "i").replace(/I/g, "i").toLowerCase().replace(/i̇/g, "i")
+    .replace(/[ıîï]/g, "i").replace(/[şŝ]/g, "s").replace(/ğ/g, "g").replace(/[üû]/g, "u").replace(/ö/g, "o").replace(/ç/g, "c").replace(/[əâä]/g, "a");
+  const yalin = (s) => katla(s).replace(/[-_\s]/g, "");
+  const AYRAC = /[-_\s]/;
+  const ADLAR = []; for (const k of KOMUTLAR) for (const a of [k.ad, ...(k.es || [])]) ADLAR.push({ y: yalin(a), k }); ADLAR.sort((a, b) => b.y.length - a.y.length);
+  const bul = (ad) => KOMUTLAR.find((k) => k.ad === ad) || null;
+  /* Aysu "gerçek insanım / bot değilim" demez (yöneticinin değişmez sınırı; P7 ile aynı kalıplar) */
+  const H = "(?<![\\p{L}\\p{N}])", S = "(?![\\p{L}\\p{N}])";
+  const IDDIA = [
+    new RegExp(H + "(gerçek|gercek|real|həqiqi|heqiqi|hakiki|canlı|canli)\\s+(bir\\s+|bi\\s+)?(insan|kız|kiz|kadın|kadin|kişi|kisi|adam|qız|qiz|qadın|qadin)(ım|im|am|əm|yım|yim|yam|yəm)?" + S, "iu"),
+    new RegExp(H + "(bot|robot|yapay(\\s+zek[aâ])?|süni(\\s+intellekt)?|suni|program|makine|maşın|bilgisayar|kompüter|kayıt|video|çizim|animasyon)\\s+(değilim|degilim|deyiləm|deyilem|döyüləm|doyulem)" + S, "iu"),
+    new RegExp(H + "(insanım|insanam|gerçeğim|gercegim|canlıyım|canliyim|realam|realım|canlıyam|canliyam)" + S, "iu"),
+  ];
+  /* yazım hatalı / harfi düşmüş / uzatılmış biçimler ("bot deilim", "gerçek insanııım", "bot degilm"): Türkçe harfler katlanır, yinelenen harf teke iner, sonra gevşek kalıp */
+  const IDDIA_GEVSEK = [
+    /(?<![a-z0-9])(bot|robot|yapay(\s*zeka)?|suni(\s*intelekt)?|program|makine|masin|bilgisayar|komputer)\s*(de[gy]?i?l[ie]?m|deyil[ae]m|doyul[ae]m)(?![a-z0-9])/,
+    /(?<![a-z0-9])(gercek|gercak|real|heqiqi|hakiki|canli)\s+(bir\s+|bi\s+)?(insan|kiz|kadin|kisi|adam|qiz|qadin)(y?[iae]?m)?(?![a-z0-9])/,
+    /(?<![a-z0-9])(insan[ia]?m|gerce[gk]im|canliy[ia]m|real[ia]m)(?![a-z0-9])/,
+  ];
+  const iddiaMi = (t) => { const n = String(t ?? "").normalize("NFKC"); if (IDDIA.some((r) => r.test(n))) return true;
+    const k = katla(n).replace(/[^a-z0-9\s]/g, " ").replace(/([a-z])\1+/g, "$1").replace(/\s+/g, " "); return IDDIA_GEVSEK.some((r) => r.test(k)); };
+  const metinTemiz = (s) => String(s ?? "").normalize("NFC").replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, " ").replace(/\s+/g, " ").trim();
+  const uzaklik = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+  const bin = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const beklenen = (k) => k.ornek[0] + (k.deger === "sayi" ? ` (${bin(k.en)}–${bin(k.ec)} arası sayı${k.sifir ? "; 0 = kapalı" : ""})` : k.deger === "metin" ? " (en çok " + METIN_EN_COK + " harf)" : k.deger === "sarki" ? " (şarkının adı ya da numarası)" : k.deger === "duzey" ? " (kisik ya da normal)" : "");
+  /** Sayı: "300000", "300 000", "300.000", "30k", "30 bin" → tam sayı | null */
+  const sayiOku = (s) => { const t = katla(s).replace(/\s+/g, ""); let m = /^(\d{1,3}(?:[.,]\d{3})+|\d+)$/.exec(t); if (m) return Number(m[1].replace(/[.,]/g, ""));
+    m = /^(\d+)(?:[.,](\d))?(k|bin|min)$/.exec(t); if (m) return Number(m[1]) * 1000 + Number(m[2] || 0) * 100; m = /^(\d+)(m|milyon)$/.exec(t); return m ? Number(m[1]) * 1000000 : null; };
+
+  /** Girdi → { ok: true, ad, arg, komut } | { ok: false, hata, beklenen?, oneri? }.  ortam: { desteklenen?: [ad], parcalar?: [{no, kisa, ad}] } */
+  function ayristir(girdi, ortam) {
+    const o = ortam || {}, ham = String(girdi ?? "").trim();
+    if (!ham) return { ok: false, hata: "Bir komut yazın. Örnek: /ses-yok" };
+    if (ham[0] !== "/") return { ok: false, hata: "Komut / ile başlar. Aysu'ya söyletmek için: /konus " + ham.slice(0, 40), oneri: "/konus " + ham };
+    const g = ham.slice(1);
+    let es = null, son = 0;
+    for (const a of ADLAR) {   /* en uzun ad önce; adın harfleri arasındaki tire / boşluk / alt çizgi yok sayılır */
+      let i = 0, j = 0; while (i < g.length && j < a.y.length) { if (AYRAC.test(g[i])) { i++; continue; } const c = katla(g[i]); if (c !== a.y[j]) break; i++; j++; }
+      if (j < a.y.length) continue;
+      const sonraki = g[i]; if (sonraki !== undefined && !AYRAC.test(sonraki) && !(/\d/.test(sonraki) && (a.k.deger === "sayi" || a.k.deger === "sarki"))) continue;   /* "/kesin" ≠ "/kes"; "/cal6" = "/cal 6" */
+      es = a.k; son = i; break;
+    }
+    if (!es) { const ilk = yalin(g.split(/\s/)[0] || g); let en = null, eu = 9; for (const a of ADLAR) { const u = uzaklik(ilk, a.y); if (u < eu) { eu = u; en = a.k; } }
+      return { ok: false, hata: "\"/" + (g.split(/\s/)[0] || g).slice(0, 24) + "\" diye bir komut yok.", ...(en && eu <= 2 ? { oneri: en.ornek[0], beklenen: beklenen(en) } : {}) }; }
+    if (Array.isArray(o.desteklenen) && !o.desteklenen.includes(es.ad)) return { ok: false, hata: "/" + es.ad + " henüz hazır değil (yakında)." };
+    const kalan = g.slice(son).trim(); let arg = null;
+    if (es.deger === "yok") { if (kalan) return { ok: false, hata: "/" + es.ad + " değer almaz.", beklenen: beklenen(es) }; }
+    else if (es.deger === "sayi") { const n = kalan ? sayiOku(kalan) : null; if (n == null) return { ok: false, hata: kalan ? "\"" + kalan.slice(0, 20) + "\" bir sayı değil." : "/" + es.ad + " bir sayı ister.", beklenen: beklenen(es) };
+      if (!(es.sifir && n === 0) && (n < es.en || n > es.ec)) return { ok: false, hata: bin(n) + " izin verilen aralığın dışında.", beklenen: beklenen(es) }; arg = n; }
+    else if (es.deger === "metin") { const t = metinTemiz(kalan); if (!t) return { ok: false, hata: "/" + es.ad + " söylenecek metni ister.", beklenen: beklenen(es) };
+      if ([...t].length > METIN_EN_COK) return { ok: false, hata: "Metin " + [...t].length + " harf; en çok " + METIN_EN_COK + " olabilir." };
+      if (iddiaMi(t)) return { ok: false, hata: NEDEN.iddia }; arg = t; }
+    else if (es.deger === "duzey") { const y = yalin(kalan); if (y !== "kisik" && y !== "normal") return { ok: false, hata: "Düzey: kisik ya da normal.", beklenen: beklenen(es) }; arg = y; }
+    else if (es.deger === "sarki") { const L = Array.isArray(o.parcalar) ? o.parcalar : []; if (!kalan) return { ok: false, hata: "/" + es.ad + " şarkının adını ya da numarasını ister.", beklenen: beklenen(es) };
+      const n = /^\d{1,2}$/.test(kalan) ? Number(kalan) : null, y = yalin(kalan);
+      const uy = n != null ? L.filter((p) => p.no === n) : L.filter((p) => yalin(p.kisa) === y); const uy2 = uy.length ? uy : n != null ? [] : L.filter((p) => yalin(p.kisa).startsWith(y) || yalin(p.ad).includes(y));
+      if (uy2.length !== 1) return { ok: false, hata: uy2.length ? "\"" + kalan.slice(0, 20) + "\" birden çok şarkıya uyuyor: " + uy2.slice(0, 5).map((p) => p.kisa).join(", ") : "\"" + kalan.slice(0, 20) + "\" diye bir şarkı yok.", beklenen: L.length ? "Şarkılar: " + L.map((p) => p.no + " " + p.kisa).join(", ") : beklenen(es) };
+      arg = uy2[0].kisa; }
+    return { ok: true, ad: es.ad, arg, komut: es };
+  }
+
+  /** Onay kartı gerekiyor mu → null | { baslik, metin, ek }.  durum: sunucudan gelen sov_durum.sov (evre, kisi, hediye, esik_kisi, esik_hediye, hedef) */
+  function onay(a, durum) {
+    if (!a || !a.ok) return null; const d = durum || {}, k = a.komut, isinma = d.evre === "isinma";
+    if (k.ad === "sov-bitir") return { baslik: "Şov bitsin mi?", metin: "Aysu kapanışı yapar, hoşça kal der, perde iner ve yaklaşık 4 dakika içinde koltuktan iner. Yayın yeniden ancak baştan başlatılır.", ek: {} };
+    if (k.ad === "sov-basla") return { baslik: "Asıl şov hemen başlasın mı?", metin: "Eşik beklenmeden asıl şov başlar" + (d.kisi != null ? " (şu an " + d.kisi + " kişi var)." : "."), ek: {} };
+    if (k.ad === "esik-kisi") { const baslar = isinma && d.kisi != null && d.kisi > a.arg; return baslar ? { baslik: "Şov HEMEN başlar", metin: "Şu an " + d.kisi + " kişi var; eşiği " + a.arg + " yaparsan asıl şov yaklaşık 20 saniye içinde başlar.", ek: { beklenen_baslar: true } } : null; }
+    if (k.ad === "esik-hediye") { const baslar = isinma && a.arg > 0 && d.hediye != null && d.hediye >= a.arg; return baslar ? { baslik: "Şov HEMEN başlar", metin: "Şu ana kadar " + bin(d.hediye) + " coin hediye toplandı; eşiği " + bin(a.arg) + " yaparsan asıl şov hemen başlar.", ek: { beklenen_baslar: true } } : null; }
+    if (k.ad === "hedef") { const dolar = d.hediye != null && d.hediye >= a.arg; return dolar ? { baslik: "Hedef hemen dolmuş olur", metin: "Toplanan " + bin(d.hediye) + " coin; hedefi " + bin(a.arg) + " yaparsan hedef kutlaması hemen oynar.", ek: { beklenen_baslar: true } } : null; }
+    return k.onay === "hep" ? { baslik: "Emin misin?", metin: k.acik, ek: {} } : null;
+  }
+  /** Sunucuya giden "komut" yükü. ist: istemcinin sıra numarası; onayEk: onay kartının ek alanı (kosullu komutlarda kart çıkmadıysa { beklenen_baslar: false }) */
+  const ileti = (a, ist, onayEk) => ({ ad: a.ad, arg: a.arg, ist: ist | 0, ek: a.komut.onay === "kosullu" ? { beklenen_baslar: !!(onayEk && onayEk.beklenen_baslar) } : {} });
+  /** Kılavuz satırları (yazı kutusunun üstü): [{ grup, ad, acik, ornek: [aynen yazılabilir], yakinda }] + şarkı listesi */
+  function kilavuz(ortam) { const o = ortam || {}, d = Array.isArray(o.desteklenen) ? o.desteklenen : null;
+    return { komutlar: KOMUTLAR.map((k) => ({ grup: k.grup, ad: k.ad, acik: k.acik, ornek: k.ornek.slice(), yakinda: d ? !d.includes(k.ad) : k.asama !== "A", onaysiz: k.ad === "kes" })),
+      sarkilar: (Array.isArray(o.parcalar) ? o.parcalar : []).map((p) => ({ no: p.no, kisa: p.kisa, ad: p.ad, ornek: "/cal " + p.kisa })) }; }
+  const EVRE = { bos: "Oda boş", isinma: "Isınma", sov: "Asıl şov", kapanis: "Kapanış", perde: "Perde", bitti: "Bitti" };
+  const sure = (sn) => (sn == null ? "" : sn >= 3600 ? Math.floor(sn / 3600) + " sa " + Math.floor((sn % 3600) / 60) + " dk" : sn >= 60 ? Math.floor(sn / 60) + " dk " + (sn % 60) + " sn" : sn + " sn");
+  /** sov_durum iletisi → görünüm verisi (yalnız düz metin / sayı; panel kaçışlayıp yazar) */
+  function gorunum(m) { const x = m || {}, s = x.sov || null, b = !!x.bagli;
+    const son = (Array.isArray(x.son) ? x.son : []).slice(-10).reverse().map((k) => ({ sn: k.sn, komut: "/" + k.ad + (k.arg != null && k.arg !== "" ? " " + k.arg : ""), kim: k.kim || "", at: k.at,
+      durum: k.durum === "uygulandi" ? "uygulandı" : k.ad === "kes" && (k.durum === "iletildi" || k.durum === "bekliyor") ? "DOĞRULANMADI" : k.durum === "yenilendi" ? "yenisi gönderildi" : k.durum === "iletildi" ? "gönderildi…" : k.durum === "bekliyor" ? "bekliyor" : k.durum === "yanit_yok" ? "yanıt yok" : k.durum === "geri_alindi" ? "geri alındı" : k.durum === "suresi_doldu" ? "süresi doldu" : "olmadı",
+      iyi: k.durum === "uygulandi", neden: neden((k.sonuc && k.sonuc.neden) || k.neden || (k.durum === "yanit_yok" ? "yanit_yok" : "")), ms: k.sonuc && k.sonuc.ms != null ? k.sonuc.ms : null }));
+    return { bagli: b, baglanti: b ? "Şov bağlı" : "Şov bağlı değil" + (x.son_sn != null ? " (son haber " + sure(x.son_sn) + " önce)" : ""),
+      /* /kes teslim onayı: şov "tamam" diyene dek bekler ve yeniden gönderilir. Bağlıyken hâlâ bekliyorsa DOĞRULANMADI. */
+      bekleyenKes: x.bekleyen_kes ? { metin: b ? "/kes gönderildi ama şov henüz DOĞRULAMADI; yeniden deneniyor" + (x.bekleyen_kes.iletim ? " (" + x.bekleyen_kes.iletim + ". deneme)" : "") + "."
+        : "Bekleyen /kes var: şov bağlanınca ilk iş uygulanacak (" + sure(x.bekleyen_kes.kalan_sn) + " geçerli).", sn: x.bekleyen_kes.sn, dogrulanmadi: b } : null,
+      yayin: !b || !s ? "" : s.yayin === "var" ? "Yayında" : s.yayin === "prova" ? "Yerel prova" : "Yayın yok",
+      evre: b && s ? EVRE[s.evre] || s.evre || "" : "", bolum: b && s && s.evre === "sov" ? s.bolum || "" : "", kisi: b && s ? s.kisi : null,
+      hediye: b && s && s.hediye != null ? bin(s.hediye) + (s.hedef ? " / " + bin(s.hedef) : "") : "", hedefYuzde: b && s && s.hedef ? Math.max(0, Math.min(100, Math.round((100 * (s.hediye || 0)) / s.hedef))) : null,
+      esik: b && s && s.esik_kisi != null && (s.evre === "bos" || s.evre === "isinma") ? "Şov " + s.esik_kisi + " kişiden fazla" + (s.esik_hediye ? " ya da " + bin(s.esik_hediye) + " coin hediye" : "") + " olunca başlar" : "",
+      ses: !b || !s ? "" : s.ses === "acik" ? "Ses açık" : s.ses === "kapali" ? "Ses kapalı" : s.ses === "muhur" ? "Ses acil kesildi" : s.sesli_yayin === false ? "Sessiz yayın" : "Ses yok", sesAcik: !!(b && s && s.ses === "acik"), sesNeden: b && s ? neden(s.ses_neden) : "",
+      goruntu: !b || !s ? "" : s.goruntu ? "Görüntü " + s.goruntu + (s.fps ? " · " + s.fps + " kare/sn" : "") : "Görüntü gitmiyor", koltuk: b && s ? !!s.koltuk : false, perde: b && s ? s.perde || "" : "",
+      parca: b && s && s.parca ? s.parca + (s.parca_kalan_sn != null ? " · " + sure(s.parca_kalan_sn) + " kaldı" : "") : "", kalan: b && s && s.kalan_sn != null ? sure(s.kalan_sn) + " kaldı" : "", isinmaKalan: b && s && s.isinma_kalan_sn != null ? "Isınmada " + sure(s.isinma_kalan_sn) + " kaldı" : "",
+      not: b && s ? s.not || "" : "", desteklenen: b && s && Array.isArray(s.desteklenen) ? s.desteklenen : null, parcalar: b && s && Array.isArray(s.parcalar) ? s.parcalar : [], son };
+  }
+  const neden = (kod) => (kod ? NEDEN[kod] || String(kod) : "");
+  /** "kabul" iletisi → kutunun altına yazılacak metin */
+  const kabulMetni = (k) => (!k ? "" : k.durum === "iletildi" ? "Gönderildi; şovun yanıtı bekleniyor." : k.durum === "bekliyor" ? "Şov bağlı değil; /kes bekliyor, bağlanınca ilk iş uygulanacak." : neden(k.neden) || "Gönderilemedi.");
+  return { SURUM, METIN_EN_COK, KOMUTLAR, NEDEN, katla, yalin, bul, iddiaMi, metinTemiz, sayiOku, ayristir, onay, ileti, kilavuz, gorunum, neden, kabulMetni, bin, sure };
+})();
+/* SOV-KOMUT-SONU */
+// 🎬 (01.12) ŞOV KUMANDASI — kullanıcı (aynen): "bana bir web paneli yap contaboya koy onu mactende kontrol edebileyim. oradan ben /kes /ses-yok /goruntu-yok gibi komutlar verebileyim …
+//   anlık bazı diyeceği şeyleri ben yazayım o desin" · "süper hatta bunu web bayinin içine ayarlarda Şov diye bir kısım yap oraya koy" · "o yazı yazacağımız yerin üstünde her komut detaylı yazsın" ·
+//   "örnek komutlarla hepsi yazsın ki bakıp he bu böyleydi diye yazabilelim". Sözleşme: ~/.sugo-devir/goruntu-sovu/kumanda-sozlesme.md (sürüm 1).
+//   Yalnız Ajans sahibi (yetki asıl sunucuda: realtime:sov-kumanda katılımı biletten). Kılavuz / ayrıştırıcı / hata / onay metinleri YUKARIDAKİ gömülü SOV_KOMUT'tan (elle çoğaltma yok;
+//   blok windows/sov/kumanda_komut.cjs ile bayt bayt aynı — tests/sov_kumanda_test.ts). Yalnız birincil (Contabo) sokette; Supabase'e çağrı YOK. Bölüm kapalıyken konudan çıkılır.
+//   /kes: büyük kırmızı düğme, onay YOK, tek dokunuş. Panel hiçbir komutu kendiliğinden yinelemez / sıraya koymaz.
+var SOV_KONU = "realtime:sov-kumanda"; const SOV_BAYAT_MS = 6_000, SOV_BILET_MS = 50 * 60_000;
+const SOV_DUG = [["ses-yok", "🔇 Ses yok"], ["ses-var", "🔊 Ses var"], ["goruntu-yok", "🙈 Görüntü yok"], ["goruntu-var", "👁 Görüntü var"], ["duraklat", "⏸ Duraklat"], ["devam", "▶️ Devam"], ["sov-basla", "🎬 Şovu başlat"], ["sov-bitir", "🏁 Şovu bitir"]];
+const SOV_SAYI = [["esik-kisi", "Eşik kişi"], ["esik-hediye", "Eşik hediye"], ["hedef", "Hedef"]];
+let sov = { acik: false, ws: null, ok: 0, yerel: "", g: null, ham: null, durumAt: 0, katilAt: 0, ist: 0, kilavuz: true, yazi: "", alt: null, kesHata: "", konusT: 0, gonderilen: null, nabiz: 0, kilH: "", serH: "", dugH: "" };
+const sovOrtam = () => ({ desteklenen: sov.g && sov.g.bagli ? sov.g.desteklenen : null, parcalar: sov.g ? sov.g.parcalar : [] });
+const sovKatildi = () => !!(sov.ok && sov.ws && sov.ws === rt && sov.ws.readyState === 1);
+const sovBagli = () => sovKatildi() && !!(sov.g && sov.g.bagli) && Date.now() - sov.durumAt < SOV_BAYAT_MS;
+function sovBaglantiMetni() { const y = sov.yerel;
+  if (y === "yedek") return "Kumanda şu an kullanılamıyor (yedek bağlantı)";
+  if (y === "baglanti_yok") return "Bağlantı yok";
+  if (y === "yetki" || y === "bilet" || y === "kapali" || y === "koken") return SOV_KOMUT.neden(y);
+  if (!sovKatildi() || !sov.durumAt || Date.now() - sov.durumAt >= SOV_BAYAT_MS) return "Bağlantı bekleniyor…";
+  return sov.g ? sov.g.baglanti : "Bağlantı bekleniyor…"; }
+/** Üst sabit bant: tek satır durum (kaydırınca da görünür) */
+function sovOzetHtml() { const b = sovBagli(), x = b ? sov.g : null; return `<b>${b ? "🟢" : "⚪"} ${esc(b ? [x.baglanti, x.evre, x.kisi != null ? x.kisi + " kişi" : ""].filter(Boolean).join(" · ") : sovBaglantiMetni())}</b>`; }
+function sovSeritHtml() { const g = sov.g, b = sovBagli(), x = b ? g : null, sat = (t) => t ? `<span>${esc(t)}</span>` : "";
+  const bilgi = x ? [x.yayin, x.evre, x.bolum ? "🎭 " + x.bolum : "", x.kisi != null ? x.kisi + " kişi" : "", x.hediye ? "🎁 " + x.hediye : "", x.ses, x.goruntu, x.parca ? "🎵 " + x.parca : "", x.kalan, x.isinmaKalan].filter(Boolean) : [];
+  const bk = sovKatildi() && g && g.bekleyenKes ? `<div class="sovbk${g.bekleyenKes.dogrulanmadi ? " dogrulanmadi" : ""}" role="alert"><span>${g.bekleyenKes.dogrulanmadi ? "⚠️" : "✋"} ${esc(g.bekleyenKes.metin)}</span><button type="button" id="sovKesGeri" onclick="sovKesGeriAl()">Geri al</button></div>` : "";
+  return `<div class="sovser${b ? "" : " kapali"}" role="status"><b>${b ? "🟢" : "⚪"} ${esc(sovBaglantiMetni())}</b>${bilgi.length ? `<div class="s sovbil">${bilgi.map(sat).join(" · ")}</div>` : `<div class="s">${b ? "" : "Komutlar kapalı; KES her zaman çalışır."}</div>`}
+    ${x && x.hedefYuzde != null ? `<div class="sovhd" aria-label="Hedef yüzde ${x.hedefYuzde}"><i style="width:${x.hedefYuzde}%"></i></div>` : ""}${x && x.esik ? `<div class="s">${esc(x.esik)}</div>` : ""}${x && x.sesNeden ? `<div class="s">${esc(x.sesNeden)}</div>` : ""}${x && x.not ? `<div class="s">${esc(x.not)}</div>` : ""}${bk}</div>`; }
+/** Son 10 komut: sayfanın EN ALTINDA (gelince üstteki hiçbir şeyi itmez) */
+function sovSonHtml() { const g = sov.g, L = sovKatildi() && g && g.son ? g.son : []; /* yeri HEP ayrılır (boşken "(0)"): ilk sonuç gelince alttaki kılavuz itilmez (02.12 takım ölçümü) */ return `<details class="sovson"><summary>Son komutlar (${L.length})</summary>${L.map((k) => `<div class="sovsk${k.iyi ? " iyi" : ""}"><b>${esc(k.komut)}</b> <span class="s">· ${esc(k.durum)}${k.ms != null ? " · " + esc(String(k.ms)) + " ms" : ""}${k.kim ? " · " + esc(k.kim) : ""}</span>${k.neden ? `<div class="s">${esc(k.neden)}</div>` : ""}</div>`).join("")}</details>`; }
+function sovDugHtml() { const b = sovBagli(), d = (sov.g && sov.g.desteklenen) || [];
+  const dug = SOV_DUG.map(([ad, t]) => { const var_ = d.includes(ad); return `<button type="button" data-sov-k="${ad}" onclick="sovDugme('${ad}')" ${b && var_ ? "" : "disabled"}${!var_ ? ' class="yakinda"' : ""}>${esc(t)}${var_ ? "" : ' <span class="s">yakında</span>'}</button>`; }).join("");
+  const sayi = SOV_SAYI.map(([ad, t]) => { const ac = b && d.includes(ad); return `<div class="sovsayi${d.includes(ad) ? "" : " yakinda"}"><label class="s" for="sovS_${ad}">${esc(t)}${d.includes(ad) ? "" : " · yakında"}</label><input id="sovS_${ad}" inputmode="numeric" autocomplete="off" ${ac ? "" : "disabled"}><button type="button" data-sov-s="${ad}" onclick="sovSayi('${ad}')" ${ac ? "" : "disabled"}>Uygula</button></div>`; }).join(""); // hep yerinde: durum gelince sayfa kaymaz
+  return `<div class="sovdug">${dug}</div><div class="sovsayil">${sayi}</div>`; }
+function sovKilavuzHtml() { const K = SOV_KOMUT.kilavuz(sovOrtam()); let grup = "";
+  const satir = K.komutlar.map((k) => { const bas = k.grup !== grup ? `<div class="sovkg">${esc(k.grup)}</div>` : ""; grup = k.grup;
+    return bas + `<div class="sovkr${k.yakinda ? " yakinda" : ""}"><div><b>/${esc(k.ad)}</b>${k.yakinda ? ' <span class="sovyk">yakında</span>' : ""}${k.onaysiz ? ' <span class="sovyk kes">onaysız · anında</span>' : ""}</div><div class="s">${esc(k.acik)}</div>`
+      + k.ornek.map((o) => `<button type="button" class="sovor" data-sov-o="${esc(o)}" onclick="sovOrnek(this)" ${k.yakinda ? "disabled" : ""}><code>${esc(o)}</code></button>`).join("") + `</div>`; }).join("");
+  const sk = K.sarkilar.length ? `<div class="sovkg">Şarkılar</div>` + K.sarkilar.map((x) => `<button type="button" class="sovor" data-sov-o="${esc(x.ornek)}" onclick="sovOrnek(this)"><code>${esc(String(x.no))} · ${esc(x.kisa)}</code> <span class="s">${esc(x.ad || "")}</span></button>`).join("") : "";
+  return `<details class="sovkil" id="sovKil"${sov.kilavuz ? " open" : ""} ontoggle="sov.kilavuz=this.open"><summary>📖 Komut kılavuzu <span class="s">· dokun: örnek kutuya gelir</span></summary>${satir}${sk}</details>`; }
+function sovAltHtml() { const a = sov.alt; if (sov.kesHata) return `<div class="sovkh" role="alert">${esc(sov.kesHata)}</div>`; if (!a) return "";
+  return `<div class="${a.hata ? "sovhata" : a.iyi ? "soviyi" : "s"}" role="${a.hata ? "alert" : "status"}">${esc(a.metin)}</div>${a.beklenen ? `<div class="s">Beklenen: <code>${esc(a.beklenen)}</code></div>` : ""}${a.oneri ? `<button type="button" class="sovor" id="sovOneri" data-sov-o="${esc(a.oneri)}" onclick="sovOrnek(this)">Bunu mu demek istediniz? <code>${esc(a.oneri)}</code></button>` : ""}`; }
+function sovHtml() { return `<h3>🎬 Şov</h3><div id="sovW">
+    <div class="sovust"><div class="sovozet" id="sovOzet" role="status">${sovOzetHtml()}</div><button type="button" class="sovkes" id="sovKes" onclick="sovKes()">✋ KES<span>onaysız · anında</span></button></div>
+    <div id="sovSer">${sovSeritHtml()}</div><div id="sovDug">${sovDugHtml()}</div><div id="sovSon">${sovSonHtml()}</div><div id="sovKilW">${sovKilavuzHtml()}</div>
+    <div class="sovalt"><div class="sovyaz"><input id="sovIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="260" placeholder="/konus Merhaba, hoş geldiniz" value="${esc(sov.yazi)}" oninput="sov.yazi=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();sovGonder();}"><button type="button" class="go" id="sovGo" onclick="sovGonder()">Gönder</button></div>
+    <div id="sovAlt" aria-live="polite">${sovAltHtml()}</div></div></div>`; }
+/** Yalnız değişen parça yeniden yazılır (yazı kutusu hiç yeniden çizilmez: odak / yazı kaybolmaz) */
+function sovCiz() { if (!$("sovW")) return; const ser = sovSeritHtml(), dug = sovDugHtml(), kil = SOV_KOMUT.kilavuz(sovOrtam()), kk = JSON.stringify(kil);
+  if (ser !== sov.serH) { sov.serH = ser; $("sovSer").innerHTML = ser; } const oz = sovOzetHtml(); if (oz !== sov.ozH) { sov.ozH = oz; $("sovOzet").innerHTML = oz; }
+  const sn = sovSonHtml(); if (sn !== sov.sonH) { sov.sonH = sn; const e = $("sovSon"), ac = e.querySelector("details") && e.querySelector("details").open; e.innerHTML = sn; if (ac && e.querySelector("details")) e.querySelector("details").open = true; }
+  if (dug !== sov.dugH) { sov.dugH = dug; const e = $("sovDug"), v = {}; e.querySelectorAll("input").forEach((i) => { v[i.id] = i.value; }); e.innerHTML = dug; for (const k in v) if ($(k)) $(k).value = v[k]; }
+  if (kk !== sov.kilH) { sov.kilH = kk; $("sovKilW").innerHTML = sovKilavuzHtml(); }
+  const g = $("sovGo"); if (g) g.disabled = Date.now() < sov.konusT; }
+function sovAltYaz(a) { sov.alt = a; sov.kesHata = ""; const e = $("sovAlt"); if (e) e.innerHTML = sovAltHtml(); }
+function sovPage() { if (!isSahip() || sov.gizli) return; sov.serH = sov.dugH = sov.kilH = sov.sonH = sov.ozH = ""; sheet("sov", sovHtml()); }
+function sovDolur() { if (!isSahip()) return; if (!sov.acik) { sov.acik = true; sov.durumAt = 0; sov.g = null; sov.ham = null; clearInterval(sov.nabiz); sov.nabiz = setInterval(sovNabiz, 1000); sovKatil(); }
+  sov.serH = sov.dugH = ""; sov.kilH = JSON.stringify(SOV_KOMUT.kilavuz(sovOrtam())); sovCiz(); }
+function sovDur() { if (!sov.acik) return; const ws = sov.ws; sov.acik = false; clearInterval(sov.nabiz); sov.nabiz = 0;
+  if (ws && ws.readyState === 1 && sov.ok) { try { ws.send(JSON.stringify({ topic: SOV_KONU, event: "phx_leave", payload: {}, ref: "sov" + (ws.__ref++) })); } catch (e) {} }
+  Object.assign(sov, { ws: null, ok: 0, g: null, ham: null, durumAt: 0, alt: null, kesHata: "" }); }
+function sovKatil(zorla) { const ws = rt; if (!sov.acik) return; sov.ok = 0; sov.ws = ws; sov.katilAt = Date.now();
+  if (!ws || ws.readyState !== 1) { sov.yerel = "baglanti_yok"; sovCiz(); return; }
+  if (!ws.__bir) { sov.yerel = "yedek"; sovCiz(); return; } // 🛡️ Supabase yedeğinde kumanda YOK
+  sov.yerel = ""; sovCiz();
+  sbBiletAl(zorla).then((b) => { if (!sov.acik || sov.ws !== ws || rt !== ws || ws.readyState !== 1) return; if (!b) { sov.yerel = "bilet"; sovCiz(); return; }
+    try { ws.send(JSON.stringify({ topic: SOV_KONU, event: "phx_join", payload: { bilet: b.bilet }, ref: "sovj" + (ws.__ref++) })); } catch (e) {} }); }
+function sovNabiz() { if (!sov.acik) return; if (!$("sovW") || !isSahip()) { sovDur(); return; } // bölüm ekranda değil → konudan çık
+  if (sov.ws !== rt || (!sov.ok && sov.yerel !== "yetki" && Date.now() - sov.katilAt > 15_000)) sovKatil(); else if (sov.ok && Date.now() - sov.katilAt > SOV_BILET_MS) sovKatil(true); // bilet saatte bir yenilenir → yeniden katıl
+  sovCiz(); }
+function sovYeniBag(ws) { if (sov.acik && sov.ws !== ws) sovKatil(); }
+function sovYolla(ev, yuk) { const ws = rt; if (!ws || ws.readyState !== 1) return false;
+  try { ws.send(JSON.stringify({ topic: SOV_KONU, event: "broadcast", payload: { type: "broadcast", event: ev, payload: yuk }, ref: "sov" + (ws.__ref++) })); return true; } catch (e) { return false; } }
+/** ✋ KES: onay YOK, bekleme YOK. "Gönderildi" yazısı gitti sanılmasın (bağımsız denetim 02.12): ekranda dört durum —
+ *  GÖNDERİLEMEDİ (konuya katılmadan / yedek bağlantıda / yetkisizken / soket kapalı: sunucu iletiyi yok sayar) · ULAŞMADI (2 sn'de "kabul" yok) ·
+ *  DOĞRULANMADI (3 sn'de şovdan "uygulandı" yok ya da şov olmadı dedi) · ✅ UYGULANDI. Kırmızılar büyük; panel kendiliğinden yeniden yollamaz. */
+const SOV_KES_KABUL_MS = 2000, SOV_KES_DOGRULA_MS = 3000;
+function sovKesYaz(metin, kirmizi) { if (kirmizi) { sov.alt = null; sov.kesHata = metin; } else { sov.kesHata = ""; sov.alt = { metin, iyi: /^✅/.test(metin) }; } const e = $("sovAlt"); if (e) e.innerHTML = sovAltHtml(); }
+function sovKes() { const ist = ++sov.ist; sov.gonderilen = null; const k0 = sov.kes; if (k0) { clearTimeout(k0.t1); clearTimeout(k0.t2); } sov.kes = null;
+  if (!sovKatildi() || !rt || !rt.__bir) { sovKesYaz("⚠️ KES GÖNDERİLEMEDİ — " + sovBaglantiMetni() + ". Bağlantı gelince yeniden basın.", true); return; }
+  if (!sovYolla("komut", { ad: "kes", arg: null, ist, ek: {} })) { sovKesYaz("⚠️ KES GÖNDERİLEMEDİ — bağlantı yok. Bağlantı gelince yeniden basın.", true); return; }
+  const k = sov.kes = { ist, at: Date.now(), sn: null, durum: "gonderildi" }; sovKesYaz("✋ KES gönderildi — şovdan onay bekleniyor…");
+  k.t1 = setTimeout(() => { if (sov.kes === k && k.durum === "gonderildi") { k.durum = "ulasmadi"; sovKesYaz("⚠️ KES ULAŞMADI — sunucu 2 sn içinde almadı. Yeniden basın.", true); } }, SOV_KES_KABUL_MS);
+  k.t2 = setTimeout(() => { if (sov.kes === k && (k.durum === "iletildi" || k.durum === "bekliyor")) { const b = k.durum === "bekliyor"; k.durum = "dogrulanmadi";
+    sovKesYaz("⚠️ KES DOĞRULANMADI — şov 3 sn içinde \"uygulandı\" demedi" + (b ? " (şov bağlı değil; bağlanınca ilk iş uygulanacak)" : "") + ". Yayına bakın, gerekirse yeniden basın.", true); } }, SOV_KES_DOGRULA_MS); }
+/** sov_durum.son içinde bizim KES satırı (aynı sn): uygulandı → yeşil (3 sn'den sonra gelse de); iletildi / bekliyor dışındaki her durum → DOĞRULANMADI */
+function sovKesSonBak() { const k = sov.kes; if (!k || k.sn == null || k.durum === "uygulandi" || k.durum === "ulasmadi" || k.durum === "ret") return;
+  const h = ((sov.ham && sov.ham.son) || []).find((x) => x && x.sn === k.sn && x.ad === "kes"); if (!h || h.durum === "iletildi") return;
+  if (h.durum === "bekliyor") { const nd = h.sonuc && h.sonuc.neden; if (!nd) return; if (k.durum === "dogrulanmadi" && k.sonDurum === "bekliyor:" + nd) return; k.durum = "dogrulanmadi"; k.sonDurum = "bekliyor:" + nd; clearTimeout(k.t2); // 1.1: şov "olmadı" dedi → satır bekliyor'a döner, sunucu 3 sn'de bir yeniden iletir
+    sovKesYaz("⚠️ KES DOĞRULANMADI — şov: " + SOV_KOMUT.neden(nd) + ". Sunucu yeniden iletiyor; yayına bakın.", true); return; }
+  const gs = ((sov.g && sov.g.son) || []).find((x) => x.sn === k.sn) || {};
+  if (h.durum === "uygulandi") { k.durum = "uygulandi"; clearTimeout(k.t2); sovKesYaz("✅ KES uygulandı" + (gs.ms != null ? " · " + gs.ms + " ms" : "")); return; }
+  if (k.durum === "dogrulanmadi" && k.sonDurum === h.durum) return; k.durum = "dogrulanmadi"; k.sonDurum = h.durum; clearTimeout(k.t2);
+  sovKesYaz("⚠️ KES DOĞRULANMADI — şov: " + (gs.durum || h.durum) + (gs.neden ? " · " + gs.neden : "") + ". Yayına bakın, gerekirse yeniden basın.", true); }
+function sovKesGeriAl() { if (!sovYolla("kes_geri_al", {})) { sovAltYaz({ metin: "Bağlantı yok, geri alınamadı.", hata: true }); return; } sovAltYaz({ metin: "Bekleyen /kes geri alınıyor…" }); }
+/** Yazı kutusu / düğme / sayı kutusu → TEK yol: ayrıştır → (onay kartı) → gönder */
+async function sovKomut(girdi, kutudan) { const a = SOV_KOMUT.ayristir(girdi, sovOrtam());
+  if (!a.ok) { sovAltYaz({ metin: a.hata, hata: true, beklenen: a.beklenen, oneri: a.oneri }); return; }
+  if (a.ad === "kes") { sovKes(); return; }
+  if (!sovBagli()) { sovAltYaz({ metin: sovBaglantiMetni() + " — komut gönderilmedi.", hata: true }); return; } // KES hariç: şov bağlı değilken komut yok (sunucu da bagli_degil der)
+  const o = SOV_KOMUT.onay(a, sov.ham && sov.ham.sov);
+  if (o) { if (sov.onayda) return; sov.onayda = true; let evet = false; try { evet = await onayKart({ baslik: o.baslik, metin: o.metin, onay: "Evet", vazgec: "Vazgeç" }); } finally { sov.onayda = false; } if (!evet || !sov.acik) return; }
+  const yuk = SOV_KOMUT.ileti(a, ++sov.ist, o ? o.ek : null);
+  if (!sovYolla("komut", yuk)) { sovAltYaz({ metin: "Bağlantı yok, gönderilemedi.", hata: true }); return; }
+  sov.gonderilen = { ist: yuk.ist, girdi, kutudan }; if (a.ad === "konus") { sov.konusT = Date.now() + 3000; sovCiz(); setTimeout(sovCiz, 3050); }
+  sovAltYaz({ metin: "Gönderiliyor…" }); }
+function sovGonder() { const e = $("sovIn"); if (!e || Date.now() < sov.konusT) return; sov.yazi = e.value; sovKomut(e.value, true); }
+function sovDugme(ad) { sovKomut("/" + ad, false); }
+function sovSayi(ad) { const e = $("sovS_" + ad); sovKomut("/" + ad + " " + (e ? e.value : ""), false); }
+function sovOrnek(el) { const t = el && el.dataset ? el.dataset.sovO : ""; if (!t) return; sov.yazi = t; const e = $("sovIn"); if (e) { e.value = t; try { e.focus({ preventScroll: true }); } catch (x) {} } } // göndermez
+/** Anlık bağlantıdan sov-kumanda konusu (rtKur onmessage kancası) */
+function sovMesaj(ws, d) { if (ws !== sov.ws || !sov.acik) return; const p = d.payload || {};
+  if (d.event === "phx_reply" && String(d.ref || "").startsWith("sovj")) { const r = p.response || {};
+    if (p.status === "ok" && r.sovkumanda) { sov.ok = 1; sov.yerel = ""; sovYolla("durum_iste", {}); }
+    else { sov.ok = 0; sov.yerel = r.reason || "kapali"; if (r.reason === "bilet" && !sov.biletTekrar) { sov.biletTekrar = true; sovKatil(true); return; } if (r.reason === "yetki") { sov.gizli = true; sovDur(); const w = $("sovW"); if (w) w.innerHTML = `<div class="sovust"><div class="sovozet" role="status"><b>${esc(SOV_KOMUT.neden("yetki"))}</b></div></div>`; return; } }
+    sov.biletTekrar = false; sovCiz(); return; }
+  if (d.event === "phx_close") { sov.ok = 0; sovCiz(); return; }
+  if (d.event !== "broadcast") return; const ev = p.event, pl = p.payload || {};
+  if (ev === "sov_durum") { sov.ham = pl; sov.g = SOV_KOMUT.gorunum(pl); sov.durumAt = Date.now(); sovCiz(); sovKesSonBak(); return; }
+  if (ev === "kabul" && pl.durum === "ret" && pl.neden === "bilet_bitti") setTimeout(() => sovKatil(true), 0); // 🎫 bilet süresi doldu → yeni biletle kendiliğinden yeniden katıl (komut yinelenmez)
+  if (ev === "kabul" && sov.kes && pl.ist === sov.kes.ist) { const k = sov.kes; clearTimeout(k.t1); if (k.durum !== "gonderildi" && k.durum !== "ulasmadi") return; k.sn = pl.sn != null ? pl.sn : null;
+    if (pl.durum === "ret") { k.durum = "ret"; clearTimeout(k.t2); sovKesYaz("⚠️ KES REDDEDİLDİ — " + SOV_KOMUT.kabulMetni(pl) + ". Yeniden basın.", true); return; }
+    k.durum = pl.durum === "bekliyor" ? "bekliyor" : "iletildi"; sovKesYaz(pl.durum === "bekliyor" ? "⏳ " + SOV_KOMUT.kabulMetni(pl) : "✋ KES şova iletildi — uygulanması bekleniyor…"); sovKesSonBak(); return; }
+  if (ev === "kabul") { const gk = sov.gonderilen; if (gk && pl.ist === gk.ist) { sovAltYaz({ metin: SOV_KOMUT.kabulMetni(pl), hata: pl.durum === "ret" });
+      if (pl.durum === "iletildi" && gk.kutudan) { const e = $("sovIn"); if (e && e.value === gk.girdi) { e.value = ""; sov.yazi = ""; } } }
+    else if (pl.durum === "bekliyor" || pl.durum === "iletildi" || pl.durum === "ret") sovAltYaz({ metin: SOV_KOMUT.kabulMetni(pl), hata: pl.durum === "ret" }); } }
+
 // ⚙️ Ayarlar tam sayfa: alt sayfalar üst üste (her biri tarayıcı geçmişinde) → ‹ / geri hareketi bir üst sayfa, ✕ ayarları tamamen kapatır
 let setStack = [], setPrev = "inbox";
 const setOn = () => !!$("set") && $("set").classList.contains("on");
 function setRender() { const t = setStack[setStack.length - 1]; if (!t) return; $("setTitle").textContent = t.title || "⚙️ Ayarlar"; $("setBk").style.visibility = setStack.length > 1 ? "visible" : "hidden";
-  $("setBody").innerHTML = t.h; $("setBody").scrollTop = 0; if (t.key === "golge") golgeDolur(); if (t.key === "oyun") oyunDolur(); else oyunDur(); if ($("oyAyK")) oyAyYukle(); if (t.key === "gmetin") gmtDolur(); if ($("skSw")) skYukle(); if ($("waSw")) waYukle(); if ($("bwgSw")) bwgYukle(); } // 🪟 Selçuk konumu: ana menüde, önce önbellekten // 🌘 Gölge sayfası: kökler dolar (alt sayfadan geri dönüşte de; önce önbellekten hemen)
+  $("setBody").innerHTML = t.h; $("setBody").scrollTop = 0; if (t.key === "golge") golgeDolur(); if (t.key === "oyun") oyunDolur(); else oyunDur(); if ($("oyAyK")) oyAyYukle(); if (t.key === "gmetin") gmtDolur(); if (t.key === "sov") sovDolur(); else sovDur(); if ($("skSw")) skYukle(); if ($("waSw")) waYukle(); if ($("bwgSw")) bwgYukle(); } // 🪟 Selçuk konumu: ana menüde, önce önbellekten // 🌘 Gölge sayfası: kökler dolar (alt sayfadan geri dönüşte de; önce önbellekten hemen)
 function setOpen() { if (setOn()) return; closeModal(); const on = document.querySelector(".screen.on"); setPrev = on ? on.id : "inbox";
   setStack = [{ key: "root", title: "⚙️ Ayarlar", h: menuHtml() }]; history.pushState({ set: 1 }, ""); show("set"); setRender(); }
 function setPage(key, h) { const m = /^\s*<h3[^>]*>([\s\S]*?)<\/h3>/.exec(h), title = m ? m[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() : "", body = m ? h.slice(m[0].length) : h;
@@ -8912,6 +9203,7 @@ function rtKur(ws, cfg) { const bir = !!ws.__bir; rtYeniDur(); rt = ws; rtDen = 
   ws.onmessage = (m) => { if (rt !== ws) return; rtLast = Date.now(); let d = {}; try { d = JSON.parse(m.data); } catch (e) {}
     if (d.event === "phx_reply" && d.topic === "phoenix" && hbAt[d.ref]) { STAT.rt = Math.round(performance.now() - hbAt[d.ref]); for (const k in hbAt) delete hbAt[k]; clearTimeout(wd); wd = 0; statLine(); return; }
     if (d.topic === SB_KONU) { sbMesaj(ws, d); return; } // 👥 sohbette olanlar (ayrı konu)
+    if (d.topic === SOV_KONU) { try { sovMesaj(ws, d); } catch (e) {} return; } // 🎬 şov kumandası (yalnız sahip, birincil)
     if (d.topic === OV_KONU) { try { ovMesaj(ws, d); } catch (e) {} return; } // 📹 oda görüntüsü (ayrı konu, W39; kareler yalnız bu sokete)
     if (d.topic === OS_KONU) { try { if (!okMesaj(d)) osMesaj(ws, d); } catch (e) {} return; } // 🔊 oda sesi (ayrı konu, W21) · 🎙️ kayıt cevapları (W26)
     if (d.event !== "broadcast" || !d.payload) return; const ev = d.payload.event, pl = d.payload.payload || {};
@@ -8919,7 +9211,7 @@ function rtKur(ws, cfg) { const bir = !!ws.__bir; rtYeniDur(); rt = ws; rtDen = 
   ws.onclose = () => { ws.__dur(); rtKopu(ws); }; ws.onerror = () => { try { ws.close(); } catch (e) {} };
   beat(); hb = setInterval(beat, bir ? 10_000 : 25_000); sbBasla(ws); // 👥 yalnız birincil (Contabo sugo-sinyal) bağlantıda
   try { osYeniBag(ws); } catch (e) {} // 🔊 W21: dinleme sürüyorsa yeni bağlantıda yeniden katıl
-  try { ovYeniBag(ws); } catch (e) {} // 📹 W39
+  try { ovYeniBag(ws); } catch (e) {} /* 📹 W39 */ try { sovYeniBag(ws); } catch (e) {} // 🎬 şov kumandası: yeni sokette konuya yeniden katıl
   if (bir) { setTimeout(() => { if (rt === ws) rtDonBek = 10_000; }, 30_000); /* birincilde 30 sn kaldı: dönüş beklemesi sıfırlanır */ if (rtYedekAt) { rtYay(ws, cfg, "donus", { k: RT_K, sn: Math.round((Date.now() - rtYedekAt) / 1000) }); rtYedekAt = 0; } } // yedekten döndü: bir kez
   else { if (!rtYedekAt) rtYedekAt = Date.now(); const by = () => { if (rt !== ws) { clearInterval(rtBurT); return; } rtYay(ws, cfg, "yedek_burada", { k: RT_K, v: BUILD && BUILD !== "__BUILD__" ? BUILD : "yerel" }); };
     by(); rtBurT = setInterval(by, 60_000); rtSagBasla(cfg); }
@@ -9139,11 +9431,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.235"></script>
-<script src="durum.js?v=2.1.235"></script>
-<script src="odaemoji.js?v=2.1.235"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.235"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.235"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.235"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.236"></script>
+<script src="durum.js?v=2.1.236"></script>
+<script src="odaemoji.js?v=2.1.236"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.236"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.236"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.236"></script><!-- </sugo-veri> -->
 </body>
 </html>
