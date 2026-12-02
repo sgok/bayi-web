@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.245">
+<meta name="build" content="2.1.246">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.245">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.245">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.245">
+<link rel="manifest" href="manifest.json?v=2.1.246">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.246">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.246">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -200,7 +200,9 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   /* 📌 üst bant (durum + KES) ve alt bant (yazı kutusu + hata / öneri) kaydırınca da yerinde: acil düğmeye ve yazıya kaydırmadan ulaşılır */
   .sovust { position: sticky; top: -12px; z-index: 3; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin: -12px -14px 10px; padding: 8px 14px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .sovsek { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .sovsek button { min-height: 44px; padding: 6px 4px; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sovsek button.on { background: var(--brand2); border-color: var(--brand); color: #fff; } /* 📺 2.1.240 */
-  #sovW:not(.sv-kum) .sovkum { display: none; } /* Canlı / Şarkılar: kumanda parçaları gizli, yazı kutusu + KES yerinde */
+  #sovW:not(.sv-kum) .sovkum { display: none; }
+  .sovonw { margin: 10px 0 0; } .sovonw[hidden] { display: none; } .sovon { position: relative; width: min(100%, 220px); aspect-ratio: 9 / 16; margin: 0 auto; background: #000; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .sovon img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } .sovon img.bayat { opacity: .45; } .sovonb { position: absolute; left: 8px; right: 8px; bottom: 8px; text-align: center; font-size: 12.5px; color: #fff; background: rgba(0,0,0,.6); border-radius: 8px; padding: 4px 6px; } .sovonb[hidden] { display: none; } .sovonn { text-align: center; font-size: 12px; margin-top: 4px; } /* Canlı / Şarkılar: kumanda parçaları gizli, yazı kutusu + KES yerinde */
   #sovCanli > .pane.sovc { display: block; height: max(420px, calc(100dvh - 260px)); margin: 0 -14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); } #sovCanli .sovcy, #sovSar .sovcy { padding: 18px 4px; }
   #sovCanli .obkr, #sovCanli .bk2 { display: none !important; } /* 🎙️ bas-konuş Canlı'da GİZLİ (mikrofon kuralı: yalnız Oda sekmesinde) */
   #sovSarQ { margin: 0 0 8px; } .sovsr { display: grid; grid-template-columns: 34px minmax(0, 1fr) 28px; gap: 8px; align-items: center; width: 100%; min-height: 56px; margin: 0 0 6px; padding: 8px 10px; text-align: left; }
@@ -1111,7 +1113,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.245" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.246" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1120,7 +1122,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.245" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.246" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1184,7 +1186,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.245"></script>
+<script src="emoji.js?v=2.1.246"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -8374,7 +8376,7 @@ function sovAltHtml() { const a = sov.alt; if (sov.kesHata) return `<div class="
 function sovHtml() { return `<h3>🎬 Şov</h3><div id="sovW" class="sv-${sovSekme}">
     <div class="sovust"><div class="sovozet" id="sovOzet" role="status">${sovOzetHtml()}</div><button type="button" class="sovkes" id="sovKes" onclick="sovKes()">✋ KES<span>onaysız · anında</span></button>${sovSekmeHtml()}</div>
     <div id="sovCanli"${sovSekme === "canli" ? "" : " hidden"}></div><div id="sovSar"${sovSekme === "sar" ? "" : " hidden"}>${sovSarHtml()}</div>
-    <div id="sovSer" class="sovkum">${sovSeritHtml()}</div><div id="sovDug" class="sovkum">${sovDugHtml()}</div><div id="sovSon" class="sovkum">${sovSonHtml()}</div><div id="sovKilW" class="sovkum">${sovKilavuzHtml()}</div>
+    <div id="sovSer" class="sovkum">${sovSeritHtml()}</div>${sovOnHtml()}<div id="sovDug" class="sovkum">${sovDugHtml()}</div><div id="sovSon" class="sovkum">${sovSonHtml()}</div><div id="sovKilW" class="sovkum">${sovKilavuzHtml()}</div>
     <div class="sovalt"><div class="sovyaz"><input id="sovIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="260" placeholder="/konus Merhaba, hoş geldiniz" value="${esc(sov.yazi)}" oninput="sov.yazi=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();sovGonder();}"><button type="button" class="go" id="sovGo" onclick="sovGonder()">Gönder</button></div>
     <div id="sovAlt" aria-live="polite">${sovAltHtml()}</div></div></div>`; }
 // 📺 2.1.240 Şov › Canlı / Şarkılar (kullanıcı 02.12: "Şovu canlı izleyebilelim Web bayi şov dan … müzik seçebileceğimiz liste vs de olsun adıyla dosya adıyla seçebileyim" ·
@@ -8390,7 +8392,7 @@ function sovSekmeHtml() { const b = (k, t) => `<button type="button" role="tab" 
 function sovSekmeSec(k) { if (!["kum", "canli", "sar"].includes(k)) k = "kum"; sovSekme = k; try { localStorage.setItem("bw_sov_sekme", k); } catch (e) {}
   if (!$("sovW")) return; document.querySelectorAll("#sovW .sovsek button").forEach((b) => { const on = b.dataset.sovs === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
   $("sovW").className = "sv-" + k; $("sovCanli").hidden = k !== "canli"; $("sovSar").hidden = k !== "sar";
-  if (k === "canli") sovCanliAc(); else sovCanliGeri("sekme"); }
+  if (k === "canli") sovCanliAc(); else sovCanliGeri("sekme"); sovOnTik(true); } // 🖼️ önizleme yeri değişir; görünür olduysa "izle" hemen
 /** Oda düğümünü Canlı'ya al (oda izni yoksa açıklama) */
 function sovCanliAc() { const y = $("sovCanli"), pn = sovC.acik ? sovC.pn : $("p-oda"); if (!y || !pn) return;
   if (me && !can("oda_gor")) { y.innerHTML = `<div class="s sovcy">🔒 Odayı görme izniniz yok.</div>`; return; }
@@ -8434,10 +8436,29 @@ function sovCiz() { if (!$("sovW")) return; const ser = sovSeritHtml(), dug = so
   const sr = sovSarHtml(); if (sr !== sov.sarH && $("sovSar")) { sov.sarH = sr; const q = $("sovSarQ"), v = q ? q.value : "", f = document.activeElement === q; $("sovSar").innerHTML = sr; if ($("sovSarQ")) { $("sovSarQ").value = v; if (f) $("sovSarQ").focus(); sovSarSuz(); } }
   const g = $("sovGo"); if (g) g.disabled = Date.now() < sov.konusT; }
 function sovAltYaz(a) { sov.alt = a; sov.kesHata = ""; const e = $("sovAlt"); if (e) e.innerHTML = sovAltHtml(); }
+// 🖼️ (02.12, 2.1.245) Şov sahne önizlemesi — kullanıcı (aynen): "Buraya yansısın demiştim şov" · "Ses ve görüntü gelsin o gösterdiğim ekranda" (Kumanda kartındaki boş alan).
+// Sözleşme (şov a8, yönetici onaylı): panel → "izle" {} 3 sn'de bir YALNIZ alan ekranda + sekme görünürken (sunucu son nabızdan 10 sn sonra keser); sunucu → "sov_kare"
+// { at, jpeg (base64, ön eksiz), w: 270, h: 480 } ~1/sn. Kare yalnız bellekte (disk / localStorage YOK). Bu sürümde SES YOK. Alan sabit 9:16 (kare gelince kayma yok).
+// Yer: Kumanda sekmesinde durum şeridinin altında (Canlı sekmesi ayrı sürümde).
+const SOV_ON_BAYAT = 3000, SOV_ON_NABIZ = 3000;
+let sovOn = { at: 0, izleAt: 0, n: 0 };
+const sovOnYerde = () => sovSekme === "kum"; // Canlı sekmesinde şimdilik YOK: oda düğümüyle birlikte sayfa boyunu değiştirip kaydırıyordu (sov-canli-bas-konus ölçümü) — ayrı sürümde
+function sovOnHtml() { return `<div id="sovOnW" class="sovonw"${sovOnYerde() ? "" : " hidden"}><div class="sovon" id="sovOn"><img id="sovOnImg" alt="Şov sahne önizlemesi" hidden><span class="sovonb" id="sovOnB">📺 Önizleme bekleniyor…</span></div><div class="s sovonn">önizleme ~1 sn geriden · sesi odadan farklı olabilir</div></div>`; }
+const sovOnGorunur = () => { const e = $("sovOn"); return !!e && !document.hidden && e.getClientRects().length > 0; };
+/** her sn (sovNabiz): yer / bayatlık yazısı; 3 sn'de bir "izle" — yalnız alan ekranda ve konuya katılmışken */
+function sovOnTik(hemen) { const w = $("sovOnW"); if (!w) return; const yer = sovOnYerde(); if (w.hidden === yer) w.hidden = !yer;
+  const b = $("sovOnB"), img = $("sovOnImg"), bayat = sovOn.at && Date.now() - sovOn.at > SOV_ON_BAYAT;
+  if (b) { const t = !sovOn.at ? "📺 Önizleme bekleniyor…" : bayat ? `⏳ Bağlantı bekleniyor · kare ${Math.round((Date.now() - sovOn.at) / 1000)} sn önce` : ""; /* donmuş kare canlı sanılmasın: yaşı yazar */ if (b.textContent !== t) b.textContent = t; b.hidden = !t; }
+  if (img) img.classList.toggle("bayat", !!bayat);
+  if (sovOnGorunur() && sovKatildi() && (hemen || Date.now() - sovOn.izleAt >= SOV_ON_NABIZ - 500) /* 1 sn'lik tik kayması: ~3 sn'de bir (4 sn'ye kaymasın) */) { if (sovYolla("izle", {})) sovOn.izleAt = Date.now(); } }
+/** sov_kare: base64 JPEG (ön eksiz, ≤ 96 KB söz; 140 KB üstü ya da bozuk harf → yok sayılır); en yeni kazanır */
+function sovKare(pl) { const j = pl && typeof pl.jpeg === "string" ? pl.jpeg : ""; if (!j || j.length > 140_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(j)) return;
+  const img = $("sovOnImg"); if (!img) return; img.src = "data:image/jpeg;base64," + j; img.hidden = false; sovOn.at = Date.now(); sovOn.n++; sovOnTik(); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && sov.acik) sovOnTik(true); });
 function sovPage() { if (!isSahip() || sov.gizli) return; sov.serH = sov.dugH = sov.kilH = sov.sonH = sov.ozH = ""; sheet("sov", sovHtml()); }
 function sovDolur() { if (!isSahip()) return; if (!sov.acik) { sov.acik = true; sov.durumAt = 0; sov.g = null; sov.ham = null; clearInterval(sov.nabiz); sov.nabiz = setInterval(sovNabiz, 1000); sovKatil(); }
   sov.serH = sov.dugH = ""; sov.kilH = JSON.stringify(SOV_KOMUT.kilavuz(sovOrtam())); sov.sarH = sovSarHtml(); sovCiz(); if (sovSekme === "canli") sovCanliAc(); }
-function sovDur() { sovCanliGeri("sovDur"); if (!sov.acik) return; const ws = sov.ws; sov.acik = false; clearInterval(sov.nabiz); sov.nabiz = 0;
+function sovDur() { sovCanliGeri("sovDur"); sovOn.at = 0; sovOn.izleAt = 0; if (!sov.acik) return; const ws = sov.ws; sov.acik = false; clearInterval(sov.nabiz); sov.nabiz = 0;
   if (ws && ws.readyState === 1 && sov.ok) { try { ws.send(JSON.stringify({ topic: SOV_KONU, event: "phx_leave", payload: {}, ref: "sov" + (ws.__ref++) })); } catch (e) {} }
   Object.assign(sov, { ws: null, ok: 0, g: null, ham: null, durumAt: 0, alt: null, kesHata: "" }); }
 function sovKatil(zorla) { const ws = rt; if (!sov.acik) return; sov.ok = 0; sov.ws = ws; sov.katilAt = Date.now();
@@ -8446,7 +8467,7 @@ function sovKatil(zorla) { const ws = rt; if (!sov.acik) return; sov.ok = 0; sov
   sov.yerel = ""; sovCiz();
   sbBiletAl(zorla).then((b) => { if (!sov.acik || sov.ws !== ws || rt !== ws || ws.readyState !== 1) return; if (!b) { sov.yerel = "bilet"; sovCiz(); return; }
     try { ws.send(JSON.stringify({ topic: SOV_KONU, event: "phx_join", payload: { bilet: b.bilet }, ref: "sovj" + (ws.__ref++) })); } catch (e) {} }); }
-function sovNabiz() { sovCanliBekci(); if (!sov.acik) return; if (!$("sovW") || !isSahip()) { sovDur(); return; } // bölüm ekranda değil → konudan çık
+function sovNabiz() { sovCanliBekci(); if (!sov.acik) return; sovOnTik(); if (!$("sovW") || !isSahip()) { sovDur(); return; } // bölüm ekranda değil → konudan çık
   if (sov.ws !== rt || (!sov.ok && sov.yerel !== "yetki" && Date.now() - sov.katilAt > 15_000)) sovKatil(); else if (sov.ok && Date.now() - sov.katilAt > SOV_BILET_MS) sovKatil(true); // bilet saatte bir yenilenir → yeniden katıl
   sovCiz(); }
 function sovYeniBag(ws) { if (sov.acik && sov.ws !== ws) sovKatil(); }
@@ -8497,6 +8518,7 @@ function sovMesaj(ws, d) { if (ws !== sov.ws || !sov.acik) return; const p = d.p
     sov.biletTekrar = false; sovCiz(); return; }
   if (d.event === "phx_close") { sov.ok = 0; sovCiz(); return; }
   if (d.event !== "broadcast") return; const ev = p.event, pl = p.payload || {};
+  if (ev === "sov_kare") { sovKare(pl); return; }
   if (ev === "sov_durum") { sov.ham = pl; sov.g = SOV_KOMUT.gorunum(pl); sov.durumAt = Date.now(); sovCiz(); sovKesSonBak(); return; }
   if (ev === "kabul" && pl.durum === "ret" && pl.neden === "bilet_bitti") setTimeout(() => sovKatil(true), 0); // 🎫 bilet süresi doldu → yeni biletle kendiliğinden yeniden katıl (komut yinelenmez)
   if (ev === "kabul" && sov.kes && pl.ist === sov.kes.ist) { const k = sov.kes; clearTimeout(k.t1); if (k.durum !== "gonderildi" && k.durum !== "ulasmadi") return; k.sn = pl.sn != null ? pl.sn : null;
@@ -8603,7 +8625,20 @@ function shCiz() { if (!$("shW")) return; for (const [id, f] of [["shHesap", shH
   const af = $("shAyarF"); if (af && !shS.form) { const h = shAyarFHtml(); if (af.__h !== h) { af.__h = h; af.innerHTML = h; } } shAyarDenet();
   const b = $("shEkle"); if (b) b.disabled = shS.busy; const he = $("shHata"); if (he) he.textContent = shS.hata; }
 function shPage() { if (!yonOk() || shGizli) return; shS.sek = "mesaj"; shS.suz = ""; shS.kon = null; shS.ls = null; shS.form = null; shS.not = ""; setPage("shesap", shHtml()); } // her açılış Mesajlar ile başlar
-async function shDolur() { if (!$("shW")) return; let d = null; try { d = await api("sohbet_panel", {}); } catch (e) { d = { error: "Bağlantı hatası" }; }
+// 🔄 (02.12) Kendiliğinden yenileme — kullanıcı (aynen): "sohbet hesabındaki bilgiler 5-10 saniyede 1 güncelleniyor mu otomatik gönderimi açtım günlük sınırı 500 yaptım ama daha 21 de görünüyor".
+// Ekran açık + sekme görünürken sohbet_panel: gönderim AÇIKKEN 5 sn, kapalıyken 20 sn'de bir; istek sürerken yenisi yok; yazma / kart sürerken (shS.busy) yok; hata → sessiz, sonraki tur.
+// Form doldurulurken (shS.form) ayar kutuları ezilmez (shCiz formu yalnız dokunulmamışken çizer); konuşma açıksa yeni mesajlar + gönderim durumları da gelir.
+const SH_YEN_ACIK = 5000, SH_YEN_KAPALI = 20000;
+async function shYenile() { if (shS.yen || shS.busy || !$("shW")) return; shS.yen = true; shS.yenAt = Date.now(); let d = null; try { d = await api("sohbet_panel", {}); } catch (e) {} shS.yen = false;
+  if (!$("shW") || !d || d.error || d.perm || shS.busy) return; shS.d = d; shCiz(); if (shS.kon) shKonTazele(); }
+async function shKonTazele() { const k = shS.kon; if (!k || !k.chat || k.yuk || k.taz) return; k.taz = true; let d = null, g = null;
+  try { [d, g] = await Promise.all([api("chat_history", { conv: "s" + k.uid, limit: 60 }), api("sohbet_panel", { uid: k.uid })]); } catch (e) {} k.taz = false; if (shS.kon !== k || k.yuk) return;
+  if (g && Array.isArray(g.gonderimler)) k.gond = g.gonderimler;
+  const var_ = new Set(k.chat.map((m) => String(m.id))), yeni = d && !d.error && d.report && Array.isArray(d.report.chat) ? d.report.chat.filter((m) => !var_.has(String(m.id))) : [];
+  const sb = $("setBody"), altta = !!sb && sb.scrollHeight - sb.scrollTop - sb.clientHeight < 60; if (yeni.length) k.chat = k.chat.concat(yeni); shCiz(); if (yeni.length && altta) sb.scrollTop = sb.scrollHeight; }
+setInterval(() => { if (!$("shW") || document.hidden || shS.yen) return; const ara = shS.d && shS.d.gonderim_acik ? SH_YEN_ACIK : SH_YEN_KAPALI; if (Date.now() - (shS.yenAt || 0) >= ara - 300) shYenile(); }, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && $("shW") && Date.now() - (shS.yenAt || 0) > SH_YEN_ACIK) shYenile(); }); // ekrana dönünce hemen
+async function shDolur() { if (!$("shW")) return; shS.yenAt = Date.now(); let d = null; try { d = await api("sohbet_panel", {}); } catch (e) { d = { error: "Bağlantı hatası" }; }
   if (!$("shW")) return; if (d && (d.perm || d._http === 403 || /yalnız (ajans )?sahib/i.test(String(d.error || "")))) { shGizli = true; $("shW").innerHTML = `<div class="card"><b>Bu bölüm yalnız ajans sahibine açık.</b></div>`; return; }
   if (!d || d.error) { shS.hata = "❌ " + String((d && d.error) || "Panel okunamadı"); shCiz(); return; } shS.hata = ""; shS.d = d; shCiz(); }
 function shTur(k) { if (!SH_TUR.some((x) => x[0] === k)) return; shS.tur = k; document.querySelectorAll("#shW [data-sh-tur]").forEach((b) => { const on = b.dataset.shTur === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); }); shCiz(); }
@@ -9736,11 +9771,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.245"></script>
-<script src="durum.js?v=2.1.245"></script>
-<script src="odaemoji.js?v=2.1.245"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.245"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.245"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.245"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.246"></script>
+<script src="durum.js?v=2.1.246"></script>
+<script src="odaemoji.js?v=2.1.246"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.246"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.246"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.246"></script><!-- </sugo-veri> -->
 </body>
 </html>
