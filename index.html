@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.250">
+<meta name="build" content="2.1.251">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.250">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.250">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.250">
+<link rel="manifest" href="manifest.json?v=2.1.251">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.251">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.251">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -192,7 +192,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .hsplan { color: var(--text); font-weight: 600; overflow-wrap: anywhere; } /* 🧭 W29b: alış / kalem nasıl kapanacak (onaydan önce) */
   /* 🤝 W29d: özet + onay pencerenin altına YAPIŞIK (tek kaydırma: pencerenin kendisi; liste altından akar). Pencerenin alt dolgusunu da örter */
   .hsalt { position: sticky; bottom: calc(-16px - env(safe-area-inset-bottom)); z-index: 2; margin: 12px -16px calc(-16px - env(safe-area-inset-bottom)); padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 -6px 12px rgba(0,0,0,.18); }
-  .sovser { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; height: 11.5em; overflow-y: auto; } /* sabit boy: durum gelince alttakiler kaymaz */ .sovser.kapali { opacity: .9; } .sovbil span { white-space: nowrap; }
+  .sovser { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; height: 11.5em; overflow-y: auto; } /* sabit boy: durum gelince alttakiler kaymaz */ .sovser.kapali { opacity: .9; } .sovtekrar { min-height: 44px; margin-top: 6px; padding: 0 14px; } .sovbil span { white-space: nowrap; }
   .sovhd { height: 6px; border-radius: 3px; background: var(--line); margin-top: 6px; overflow: hidden; } .sovhd i { display: block; height: 100%; background: var(--go); }
   .sovbk.dogrulanmadi { background: #b91c1c; color: #fff; font-weight: 700; }
   .sovbk { display: flex; gap: 8px; align-items: center; margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(239,68,68,.12); } .sovbk span { flex: 1; min-width: 0; } .sovbk button { min-height: 44px; flex: none; }
@@ -1120,7 +1120,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.250" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.251" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1129,7 +1129,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.250" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.251" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1193,7 +1193,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.250"></script>
+<script src="emoji.js?v=2.1.251"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -8354,8 +8354,21 @@ let sov = { acik: false, ws: null, ok: 0, yerel: "", g: null, ham: null, durumAt
 const sovOrtam = () => ({ desteklenen: sov.g && sov.g.bagli ? sov.g.desteklenen : null, parcalar: sov.g ? sov.g.parcalar : [] });
 const sovKatildi = () => !!(sov.ok && sov.ws && sov.ws === rt && sov.ws.readyState === 1);
 const sovBagli = () => sovKatildi() && !!(sov.g && sov.g.bagli) && Date.now() - sov.durumAt < SOV_BAYAT_MS;
+/** Kumanda neden bağlı değil? ≤ 5 sn'de sade Türkçe neden (bu gece: sinyal soketi IP sınırından reddedildi, panel yalnız "Bağlantı bekleniyor…" diyordu) */
+function sovNeden() { if (navigator.onLine === false) return "İnternet yok";
+  const h = rtBirHata && Date.now() - rtBirHata.at < 120_000 ? rtBirHata : null;
+  const sinyal = !h ? "" : h.tur === "acilmadi" ? "Sinyal bağlantıyı reddetti (çok bağlantı ya da ağ)" : h.tur === "zaman" ? "Sinyal servisine ulaşılamadı (zaman aşımı)" : h.tur === "red" ? "Sinyal servisi katılımı reddetti" + (h.neden ? ` (${h.neden})` : "") : "Sinyal bağlantısı koptu";
+  if (sov.yerel === "yedek") return (sinyal || "Sinyal servisine bağlanılamadı") + " · kumanda yok";
+  if (!rt || rt.readyState !== 1) return sinyal || (rtDen ? "" : "Canlı bağlantı yok");
+  if (sov.yerel === "bilet") return "Oturum bileti alınamadı";
+  if (sov.ok && !sov.durumAt && Date.now() - sov.katilAt > 5000) return "Şov bilgisayarı bağlı değil (durum gelmiyor)";
+  if (sov.ok && sov.durumAt && Date.now() - sov.durumAt >= SOV_BAYAT_MS) return "Şov bilgisayarından yanıt yok (durum eskidi)";
+  if (!sov.ok && sov.katilAt && Date.now() - sov.katilAt > 5000 && !sov.yerel) return "Kumanda konusuna katılınamadı (sunucu yanıt vermedi)";
+  return ""; }
+function sovYenidenDene() { sov.yerel = ""; if (!rt || !rt.__bir) { try { rtTry = 0; if (rtCfg) rtBaglan(rtCfg); else if (tok) connectRt(); } catch (e) {} } else sovKatil(true); toast("🔄 Yeniden bağlanılıyor…"); sovCiz(); }
 function sovBaglantiMetni() { const y = sov.yerel;
-  if (y === "yedek") return "Kumanda şu an kullanılamıyor (yedek bağlantı)";
+  if (y === "yedek") return sovNeden() || "Kumanda şu an kullanılamıyor (yedek bağlantı)";
+  { const n = sovNeden(); if (n && !(sovKatildi() && sov.durumAt && Date.now() - sov.durumAt < SOV_BAYAT_MS)) return n; }
   if (y === "baglanti_yok") return "Bağlantı yok";
   if (y === "yetki" || y === "bilet" || y === "kapali" || y === "koken") return SOV_KOMUT.neden(y);
   if (!sovKatildi() || !sov.durumAt || Date.now() - sov.durumAt >= SOV_BAYAT_MS) return "Bağlantı bekleniyor…";
@@ -8365,7 +8378,7 @@ function sovOzetHtml() { const b = sovBagli(), x = b ? sov.g : null; return `<b>
 function sovSeritHtml() { const g = sov.g, b = sovBagli(), x = b ? g : null, sat = (t) => t ? `<span>${esc(t)}</span>` : "";
   const bilgi = x ? [x.yayin, x.evre, x.bolum ? "🎭 " + x.bolum : "", x.kisi != null ? x.kisi + " kişi" : "", x.hediye ? "🎁 " + x.hediye : "", x.ses, x.goruntu, x.parca ? "🎵 " + x.parca : "", x.kalan, x.isinmaKalan].filter(Boolean) : [];
   const bk = sovKatildi() && g && g.bekleyenKes ? `<div class="sovbk${g.bekleyenKes.dogrulanmadi ? " dogrulanmadi" : ""}" role="alert"><span>${g.bekleyenKes.dogrulanmadi ? "⚠️" : "✋"} ${esc(g.bekleyenKes.metin)}</span><button type="button" id="sovKesGeri" onclick="sovKesGeriAl()">Geri al</button></div>` : "";
-  return `<div class="sovser${b ? "" : " kapali"}" role="status"><b>${b ? "🟢" : "⚪"} ${esc(sovBaglantiMetni())}</b>${bilgi.length ? `<div class="s sovbil">${bilgi.map(sat).join(" · ")}</div>` : `<div class="s">${b ? "" : "Komutlar kapalı; KES her zaman çalışır."}</div>`}
+  return `<div class="sovser${b ? "" : " kapali"}" role="status"><b>${b ? "🟢" : "⚪"} ${esc(sovBaglantiMetni())}</b>${bilgi.length ? `<div class="s sovbil">${bilgi.map(sat).join(" · ")}</div>` : `<div class="s">${b ? "" : "Komutlar ve ✋ KES şu an gitmez."}</div>${b ? "" : `<button type="button" class="sovtekrar" id="sovTekrar" onclick="sovYenidenDene()">🔄 Yeniden dene</button>`}`}
     ${x && x.hedefYuzde != null ? `<div class="sovhd" aria-label="Hedef yüzde ${x.hedefYuzde}"><i style="width:${x.hedefYuzde}%"></i></div>` : ""}${x && x.esik ? `<div class="s">${esc(x.esik)}</div>` : ""}${x && x.sesNeden ? `<div class="s">${esc(x.sesNeden)}</div>` : ""}${x && x.not ? `<div class="s">${esc(x.not)}</div>` : ""}${bk}</div>`; }
 /** Son 10 komut: sayfanın EN ALTINDA (gelince üstteki hiçbir şeyi itmez) */
 function sovSonHtml() { const g = sov.g, L = sovKatildi() && g && g.son ? g.son : []; /* yeri HEP ayrılır (boşken "(0)"): ilk sonuç gelince alttaki kılavuz itilmez (02.12 takım ölçümü) */ return `<details class="sovson"><summary>Son komutlar (${L.length})</summary>${L.map((k) => `<div class="sovsk${k.iyi ? " iyi" : ""}"><b>${esc(k.komut)}</b> <span class="s">· ${esc(k.durum)}${k.ms != null ? " · " + esc(String(k.ms)) + " ms" : ""}${k.kim ? " · " + esc(k.kim) : ""}</span>${k.neden ? `<div class="s">${esc(k.neden)}</div>` : ""}</div>`).join("")}</details>`; }
@@ -9586,13 +9599,15 @@ function rtTekrar(pl) { let k; try { k = JSON.stringify(pl); } catch (e) { retur
   for (const [a, t] of rtGor) { if (now - t > 120_000 || rtGor.size > 200) rtGor.delete(a); else break; }
   if (rtGor.has(k)) return true; rtGor.set(k, now); return false; }
 // Tek adrese bağlanır; katılım "ok" süre içinde gelirse ok(ws), gelmezse / kapanırsa / katılım reddedilirse bağlantıyı kapatıp fail()
+// 🩺 (02.12) son birincil (sugo-sinyal) denemesinin sonucu — tarayıcı WebSocket'te HTTP kodu (429 / 403) görünmez: el sıkışmada kapanma = "acilmadi" (sunucu reddetti ya da ağ), süre doldu = "zaman", katılım reddi = "red" (+ sunucu nedeni)
+let rtBirHata = null;
 function rtAc(adr, cfg, bir, sure, ok, fail) { let ws, bitti = 0, t = 0;
-  const son = (iyi) => { if (bitti) return; bitti = 1; clearTimeout(t); if (iyi) { ok(ws); return; } if (ws) { ws.__down = 1; try { ws.close(); } catch (e) {} } fail(); };
+  const son = (iyi, tur, neden) => { if (bitti) return; bitti = 1; clearTimeout(t); if (bir) rtBirHata = iyi ? null : { tur: tur || "acilmadi", neden: neden || "", at: Date.now() }; if (iyi) { ok(ws); return; } if (ws) { ws.__down = 1; try { ws.close(); } catch (e) {} } fail(); };
   try { ws = new WebSocket(adr.replace(/^http/, "ws") + "/realtime/v1/websocket?apikey=" + encodeURIComponent(cfg.anon) + "&vsn=1.0.0" + (bir ? "&k=" + RT_K : "")); } catch (e) { ws = null; setTimeout(() => son(false), 0); return; }
-  ws.__adr = adr; ws.__bir = bir; ws.__ref = 2; t = setTimeout(() => son(false), sure);
-  ws.onopen = () => { try { ws.send(JSON.stringify({ topic: "realtime:" + cfg.topic, event: "phx_join", payload: { config: { broadcast: { self: false }, presence: { key: "" } } }, ref: "1" })); } catch (e) {} };
-  ws.onmessage = (m) => { let d = {}; try { d = JSON.parse(m.data); } catch (e) {} if (d.event === "phx_reply" && d.ref === "1") son(!!(d.payload && d.payload.status === "ok")); };
-  ws.onclose = () => son(false); ws.onerror = () => {}; }
+  ws.__adr = adr; ws.__bir = bir; ws.__ref = 2; t = setTimeout(() => son(false, "zaman"), sure);
+  ws.onopen = () => { ws.__acildi = 1; try { ws.send(JSON.stringify({ topic: "realtime:" + cfg.topic, event: "phx_join", payload: { config: { broadcast: { self: false }, presence: { key: "" } } }, ref: "1" })); } catch (e) {} };
+  ws.onmessage = (m) => { let d = {}; try { d = JSON.parse(m.data); } catch (e) {} if (d.event === "phx_reply" && d.ref === "1") { const iyi = !!(d.payload && d.payload.status === "ok"); son(iyi, "red", iyi ? "" : String((d.payload && d.payload.response && d.payload.response.reason) || "")); } };
+  ws.onclose = () => son(false, ws.__acildi ? "kapandi" : "acilmadi"); ws.onerror = () => {}; }
 // BIRINCIL_BAGLAN → YEDEK_BAGLAN; neden "zaman": birincil kalp atışına cevap vermedi (takılmış)
 function rtBaglan(cfg, neden) { rtCfg = cfg; clearTimeout(rtTimer); rtYeniDur();
   const old = rt; rt = null; if (old) { old.__down = 1; if (old.__dur) old.__dur(); try { old.close(); } catch (e) {} STAT.rtOn = false; statLine(); }
@@ -9846,11 +9861,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.250"></script>
-<script src="durum.js?v=2.1.250"></script>
-<script src="odaemoji.js?v=2.1.250"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.250"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.250"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.250"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.251"></script>
+<script src="durum.js?v=2.1.251"></script>
+<script src="odaemoji.js?v=2.1.251"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.251"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.251"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.251"></script><!-- </sugo-veri> -->
 </body>
 </html>
