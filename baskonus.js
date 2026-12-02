@@ -26,7 +26,7 @@ window.bkSaatEkle = function (st, c, s, simdi) { var rtt = simdi - c; if (!(c > 
   st.l = (st.l || []).concat([[rtt, s - (c + rtt / 2)]]).slice(-5); var en = st.l.reduce(function (a, b) { return b[0] < a[0] ? b : a; }); st.rtt = en[0]; st.fark = Math.round(en[1]); return st; };
 window.bkNedenMetni = function (h) { return ({ kapali: "Bas-konuş anahtarı kapalı: ses gitmedi", yazilamadi: "Ayar sunucuda kaydedilemedi: açılmadı", deger: "Geçersiz ayar", yetki: "Yalnız Ajans sahibi konuşabilir", kaynak_yok: "Tablet bağlı değil (bekleniyor…)", mesgul: "Başka biri konuşuyor", parca: "Ses parçası bozuk",
   koltukta_degil: "Selçuk koltukta değil: ses gitmedi", akis_yok: "Oda sayfası mikrofon akışını açmamış: ses gitmedi", kapi: "Tablet kapıyı açmadı", sayfa_yok: "Tablette oda sayfası yok",
-  baglanti: "Bağlantı yok (yedek yolda ses gönderilmez)", izin: "Mikrofon izni yok", mikhata: "Mikrofon açılamadı", hata: "Tablet hatası" })[h] || ("Tablet: " + h); };
+  baglanti: "Bağlantı yok (yedek yolda ses gönderilmez)", sovcanli: "Şov › Canlı ekranında bas-konuş kapalı: Oda sekmesinden konuşun", izin: "Mikrofon izni yok", mikhata: "Mikrofon açılamadı", hata: "Tablet hatası" })[h] || ("Tablet: " + h); };
 /** ölçüm satırı: toplam (panel yakalama → tablette çalma) ve bileşenler; ms → "0,34 sn". Kural ≤ 0,5 sn: aşılırsa ⚠️ ile yazılır. Saat eşitlenmemişse toplam null → "" */
 window.BK_GEC_SINIR = 500;
 window.bkGecikmeMetni = function (o) { if (!o || o.toplam == null || !(o.toplam >= 0)) return ""; var sn = function (ms) { return (Math.max(0, ms) / 1000).toFixed(2).replace(".", ","); };
@@ -61,7 +61,7 @@ window.bkGecikmeMetni = function (o) { if (!o || o.toplam == null || !(o.toplam 
     if (!v && bk.basili) birak("kapali"); ciz(); };
   var gonder = function (ev, pl) { var ws = dep.rt(); if (!ws || ws.readyState !== 1) return false; try { ws.send(JSON.stringify({ topic: KONU, event: "broadcast", payload: { type: "broadcast", event: ev, payload: pl }, ref: "bk" + (++bk.ref) })); return true; } catch (e) { return false; } };
   var birincil = function () { var ws = dep.rt(); return !!(ws && ws.readyState === 1 && ws.__bir); };
-  var kosul = function () { if (!anahtarOku()) return "anahtar"; if (!dep.sahip()) return "yetki"; if (!dep.koltuk()) return "koltukta_degil"; if (!birincil()) return "baglanti"; return ""; };
+  var kosul = function () { if (W.sovCanliAcikMi && W.sovCanliAcikMi()) return "sovcanli"; /* 📺 (02.12, yönetici: KESİN mikrofon kuralı) Şov › Canlı açıkken başlatma baştan reddedilir */ if (!anahtarOku()) return "anahtar"; if (!dep.sahip()) return "yetki"; if (!dep.koltuk()) return "koltukta_degil"; if (!birincil()) return "baglanti"; return ""; };
   // ---- bağlantı: aynı anlık bağlantı (rt), ayrı dinleyici (index.html'e dokunmadan)
   var mesaj = function (ev) { var d = null; try { d = JSON.parse(ev.data); } catch (e) { return; } if (!d || d.topic !== KONU) return; var p = d.payload || {};
     if (d.event === "phx_reply" && String(d.ref || "").indexOf("bkj") === 0) { var r = p.response || {}; bk.ok = p.status === "ok" && r.odases ? 1 : 0;
@@ -129,6 +129,7 @@ window.bkGecikmeMetni = function (o) { if (!o || o.toplam == null || !(o.toplam 
     if (n > 0 || neden === "izin" || neden === "mikhata") iz({ kind: "bkkonus", ok: n > 0, ms: ms, n: n, ...(n > 0 ? {} : { err: W.bkNedenMetni(neden) + ((neden === "izin" || neden === "mikhata") && bk.hataAd ? " (" + bk.hataAd + ")" : "") }) });
     clearTimeout(bk.bosT); bk.bosT = setTimeout(mikKapat, neden === "gizli" || neden === "sayfa" ? 0 : BOS_MS); ciz(); };
   W.bk2Birak = birak; // dışarıdan YALNIZ bırakma (açma yolu yok)
+  W.bk2Kapat = function (neden) { try { birak(neden || "sovcanli"); } finally { mikKapat(); try { ciz(); } catch (e) { /* */ } } }; // denetim: birak'ta hata çıksa da mikrofon kapanır // 📺 (02.12) koşulsuz KES: basılıysa bırakır (nabız durur), bırakış sonrası açık bekleyen mikrofon akışı da hemen kapanır (var olan birak + mikKapat)
   var iz = function (o) { var oda = dep.oda(); if (!oda) return; try { var pr = dep.api("room_mod_sonuc", { room: oda, id: "bk-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...o }); if (pr && pr.catch) pr.catch(function () {}); } catch (e) { /* iz yazılamadı */ } };
   var izinKart = function () { dep.onay({ baslik: "Mikrofon izni verilmedi", metin: "Bas-konuş için bu telefonun mikrofonu gerekir. İzin verilmediği için hiçbir ses gönderilmedi. Tabletin mikrofonu zaten hiç kullanılmaz.",
     ayrinti: "iPhone: Ayarlar › Uygulamalar › Safari › Mikrofon › “Sor” ya da “İzin Ver” (eski sürümde Ayarlar › Safari › Mikrofon). Sonra paneli kapatıp açın, düğmeye yeniden basılı tutun.", onay: "Tamam", vazgec: "Kapat" }); };
