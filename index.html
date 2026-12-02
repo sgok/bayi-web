@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.232">
+<meta name="build" content="2.1.233">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.232">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.232">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.232">
+<link rel="manifest" href="manifest.json?v=2.1.233">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.233">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.233">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -188,6 +188,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .hsrow > button .s { font-size: 12.5px; font-weight: 400; } .hsrow.on > button { border-color: var(--go); box-shadow: inset 0 0 0 1px var(--go); font-weight: 700; } .hsrow:not(.on) > button { opacity: .6; text-decoration: line-through; }
   .hsrow > b { flex: none; min-width: 64px; text-align: right; font-size: 15px; font-variant-numeric: tabular-nums; }
   .hsrow.oto:not(.on) > button, .hsrow.dost:not(.on) > button { opacity: 1; text-decoration: none; } .hsdost { margin-top: 10px; } .hsdost > summary { min-height: 44px; display: flex; align-items: center; padding: 0 10px; border: 1px dashed var(--line); border-radius: 12px; cursor: pointer; font-size: 14.5px; list-style: none; } .hsdost > summary::-webkit-details-marker { display: none; } .hsetk { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--go); font-size: 11.5px; font-weight: 700; vertical-align: 1px; } /* 🤝 dost borcu (0296) */ .hsrow.oto.yok > button { opacity: .5; cursor: default; } /* 🔁 kendiliğinden eşleşmiş satırlar: işaretsiz hali normal, yönetici değilse soluk */
+  #hsBody .hskart button { min-height: 44px; min-width: 96px; font-variant-numeric: tabular-nums; } /* 💳 hangi karta ödendi */
   .hsplan { color: var(--text); font-weight: 600; overflow-wrap: anywhere; } /* 🧭 W29b: alış / kalem nasıl kapanacak (onaydan önce) */
   /* 🤝 W29d: özet + onay pencerenin altına YAPIŞIK (tek kaydırma: pencerenin kendisi; liste altından akar). Pencerenin alt dolgusunu da örter */
   .hsalt { position: sticky; bottom: calc(-16px - env(safe-area-inset-bottom)); z-index: 2; margin: 12px -16px calc(-16px - env(safe-area-inset-bottom)); padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 -6px 12px rgba(0,0,0,.18); }
@@ -1061,7 +1062,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.232" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.233" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1070,7 +1071,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.232" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.233" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1134,7 +1135,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.232"></script>
+<script src="emoji.js?v=2.1.233"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -3303,10 +3304,16 @@ const hsPlanK = (k, h) => { const m = h.pk.get(k.tur + ":" + k.ref) || 0, r = Ma
   return m <= 0.009 ? "→ bu sefer mahsup edilmez (açık kalır)" : r > 0.009 ? `→ 🧾 ${payN(m)} ₼ mahsup · ${payN(r)} ₼ açık kalır` : `→ 🧾 tamamı mahsup (${payN(m)} ₼)`; };
 const hsSonuc = (h) => `Gönderilecek: ${payN(h.gonder)} ₼${h.mahsup > 0.009 ? ` · Mahsup: ${payN(h.mahsup)} ₼` : ""}${h.kalan > 0.009 ? ` · Onun kalan borcu: ${payN(h.kalan)} ₼` : ""}`;
 const hsKartlar = (pid) => { const seen = new Map(); for (const c of ((hsSt.d || {}).cards || []).filter((c) => String(c.person_id) === String(pid))) { const k = String(c.bank); if (!seen.has(k)) seen.set(k, { bank: c.bank, label: c.label, l4: [] }); if (c.last4) seen.get(k).l4.push(c.last4); } return [...seen.values()]; };
+// 💳 (02.12) Kullanıcı (aynen): "Ödeme yaparken elmascilara hesaplaş kısmında kişiyi seçtiğimizde banka yi da seçtiğimizde orada hangi hesap olduğunu da seçebilelim birden fazla varsa eğer"
+// Sunucu (muhasebe, hesaplasma_onizle): pkartlar [{pcard, card, son4}] = hesaba (cards.id) bağlı ETKİN banka kartları (kripto yok, tam numara yok); cards satırında id.
+const hsPk = (pid, bank) => { const D = (hsSt && hsSt.d) || {}; if (!pid || !bank) return []; const ids = new Set((D.cards || []).filter((c) => String(c.person_id) === String(pid) && String(c.bank) === String(bank) && c.id != null).map((c) => Number(c.id)));
+  return (D.pkartlar || []).filter((k) => ids.has(Number(k.card))); };
+/** seçilen kart: 1 kart → kendiliğinden; 2+ → kullanıcının seçimi (listede yoksa null: tahmin yok); kart yoksa null (alan gönderilmez) */
+const hsPkSec = (p) => { const L = hsPk(p.person, p.bank); if (L.length === 1) return Number(L[0].pcard); return L.some((k) => Number(k.pcard) === Number(p.pcard)) ? Number(p.pcard) : null; };
 async function hsAc() { if (!can("elmas")) { toast("Ödendi yapma yetkiniz yok (sadece görme)", true); return; }
   const c = cur, L = hsBorclar(); if (!c || !L.length) return;
   const pin = await askPin("Hesaplaşma için işlem PIN'iniz"); if (!pin || cur !== c) return;
-  hsSt = { c, ad: curName || c, L, d: null, offA: new Set(), offK: new Set(), onO: new Set(), onD: new Set(), dAcik: false, person: "", bank: "", ek: [], t0: "", busy: false, idem: mhIdem(), pin };
+  hsSt = { c, ad: curName || c, L, d: null, offA: new Set(), offK: new Set(), onO: new Set(), onD: new Set(), dAcik: false, person: "", bank: "", pcard: null, ek: [], t0: "", busy: false, idem: mhIdem(), pin };
   openModal(`<h3 style="margin:0 0 4px;overflow-wrap:anywhere">🤝 Hesaplaşma · ${esc(hsAd(hsSt.ad))}</h3><div id="hsBody"><div class="s" style="padding:18px 0">⏳ Sunucudaki güncel tutarlar okunuyor…</div></div>`);
   await hsYukle(); }
 async function hsYukle() { const st = hsSt; if (!st) return; let d = null;
@@ -3331,15 +3338,16 @@ function hsCiz() { const st = hsSt, D = st && st.d, w = $("hsBody"); if (!D || !
   const dostHtml = !dostL.length ? "" : dSec.map(dSat).join("") + (dBos.length ? `<details class="hsdost"${st.dAcik ? " open" : ""} ontoggle="if(hsSt)hsSt.dAcik=this.open"><summary>＋ Dost borcu ekle <span class="s" style="margin-left:6px">(${dBos.length} açık borç · başka kişinin)</span></summary><div class="s" style="margin:6px 2px 0">Aracının tanıdığı birinin açık borcu da bu ödemeden düşülür. Yalnız yönetici seçer.</div>${dBos.map(dSat).join("")}</details>` : "");
   const pc = hsParca(h), cok = st.ek.length > 0, kartYok = h.gonder > 0.009 && !pc.ok;
   // 💳 (01.12) PARÇALI ödeme: 1. parça bugünkü kişi + banka seçimi (st.person / st.bank); "+ Parça ekle" ile ek satırlar (st.ek). Tek parçada tutar yazılmaz (= gönderilecek).
-  const kartSec = (i, person, bank) => { const kl = person ? hsKartlar(person) : [], ink = kl.some((c) => String(c.bank) === bank), P = i ? "2" : "", di = i ? ` data-i="${i}"` : "";
+  const kartSec = (i, person, bank, pcard) => { const kl = person ? hsKartlar(person) : [], ink = kl.some((c) => String(c.bank) === bank), P = i ? "2" : "", di = i ? ` data-i="${i}"` : "", pk = hsPk(person, bank);
     return `<div class="paychips">${ppl.map((p) => `<button type="button" data-hs="p${P}"${di} data-k="${esc(String(p.id))}" class="${String(p.id) === person ? "on" : ""}" onclick="hsTik(this)">${esc(p.name)}</button>`).join("")}</div>
       ${person ? `<div class="s" style="margin:10px 0 6px">Banka</div><div class="paychips">${kl.length ? kl.map((c) => `<button type="button" data-hs="b${P}"${di} data-k="${esc(String(c.bank))}" class="${String(c.bank) === bank ? "on" : ""}" onclick="hsTik(this)">${esc(c.label || c.bank)} ${c.l4.map((x) => "···" + esc(String(x))).join(", ")}</button>`).join("") : `<span class="s">Bu kişinin kayıtlı kartı yok — aşağıdan bankayı seçin</span>`}</div>
-      <select ${i ? `data-i="${i}" class="hsotherx"` : 'id="hsOther"'} onchange="hsBanka(this.value,${i})" style="width:100%;height:44px;margin-top:8px;font-size:16px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 10px"><option value="">Diğer banka…</option>${(D.banks || []).map((b) => `<option value="${esc(String(b.code))}" ${!ink && String(b.code) === bank ? "selected" : ""}>${esc(b.label || b.code)}</option>`).join("")}</select>` : ""}`; };
+      <select ${i ? `data-i="${i}" class="hsotherx"` : 'id="hsOther"'} onchange="hsBanka(this.value,${i})" style="width:100%;height:44px;margin-top:8px;font-size:16px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 10px"><option value="">Diğer banka…</option>${(D.banks || []).map((b) => `<option value="${esc(String(b.code))}" ${!ink && String(b.code) === bank ? "selected" : ""}>${esc(b.label || b.code)}</option>`).join("")}</select>` : ""}
+      ${pk.length > 1 ? `<div class="s" style="margin:10px 0 6px">Hangi karta ödendi?</div><div class="paychips hskart" role="radiogroup" aria-label="Kart">${pk.map((k) => `<button type="button" role="radio" data-hs="c${P}"${di} data-k="${esc(String(k.pcard))}" aria-checked="${Number(k.pcard) === Number(pcard)}" class="${Number(k.pcard) === Number(pcard) ? "on" : ""}" onclick="hsTik(this)">💳 ···${esc(String(k.son4 || "????"))}</button>`).join("")}</div>` : ""}`; };
   const tutarK = (i, v) => `<div class="hsptut"><label class="s" for="hsT${i}">Tutar (₼)</label><input id="hsT${i}" data-i="${i}" inputmode="decimal" autocomplete="off" value="${esc(v)}" oninput="hsParcaGir(this)" ${st.busy ? "disabled" : ""}></div>`;
   const kartHtml = h.gonder > 0.009 ? `<div class="s" style="margin:12px 0 6px">💳 ${payN(h.gonder)} ₼ hangi karttan gönderildi? <b>Kişi</b></div>
-      ${cok ? `<div class="hsparca" data-parca="0"><div class="hspbas"><b>1. parça</b></div>${kartSec(0, st.person, st.bank)}${tutarK(0, st.t0)}${pc.ayni.has(0) ? `<div class="s hspuy">Bu kart başka parçada da seçili</div>` : ""}${st.hataI === 0 ? `<div class="s hspuy" role="alert">⚠️ Bu parça reddedildi (yukarıdaki uyarı)</div>` : ""}</div>`
-        + st.ek.map((e, n) => `<div class="hsparca" data-parca="${n + 1}"><div class="hspbas"><b>${n + 2}. parça</b><button type="button" class="hspx" data-hs="x" data-i="${n + 1}" onclick="hsTik(this)" aria-label="${n + 2}. parçayı çıkar" ${st.busy ? "disabled" : ""}>✕</button></div>${kartSec(n + 1, e.person, e.bank)}${tutarK(n + 1, e.tutar)}${pc.ayni.has(n + 1) ? `<div class="s hspuy">Bu kart başka parçada da seçili</div>` : ""}${st.hataI === n + 1 ? `<div class="s hspuy" role="alert">⚠️ Bu parça reddedildi (yukarıdaki uyarı)</div>` : ""}</div>`).join("")
-        : kartSec(0, st.person, st.bank)}
+      ${cok ? `<div class="hsparca" data-parca="0"><div class="hspbas"><b>1. parça</b></div>${kartSec(0, st.person, st.bank, st.pcard)}${tutarK(0, st.t0)}${pc.ayni.has(0) ? `<div class="s hspuy">Bu kart başka parçada da seçili</div>` : ""}${st.hataI === 0 ? `<div class="s hspuy" role="alert">⚠️ Bu parça reddedildi (yukarıdaki uyarı)</div>` : ""}</div>`
+        + st.ek.map((e, n) => `<div class="hsparca" data-parca="${n + 1}"><div class="hspbas"><b>${n + 2}. parça</b><button type="button" class="hspx" data-hs="x" data-i="${n + 1}" onclick="hsTik(this)" aria-label="${n + 2}. parçayı çıkar" ${st.busy ? "disabled" : ""}>✕</button></div>${kartSec(n + 1, e.person, e.bank, e.pcard)}${tutarK(n + 1, e.tutar)}${pc.ayni.has(n + 1) ? `<div class="s hspuy">Bu kart başka parçada da seçili</div>` : ""}${st.hataI === n + 1 ? `<div class="s hspuy" role="alert">⚠️ Bu parça reddedildi (yukarıdaki uyarı)</div>` : ""}</div>`).join("")
+        : kartSec(0, st.person, st.bank, st.pcard)}
       <div class="hspalt">${st.ek.length < HS_PARCA - 1 ? `<button type="button" class="hspek" data-hs="ek" onclick="hsTik(this)" ${st.busy ? "disabled" : ""}>＋ Parça ekle</button>` : ""}${cok ? `<button type="button" class="hspek" data-hs="dol" onclick="hsTik(this)" ${st.busy || Math.abs(pc.kalan) < 0.005 ? "disabled" : ""}>Kalanı son parçaya yaz</button>` : ""}</div>
       ${cok ? `<div class="hspkal${Math.abs(pc.kalan) < 0.005 ? " tamam" : " eksik"}" id="hsKalan" aria-live="polite">${esc(hsKalanMetni(pc))}</div>` : ""}` : "";
   const dugme = !kurulu ? "Hesaplaşma henüz kurulmadı" : st.busy ? "⏳ Kaydediliyor…" : !h.A.length ? "Ödenecek alış seçin" : kartYok ? pc.neden
@@ -3360,12 +3368,13 @@ const HS_PARCA = 5;
 const hsTutarOku = (v) => { const t = String(v ?? "").trim().replace(/\s/g, "").replace(",", "."); if (!t) return null; if (!/^\d+(\.\d{1,2})?$/.test(t)) return NaN; return Number(t); };
 const hsTutarYaz = (n) => (Math.round(n * 100) / 100).toFixed(2).replace(".", ",").replace(",00", "");
 /** Parçalar: tek parçada tutar = gönderilecek; çok parçada her satır kişi + banka + tutar, Σ = gönderilecek (kuruş), aynı kart (kişi + banka) iki kez yok */
-function hsParca(h) { const st = hsSt, ku = (x) => Math.round(x * 100), L = [{ person: st.person, bank: st.bank, tutar: st.ek.length ? st.t0 : null }, ...st.ek];
+function hsParca(h) { const st = hsSt, ku = (x) => Math.round(x * 100), L = [{ person: st.person, bank: st.bank, pcard: st.pcard, tutar: st.ek.length ? st.t0 : null }, ...st.ek];
   const ayni = new Set(), gor = new Map(); L.forEach((p, i) => { if (!p.person || !p.bank) return; const a = p.person + "|" + p.bank; if (gor.has(a)) { ayni.add(i); ayni.add(gor.get(a)); } else gor.set(a, i); });
-  const parts = L.map((p) => ({ person: p.person, bank: p.bank, tutar: p.tutar == null ? h.gonder : hsTutarOku(p.tutar) }));
+  const parts = L.map((p) => ({ person: p.person, bank: p.bank, pcard: hsPkSec(p), tutar: p.tutar == null ? h.gonder : hsTutarOku(p.tutar) }));
+  const kartSecilmedi = parts.some((p) => p.person && p.bank && !p.pcard && hsPk(p.person, p.bank).length > 1); // 💳 2+ kartlı hesapta hangi kart: tahmin yok
   const top = parts.reduce((a, p) => a + (Number.isFinite(p.tutar) ? ku(p.tutar) : 0), 0), kalan = (ku(h.gonder) - top) / 100;
   const kartEksik = parts.some((p) => !p.person || !p.bank), gecersiz = parts.some((p) => p.tutar !== null && Number.isNaN(p.tutar)), bos = parts.some((p) => p.tutar == null || !(p.tutar > 0));
-  const neden = kartEksik ? (L.length > 1 ? "Her parçanın kartını seçin (kişi + banka)" : st.person ? "Banka seçin" : "Kart seçin (kişi + banka)") : gecersiz ? "Tutar geçersiz (ör. 120 ya da 120,50)" : bos ? "Her parçaya tutar yazın"
+  const neden = kartEksik ? (L.length > 1 ? "Her parçanın kartını seçin (kişi + banka)" : st.person ? "Banka seçin" : "Kart seçin (kişi + banka)") : kartSecilmedi ? (L.length > 1 ? "Her parçada hangi karta ödendiğini seçin" : "Hangi karta ödendiğini seçin") : gecersiz ? "Tutar geçersiz (ör. 120 ya da 120,50)" : bos ? "Her parçaya tutar yazın"
     : ayni.size ? "Aynı kart iki parçada seçili" : L.length > 1 && hsOtoOn().length ? "Kendiliğinden eşleşme çevirme parçalı ödemede yok" : Math.abs(kalan) >= 0.005 ? (kalan > 0 ? `Toplam tutmuyor: ${payN(kalan)} ₼ eksik` : `Toplam tutmuyor: ${payN(-kalan)} ₼ fazla`) : "";
   return { ok: !neden, neden, kalan, ayni, parts }; }
 const hsKalanMetni = (pc) => Math.abs(pc.kalan) < 0.005 ? "✅ Toplam tuttu" : pc.kalan > 0 ? `Kalan: ${payN(pc.kalan)} ₼` : `Fazla: ${payN(-pc.kalan)} ₼`;
@@ -3375,16 +3384,17 @@ function hsAltGuncelle() { const st = hsSt, D = st && st.d; if (!D) return; cons
   if (k) { k.textContent = hsKalanMetni(pc); k.className = "hspkal" + (Math.abs(pc.kalan) < 0.005 ? " tamam" : " eksik"); } if (d) d.disabled = st.busy || Math.abs(pc.kalan) < 0.005;
   if (g && h.A.length && D.kurulu !== false && !st.busy && h.gonder > 0.009) { g.disabled = !pc.ok; g.textContent = !pc.ok ? pc.neden : `✅ Onayla · ${payN(h.gonder)} ₼ gönderildi${st.ek.length ? ` (${st.ek.length + 1} kart)` : ""}${h.mahsup > 0.009 ? ` + ${payN(h.mahsup)} ₼ mahsup` : ""}`; } }
 function hsBanka(code, i) { const st = hsSt; if (!st || st.busy) return; const P = i ? st.ek[i - 1] : st; if (!P) return;
-  if (code) P.bank = String(code); else if (!hsKartlar(P.person).some((c) => String(c.bank) === P.bank)) P.bank = ""; hsCiz(); }
+  const b0 = P.bank; if (code) P.bank = String(code); else if (!hsKartlar(P.person).some((c) => String(c.bank) === P.bank)) P.bank = ""; if (P.bank !== b0) P.pcard = null; hsCiz(); }
 function hsTik(el) { const st = hsSt; if (!st || st.busy) return; const t = el.dataset.hs, k = String(el.dataset.k || "");
   if (t === "a") { if (st.offA.has(k) && hsHesap().A.length >= HS_KALEM) { toast(`Tek hesaplaşmada en çok ${HS_KALEM} alış`, true); return; } st.offA.has(k) ? st.offA.delete(k) : st.offA.add(k); }
   else if (t === "k") { if (st.offK.has(k) && hsHesap().K.length >= HS_KALEM) { toast(`Tek hesaplaşmada en çok ${HS_KALEM} satış / borç`, true); return; } st.offK.has(k) ? st.offK.delete(k) : st.offK.add(k); }
   else if (t === "o") { if (!(me && me.yon)) { toast("Yalnız yönetici işaretleyebilir", true); return; } if (!st.onO.has(k) && hsHesap().K.length >= HS_KALEM) { toast(`Tek hesaplaşmada en çok ${HS_KALEM} satış / borç`, true); return; } st.onO.has(k) ? st.onO.delete(k) : st.onO.add(k); }
   else if (t === "d") { if (!(me && me.yon)) { toast("Dost borcunu yalnız yönetici ekler", true); return; } if (!st.onD.has(k) && hsHesap().K.length >= HS_KALEM) { toast(`Tek hesaplaşmada en çok ${HS_KALEM} satış / borç`, true); return; } st.onD.has(k) ? st.onD.delete(k) : st.onD.add(k); }
-  else if (t === "p") { if (st.person !== k) { st.person = k; st.bank = ""; } } // kişi değişince banka SIFIRLANIR (tahmin yok)
-  else if (t === "b") st.bank = k;
-  else if (t === "p2" || t === "b2") { const e = st.ek[Number(el.dataset.i) - 1]; if (!e) return; if (t === "b2") e.bank = k; else if (e.person !== k) { e.person = k; e.bank = ""; } }
-  else if (t === "ek") { if (st.ek.length >= HS_PARCA - 1) return; const g = hsHesap().gonder; if (!st.ek.length) st.t0 = hsTutarYaz(g); st.ek.push({ person: "", bank: "", tutar: "" }); } // 1. parça gönderilecekle dolu başlar
+  else if (t === "p") { if (st.person !== k) { st.person = k; st.bank = ""; st.pcard = null; } } // kişi değişince banka + kart SIFIRLANIR (tahmin yok)
+  else if (t === "b") { if (st.bank !== k) st.pcard = null; st.bank = k; }
+  else if (t === "c") st.pcard = Number(k);
+  else if (t === "p2" || t === "b2" || t === "c2") { const e = st.ek[Number(el.dataset.i) - 1]; if (!e) return; if (t === "c2") e.pcard = Number(k); else if (t === "b2") { if (e.bank !== k) e.pcard = null; e.bank = k; } else if (e.person !== k) { e.person = k; e.bank = ""; e.pcard = null; } }
+  else if (t === "ek") { if (st.ek.length >= HS_PARCA - 1) return; const g = hsHesap().gonder; if (!st.ek.length) st.t0 = hsTutarYaz(g); st.ek.push({ person: "", bank: "", pcard: null, tutar: "" }); } // 1. parça gönderilecekle dolu başlar
   else if (t === "x") { st.ek.splice(Number(el.dataset.i) - 1, 1); if (!st.ek.length) st.t0 = ""; }
   else if (t === "dol") { const pc = hsParca(hsHesap()); if (!st.ek.length) return; const e = st.ek[st.ek.length - 1], v = (hsTutarOku(e.tutar) || 0) + pc.kalan; if (v > 0.004) e.tutar = hsTutarYaz(v); }
   else if (t === "g") { hsGeri(k); return; }
@@ -3393,7 +3403,8 @@ async function hsGo() { const st = hsSt; if (!st || st.busy || !st.d) return; co
   if (!h.A.length) { toast("Ödenecek alış seçin", true); return; }
   if (h.gonder > 0.009 && !hsParca(h).ok) { toast(st.ek.length ? hsParca(h).neden : "Gönderilen tutarın kartını seçin (kişi + banka)", true); return; }
   const pc = hsParca(h), cok = h.gonder > 0.009 && st.ek.length > 0, kartAd = (p) => { const c = hsKartlar(p.person).find((x) => String(x.bank) === String(p.bank)), b = ((st.d.banks || []).find((x) => String(x.code) === String(p.bank)) || {});
-    const kisi = ((st.d.people || []).find((x) => String(x.id) === String(p.person)) || {}).name || ""; return c ? `${c.label || kisi + " " + c.bank}${c.l4.length ? " ···" + c.l4.join(", ···") : ""}` : `${kisi} ${b.label || p.bank}`.trim(); };
+    const kisi = ((st.d.people || []).find((x) => String(x.id) === String(p.person)) || {}).name || ""; const pk = p.pcard ? hsPk(p.person, p.bank).find((k) => Number(k.pcard) === Number(p.pcard)) : null;
+    return c ? `${c.label || kisi + " " + c.bank}${pk ? " ···" + pk.son4 : c.l4.length ? " ···" + c.l4.join(", ···") : ""}` : `${kisi} ${b.label || p.bank}`.trim(); };
   if (cok) { // 💳 açıklamalı özet kartı (yerel confirm yok); PIN aşağıda bugünkü gibi tek
     if (st.onayda) return; st.onayda = true; let evet = false; try { evet = await onayKart({ baslik: `${payN(h.gonder)} ₼ ${pc.parts.length} karttan`, metin: pc.parts.map((p) => `${payN(p.tutar)} ₼ · ${kartAd(p)}`).join("\n"),
       ayrinti: "Her kart ayrı ödeme kaydı olur; alışlara numara sırasıyla dağıtılır. Her kart için ayrı dekont gelebilir. Geri alma tek düğmeyle hepsini birlikte geri alır.", onay: "Evet, kaydet" }); } finally { st.onayda = false; } // çift dokunuş: ikinci kart açılmaz
@@ -3401,14 +3412,14 @@ async function hsGo() { const st = hsSt; if (!st || st.busy || !st.d) return; co
   st.busy = true; st.hataI = null; hsCiz();
   const pin = pinGecerli() ? pinCache.pin : st.pin, pid = isNaN(Number(st.person)) ? st.person : Number(st.person);
   const body = { conv: st.c, conv_ad: hsAd(st.ad).slice(0, 60), alis: h.A.map((a) => ({ batch: Number(a.batch), tutar: a.tutar })), kalem: h.K.map((k) => ({ tur: k.tur, ref: k.ref, tutar: k.tutar, ...(k.dost ? { dost: true } : {}) })), idem: st.idem, pin,
-    ...(cok ? { parcalar: pc.parts.map((p) => ({ person_id: isNaN(Number(p.person)) ? p.person : Number(p.person), bank: p.bank, tutar: Math.round(p.tutar * 100) / 100 })) } // 2+ parça: tekil kişi / banka GİTMEZ (eski sunucu kart seçilmedi diye reddeder, tek karta yazmaz)
-      : h.gonder > 0.009 ? { person_id: pid, bank: st.bank } : {}),
+    ...(cok ? { parcalar: pc.parts.map((p) => ({ person_id: isNaN(Number(p.person)) ? p.person : Number(p.person), bank: p.bank, tutar: Math.round(p.tutar * 100) / 100, ...(p.pcard ? { pcard: p.pcard } : {}) })) } // 2+ parça: tekil kişi / banka GİTMEZ (eski sunucu kart seçilmedi diye reddeder, tek karta yazmaz)
+      : h.gonder > 0.009 ? { person_id: pid, bank: st.bank, ...(pc.parts[0].pcard ? { pcard: pc.parts[0].pcard } : {}) } : {}), /* 💳 kart yoksa alan gitmez (eski sunucu aynen) */
     ...(hsOtoOn().length ? { cevir: hsOtoOn().map((o) => ({ claim: o.oto.claim, hedef: (o.oto.hedef && o.oto.hedef.order) ?? null })) } : {}) }; // 🔁 hiçbiri işaretli değilse alan hiç gitmez
   let d, ag = false; try { d = await api("hesaplasma_yap", body); } catch (e) { ag = true; d = { error: "Bağlantı hatası: " + (e && e.message || e) }; }
   // sunucu KESİN hata dediyse (hiçbir şey yazılmadı) yeni kimlik; yanıt alınamadıysa aynısı kalır — ilk istek işlenmiş olabilir, yeniden deneme ikinci kez yazmaz
   if (d && d.error && !ag && !d._http && !/^(Bağlantı yok|Yanıt okunamadı)/.test(String(d.error))) st.idem = mhIdem();
   if (hsSt !== st) return; if (d.pin === "wrong") pinCache = null; st.busy = false;
-  if (d.error) { st.hataI = Number.isInteger(d.parca) ? d.parca : null; toast(hsKisa(d.error) + (d.kart && !String(d.error).includes(d.kart) ? " · " + d.kart : ""), true); if (d.yenile) { st.d = null; st.onO = new Set(); st.onD = new Set(); $("hsBody").innerHTML = `<div class="s" style="padding:18px 0">⏳ Yenileniyor…</div>`; await hsYukle(); if (hsSt === st && st.d && Array.isArray(st.d.oto) && st.d.oto.length) toast("Liste yenilendi — kendiliğinden eşleşme seçimleri sıfırlandı"); } else hsCiz(); return; }
+  if (d.error) { st.hataI = Number.isInteger(d.parca) ? d.parca : null; toast(hsKisa(d.error) + (d.kart && !String(d.error).includes(d.kart) ? " · " + d.kart : ""), true); if (d.yenile) { st.d = null; st.onO = new Set(); st.onD = new Set(); $("hsBody").innerHTML = `<div class="s" style="padding:18px 0">⏳ Yenileniyor…</div>`; await hsYukle(); if (hsSt === st && st.d && Array.isArray(st.d.oto) && st.d.oto.length) toast("Liste yenilendi — kendiliğinden eşleşme seçimleri sıfırlandı"); } else if (/seçilen kart/.test(String(d.error))) await hsKartTazele(st); else hsCiz(); return; }
   // TEK mesaj (W29d): sunucunun özeti + dekont varsa nereden ekleneceği (📎 şeridi sohbet LİSTESİNİN üstünde; sohbet açıkken görünmez)
   const dk = d.report && d.report.dekont, ok0 = (typeof d.ok === "string" ? d.ok : "✅ Hesaplaşma kaydedildi").replace(/ · 📎 [^·]*$/, "");
   const pn = ((d.report && d.report.hesap && d.report.hesap.parcalar) || []).length;
@@ -3416,6 +3427,10 @@ async function hsGo() { const st = hsSt; if (!st || st.busy || !st.d) return; co
   if (dk) { clearTimeout(toast.h); toast.h = setTimeout(() => { $("toast").style.display = "none"; }, 6000); } // uzun özet okunabilsin
   idStaleAll(); if (cur) { loadChat(); idRefresh(cur); } loadDm();
   if (dk) dkOzetYenile(); }
+/** 💳 seçilen kart reddedildi (pasife alınmış / bağı değişmiş olabilir): yalnız kart listesi (cards + pkartlar) yeniden okunur, artık listede olmayan seçim düşer */
+async function hsKartTazele(st) { let d = null; try { d = await api("hesaplasma_onizle", { conv: st.c, txs: [...new Set(st.L.flatMap((x) => x.txs))].slice(0, 80) }); } catch (e) {}
+  if (hsSt !== st || !st.d) return; const y = d && d.report && d.report.hesap; if (y) { st.d.cards = y.cards || st.d.cards; st.d.pkartlar = y.pkartlar || []; }
+  for (const P of [st, ...st.ek]) if (P.pcard && !hsPk(P.person, P.bank).some((k) => Number(k.pcard) === Number(P.pcard))) P.pcard = null; hsCiz(); }
 /** hata tostu kısa (390 px'te 2–3 satır): " — hiçbir şey kaydedilmedi…" kuyruğu tek kelimeye iner, parantez içi açıklama düşer */
 const hsKisa = (e) => { const t = String(e || ""), ana = t.split(" — ")[0].replace(/ \((başka biri|şu an açık)[^)]*\)/g, "").trim(); return /hiçbir şey kaydedilmedi/.test(t) && !/hiçbir şey kaydedilmedi/.test(ana) ? `${ana} — kaydedilmedi` : ana; }; // 📎 dekont isteği kartlı ödemeyle aynı kuralla açıldı
 async function hsGeri(id) { const st = hsSt; if (!st || st.busy) return; if (!(me && me.yon)) { toast("Hesaplaşmayı yalnız yönetici geri alabilir", true); return; }
@@ -9044,11 +9059,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.232"></script>
-<script src="durum.js?v=2.1.232"></script>
-<script src="odaemoji.js?v=2.1.232"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.232"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.232"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.232"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.233"></script>
+<script src="durum.js?v=2.1.233"></script>
+<script src="odaemoji.js?v=2.1.233"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.233"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.233"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.233"></script><!-- </sugo-veri> -->
 </body>
 </html>
