@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.251">
+<meta name="build" content="2.1.252">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.251">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.251">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.251">
+<link rel="manifest" href="manifest.json?v=2.1.252">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.252">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.252">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1120,7 +1120,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.251" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.252" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1129,7 +1129,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.251" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.252" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1193,7 +1193,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.251"></script>
+<script src="emoji.js?v=2.1.252"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -9245,14 +9245,37 @@ function coinAmt(c, typing) { if (!cn) return; cn.coins = c || 0; cn.cift = null
     if (d.error || !k) { $("cnInfo").innerHTML = `❌ ${esc(d.error || "kontrol edilemedi")}`; return; } cn.chk = k;
     const azn = k.azn != null ? Number(k.azn) : c / 1000; cn.azn = azn; const ok = k.ok && (!k.max || c <= k.max) && (!k.daily || (k.today || 0) + c <= k.daily);
     $("cnInfo").innerHTML = `👤 <b>${esc((k.user && k.user.name) || "")}</b> · UID ${esc(cn.uid)}<br><span class="gc"></span> <b>${c.toLocaleString("tr-TR")} coin</b> = <b>${azn.toLocaleString("tr-TR")} ₼</b>` +
-      (k.ok ? "" : `<br>❌ Panel izin vermiyor: ${esc(k.prompt || "")}`) + (k.max && c > k.max ? `<br>❌ Tek seferde en fazla ${Number(k.max).toLocaleString("tr-TR")}` : "") +
+      (k.ok ? "" : `<br>❌ Panel izin vermiyor: ${esc(k.prompt || "")}`) + (k.max && c > k.max ? `<br>❌ Tek seferde en fazla ${Number(k.max).toLocaleString("tr-TR")}<br>${coinParcaMetni(c, Number(k.max))} <button type="button" class="cnparca" id="cnParca" style="min-height:44px;margin-top:6px;width:100%" onclick="coinAmt(${Number(k.max)})">İlk parça: ${Number(k.max).toLocaleString("tr-TR")} yaz</button>` : "") +
       (k.daily && (k.today || 0) + c > k.daily ? `<br>❌ 24 saatlik sınır aşılıyor` : "") + (k.limit && k.limit.error ? `<br>⛔ <b>${esc(k.limit.error)}</b>` : "");
     const lk = k.lock && Number(k.lock.left) > 0 ? k.lock : null; cn.lock = lk ? { ...lk, until: Date.now() + Number(lk.left) } : null; // 🔒 10 dk coin / 2 dk sohbet kilidi (sunucu söyler)
     const pl = $("cnLock"); if (pl) { pl.hidden = !lk; if (lk) pl.textContent = (lk.msg || "🔒 " + lk.by + " bu kişiyle ilgileniyor") + (canForce() ? " · 👑 onaylarsanız yine de gönderilir" : ""); } // başlığın üstüne biner: pencere boyu değişmez (kayma yok)
     $("cnGo").disabled = !ok || !!(k.limit && k.limit.error) || (!!lk && !canForce());
+    if (ok && Number(k.hiz_sn) > 0) coinHizGeriSay(c, Number(k.hiz_sn)); /* ⏱️ 03.12 Sugo aynı kişiye ~40 sn'de bir: süre dolana dek Gönder kapalı + geri sayım, sonra yeniden kontrol */
     if (ok && canForce() && !(k.limit && k.limit.error)) { // 👑 kuru deneme: mükerrer görünüyorsa sarı not (gönder KİLİTLENMEZ; kartlar Gönder'e basılınca çıkar)
       const dr = await api("coin_send", { uid: cn && cn.uid, coins: c, dry: true }); if (!cn || cn.coins !== c || !$("cnInfo")) return; const ci = dr && dr.cift_onay, sp = $("cnCiftN");
       if (ci && sp) { cn.cift = { uid: String(cn.uid), coins: c }; /* 🟡 bu alıcı + miktar için çift onay ZATEN gösterildi: Gönder'de ilk kart atlanır */ sp.style.visibility = "visible"; sp.textContent = "🟡 Aynı gönderim az önce yapıldı; gönderirken iki kez onay istenecek."; } } }, 400); }
+/** 03.12 (kullanıcı: "5 milyona kadar tek seferde gönderilsin"; coin_send_max ayardan): Sugo'nun 500 binden büyük TEK işlemi kabul edip etmediği bilinmiyor
+ *  (bugüne dek en büyük başarılı 500.000). Reddederse Sugo'nun cevabı aynen + "500.000 × N, aralarında 40 sn" önerisi; ret metni sunucuda coin_sends.prompt'ta saklanır. */
+const SUGO_TEK_BILINEN = 500000;
+function coinBuyukRetModal(err, c) { const m = SUGO_TEK_BILINEN;
+  openModal(`<div style="padding:16px" id="cnBuyukRet"><b>❌ Sugo bu tutarı tek işlemde kabul etmedi</b><p>Coin <b>GÖNDERİLMEDİ</b> (kesin).</p><p class="s">Sugo'nun cevabı: «${esc(err.replace(/^Panel reddetti:\s*/, "").replace(/\s*\(coin gitmedi, kesin\)$/, ""))}»</p>
+    <p>${coinParcaMetni(c, m)}</p><button class="go" style="width:100%;min-height:48px;margin-bottom:8px" id="cnBuyukParca">İlk parça: ${nf(m)} yaz</button><button style="width:100%;min-height:48px" onclick="closeModal()">Kapat</button></div>`);
+  const cn0 = cn; $("cnBuyukParca").onclick = () => { closeModal(); if (cn0 && String(cur) === String(cn0.uid)) { coinOpen(); setTimeout(() => { if ($("cnIn") && cn && String(cn.uid) === String(cn0.uid)) coinAmt(m); }, 250); } else toast("Sohbet değişti; coin penceresini o kişiden yeniden açın", true); }; } /* yalnız aynı kişinin sohbetinde: yanlış kişiye coin yolu yok */
+/** ⏱️ 03.12: 500.000 üstü tutar tek Sugo işlemiyle gitmez → kaç parça, aralarında 40 sn (aynı kişiye Sugo hız sınırı) */
+function coinParcaMetni(c, max) { const n = Math.floor(c / max), k = c - n * max; /* Ö2: 3 dk aynı tutar kuralı (sunucu + veritabanı) aynen: sahip çift onayla ~40 sn'de, ötekiler 3 dk'da bir */
+  return `📦 ${n + (k ? 1 : 0)} parçada gönderin: <b>${nf(max)} × ${n}${k ? " + " + nf(k) : ""}</b>, ` + (canForce() ? "aralarında ~40 sn (aynı tutarda çift onay istenir)" : "aynı tutarlar arasında 3 dk (mükerrer gönderim koruması)"); }
+/** Gönder düğmesinde geri sayım: aynı kişiye son başarılı gönderimden 40 sn geçmeden düğme kapalı (sunucu da reddeder); süre dolunca miktar yeniden kontrol edilir */
+function coinHizGeriSay(c, sn) { const cn0 = cn, end = Date.now() + sn * 1000, b = $("cnGo"); if (!b) return; b.disabled = true; const i = $("cnInfo");
+  if (i) i.insertAdjacentHTML("beforeend", `<br><span id="cnHiz">⏱️ Sugo aynı kişiye ~40 sn'de bir izin veriyor: <b id="cnHizS">${sn}</b> sn</span>`);
+  const iv = setInterval(() => { const e = $("cnHizS"); if (cn !== cn0 || !cn || cn.coins !== c || !e) { clearInterval(iv); return; } const k = Math.max(0, Math.ceil((end - Date.now()) / 1000)); e.textContent = k; if (k <= 0) { clearInterval(iv); coinAmt(c); } }, 500); }
+/** Hız reddi kartı: geri sayım; oto → süre dolunca true (Vazgeç / pencere kapandı / başka alıcı → false); oto değilse yalnız bilgi + Tamam */
+function coinHizBekle(d, c, uid, name, oto) { const end = Date.now() + Number(d.tekrar_sn) * 1000, kalan = () => Math.max(0, Math.ceil((end - Date.now()) / 1000));
+  openModal(`<div style="padding:16px" id="cnHizK"><b>⏱️ Sugo: çok sık gönderim</b><p>Coin <b>GÖNDERİLMEDİ</b> (kesin). Sugo aynı kişiye ~40 sn'de bir gönderime izin veriyor.</p><p>👤 ${esc(name)} · UID ${esc(uid)} · <b>${nf(c)} coin</b></p>
+    <p id="cnHizM">${oto ? `<b id="cnHizL">${kalan()}</b> sn sonra <b>bir kez kendiliğinden</b> yeniden gönderilecek (aynı kişi, aynı miktar).` : `<b id="cnHizL">${kalan()}</b> sn sonra yeniden basabilirsiniz.`}</p>
+    <button style="width:100%;min-height:48px" id="cnHizV" onclick="closeModal()">${oto ? "Vazgeç (gönderme)" : "Tamam"}</button></div>`);
+  return new Promise((res) => { let doldu = 0; const iv = setInterval(() => { const e = $("cnHizL"); if (!$("cnHizK") || !cn || String(cn.uid) !== uid || cn.coins !== c || String(cur) !== uid) { clearInterval(iv); if (oto && $("cnHizK")) closeModal(); res(false); return; } /* Ö1: sohbetten çıkıldı (iPhone geri kaydırma) → iptal */
+    if (doldu) return; const k = kalan(); if (e) e.textContent = k;
+    if (k <= 0) { if (!oto) { doldu = 1; $("cnHizM").textContent = "Süre doldu, Tamam'a basın: coin penceresi aynı tutarla açılır."; return; } clearInterval(iv); res(true); } }, 250); }); }
 // 🔒 Coin kilidi penceresi: kim, ne zaman, kalan süre canlı geri sayılır (ajans sahibine "yine de gönder")
 function coinLockModal(d, retry) { const l = d.lock, end = Date.now() + (Number(l.left) || 0), left = () => leftTxt(Math.max(0, end - Date.now()));
   openModal(`<div style="padding:16px"><b>🔒 Kilitli</b><p id="cnLockMsg">${esc(d.error)}</p><p>Kalan süre: <b id="cnLeft">${left()}</b></p>${canForce() ? `<button class="go" style="width:100%;margin-bottom:8px" id="cnForce">👑 Yine de gönder</button>` : `<p class="s">Süre dolunca tekrar deneyin.</p>`}<button style="width:100%" onclick="closeModal()">Tamam</button></div>`);
@@ -9265,7 +9288,7 @@ const coinCiftSor = (co) => { const ag = !!co.agir, on = Array.isArray(co.onayla
   return onayKart({ cift: true, baslik: co.baslik || "Aynı gönderim yakın zamanda yapılmış", metin: (co.yenilendi ? co.yenilendi + "\n\n" : "") + (co.metin || "") + (on[0] ? "\n\n" + on[0] : ""),
     ayrinti: "Coin henüz GÖNDERİLMEDİ. İki onayı da verirseniz bu gönderim yapılır ve geri alınamaz; vazgeçerseniz hiçbir şey gitmez.", onay: "Evet, devam", tehlike: ag,
     ikinci: { baslik: "Son onay", metin: on[1] || "Gönderim gerçekten yapılsın mı?", ayrinti: ag ? "Önceki gönderimin sonucu belirsizdi: aynı coin iki kez gidebilir." : undefined, onay: "Evet, GÖNDER", tehlike: ag } }); };
-async function coinSend(again, force) { if (!cn || !cn.chk) return; const html0 = $("modalBox").innerHTML, c = cn.coins, name = (cn.chk.user && cn.chk.user.name) || "UID " + cn.uid;
+async function coinSend(again, force) { if (!cn || !cn.chk) return; const html0 = $("modalBox").innerHTML, c = cn.coins, uid0 = String(cn.uid), name = (cn.chk.user && cn.chk.user.name) || "UID " + cn.uid;
   const lk = cn.lock && cn.lock.until > Date.now() ? cn.lock : null;
   if (lk && !force) { if (!canForce()) { toast(lk.msg || "🔒 Kilitli", true); return; } // 🔒 başkası bu kişiye az önce gönderdi / sohbeti yürütüyor
     if (!(await onayKart({baslik:"Başka biri ilgileniyor",metin:`${lk.kind === "coin" ? `${lk.by} bu kişiye az önce ${nf(lk.coins || 0)} coin gönderdi` : `${lk.by} bu müşteriyle ilgileniyor`}, yine de göndermek istiyor musun?`,ayrinti:"Yine de gönderirseniz çift gönderim olabilir; gönderilen coin geri alınamaz.",onay:"Evet, yine de devam"}))) return; force = true; }
@@ -9276,12 +9299,20 @@ async function coinSend(again, force) { if (!cn || !cn.chk) return; const html0 
   const pin = await askPin("Coin göndermek için işlem PIN'iniz", false, ozet); if (!pin) return;
   openModal(`<div style="text-align:center;padding:20px">⏳ Gönderiliyor…<div class="s" style="margin-top:6px">Kesinleşmesi bekleniyor (en fazla 10 sn)</div></div>`);
   const gonder = (gecis) => api("coin_send", { uid: cn.uid, coins: c, azn: cn.azn ?? c / 1000, pin, ...(force ? { force: true } : {}), ...(gecis ? { gecis } : {}) });
-  let d = await gonder(); if (d.pin === "wrong") pinCache = null;
+  let d = await gonder(), sonGecis = null; if (d.pin === "wrong") pinCache = null;
   for (let tur = 0; d.error && d.cift_onay && tur < 2; tur++) { // aynı dokunuşta en çok 2 çift onay turu (durum değişti / süre doldu → kart yeniden); sonra hata metni
     const co = d.cift_onay; if (!(await coinCiftSor(co))) { if (/id="cnIn"/.test(html0)) { openModal(html0); coinAmt(c); } else closeModal(); toast("Vazgeçildi, coin gönderilmedi"); return; }
     if (co.bitis && Date.now() > Number(co.bitis)) { toast("⏳ Onayın süresi doldu; gönderim yeniden denenecek (yeni uyarı gelebilir)", true); d = await gonder(); }
-    else d = await gonder(co.gecis);
+    else { sonGecis = co.gecis; d = await gonder(co.gecis); }
     if (d.pin === "wrong") pinCache = null; }
+  // ⏱️ 03.12 Sugo hız reddi (kesin, coin gitmedi): geri sayım kartı → süre dolunca AYNI istek (aynı alıcı, aynı tutar, aynı PIN, aynı çift onay geçişi) BİR kez kendiliğinden.
+  // Yalnız sunucu "sugo_hiz" ve kendiliğinden !== false dediyse (Sugo'ya gidilmeden verilen ret: kayıt / geçiş tüketilmedi). Belirsiz / zaman aşımı / başka ret → asla.
+  if (d.error && d.kod === "sugo_hiz" && Number(d.tekrar_sn) > 0) { const cn0 = cn, oto = d.kendiliginden !== false;
+    const devam = await coinHizBekle(d, c, String(cn0.uid), name, oto);
+    if (!oto) { if (cn === cn0 && String(cur) === uid0 && /id="cnIn"/.test(html0)) { openModal(html0); coinAmt(c); } return; } /* (d) Tamam → coin penceresi tutar dolu (yine Gönder'e basılır) */ if (!devam || cn !== cn0) { if (cn === cn0 && /id="cnIn"/.test(html0)) { openModal(html0); coinAmt(c); } toast("Vazgeçildi, coin gönderilmedi"); return; }
+    openModal(`<div style="text-align:center;padding:20px">⏳ Yeniden gönderiliyor…<div class="s" style="margin-top:6px">Kesinleşmesi bekleniyor (en fazla 10 sn)</div></div>`);
+    d = await gonder(sonGecis); if (d.pin === "wrong") pinCache = null;
+    if (d.error && d.kod === "sugo_hiz") d = { ...d, kod: "", error: d.error + " · Kendiliğinden yeniden gönderim bir kez denendi; yeniden basın." }; }
   if (d.error && d.lock && !force) { const cn0 = cn; coinLockModal(d, () => { cn = cn0; cn.lock = null; coinSend(again, true); }); return; } // 🔒 pencere açıkken başkası gönderdi
   if (d.error) {
     if (d.cift_onay) { closeModal(); toast("❌ " + d.error, true); return; } // çift onay turları bitti: coin gitmedi, hata metni
@@ -9289,10 +9320,12 @@ async function coinSend(again, force) { if (!cn || !cn.chk) return; const html0 
     if (d.wait_sec) { const end = Date.now() + d.wait_sec * 1000; const left = () => { const s = Math.max(0, Math.ceil((end - Date.now()) / 1000)), m = Math.floor(s / 60); return m ? `${m} dakika ${s % 60} saniye` : `${s} saniye`; };
       openModal(`<div style="padding:16px"><b>⏳ Mükerrer gönderim koruması</b><p>${esc(d.error.replace(/ Mükerrer.*$/, ""))}</p><p>Aynı kişiye aynı miktar için kalan süre: <b id="cnLeft">${left()}</b></p><p class="s" style="color:#fbbf24">⚠️ Gönderim çok acilse Selçuk Bey ile iletişime geçin.</p><button onclick="closeModal()">Tamam</button></div>`);
       const iv = setInterval(() => { const el = $("cnLeft"); if (!el) { clearInterval(iv); return; } el.textContent = left(); if (Date.now() >= end) { clearInterval(iv); el.textContent = "süre doldu, tekrar gönderebilirsiniz"; } }, 1000); return; }
-    if (/Askıda|askıda|sonucu belirsiz|sonuçlanmadı|uzun süredir/.test(d.error)) { coinAskidaModal(d.error); return; } // 🪙 W55: önceki gönderim askıda → satırdaki Gitti / Gitmedi düğmelerine yönlendir
+    if (/Askıda|askıda|sonucu belirsiz|sonuçlanmadı|uzun süredir/.test(d.error)) { coinAskidaModal(d.error); return; }
+    if (c > SUGO_TEK_BILINEN && d.kod !== "sugo_hiz" && /^Panel reddetti:/.test(d.error) && !/frequent|balance|bakiye|insufficient|yetersiz|not enough/i.test(d.error)) { coinBuyukRetModal(d.error, c); return; } /* 03.12: Sugo 500 binden büyük tek işlemi reddettiyse (bilinmiyor): cevabı aynen + parça önerisi */ // 🪙 W55: önceki gönderim askıda → satırdaki Gitti / Gitmedi düğmelerine yönlendir
     closeModal(); toast("❌ " + d.error, true); return; }
   closeModal(); if (cn && cn.uid === cur) { chX.sent = { at: new Date().toISOString(), coins: c, by: (me && me.name) || "" }; renderChat(); } // ⚡ öneriler hemen kaybolur
-  if (d.certain) { coinIyimser(cn, c, name, d.report && d.report.order_id); toast("✅ " + (d.ok || "Gönderildi") + (d.cift_onay_gecti ? " · çift onayla gönderildi" : "")); send(`✅ ${c.toLocaleString("tr-TR")} coin göndərildi. Təşəkkür edirik! 🙏`, force ? { force: true } : { lockOk: true }); } // teşekkür sadece kesin gönderimde
+  if (d.certain) { coinIyimser(cn, c, name, d.report && d.report.order_id); toast("✅ " + (d.ok || "Gönderildi") + (d.cift_onay_gecti ? " · çift onayla gönderildi" : ""));
+    if (String(cur) === uid0) send(`✅ ${c.toLocaleString("tr-TR")} coin göndərildi. Təşəkkür edirik! 🙏`, force ? { force: true } : { lockOk: true }); else toast("✅ Coin gitti; sohbet değiştiği için teşekkür mesajı gönderilmedi", true); } /* 03.12 denetim Ö1: teşekkür yalnız coinin gittiği kişinin sohbetine (sonuç gelmeden sohbet değiştiyse başka kişiye yazılmaz) */ // teşekkür sadece kesin gönderimde
   else toast("⚠️ Gönderim kesinleşmedi, teşekkür mesajı gönderilmedi", true);
   cn = null; }
 
@@ -9861,11 +9894,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.251"></script>
-<script src="durum.js?v=2.1.251"></script>
-<script src="odaemoji.js?v=2.1.251"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.251"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.251"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.251"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.252"></script>
+<script src="durum.js?v=2.1.252"></script>
+<script src="odaemoji.js?v=2.1.252"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.252"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.252"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.252"></script><!-- </sugo-veri> -->
 </body>
 </html>
