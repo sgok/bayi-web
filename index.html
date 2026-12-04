@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.267">
+<meta name="build" content="2.1.268">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.267">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.267">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.267">
+<link rel="manifest" href="manifest.json?v=2.1.268">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.268">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.268">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1129,7 +1129,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.267" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.268" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1138,7 +1138,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.267" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.268" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1202,7 +1202,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.267"></script>
+<script src="emoji.js?v=2.1.268"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -2900,9 +2900,13 @@ function sortInbox() { const pg = (x) => (pinRank(x) < 999 ? 0 : 1), un = (x) =>
   inbox.sort((a, b) => taslakSiraKarsilastir(a, b, pg, un, eat, taslakOf)); } // 📌 sabitlenenler grubu üstte; her grupta önce okunmamışlar, sonra ✏️ taslaklar, sonra son mesaj saatine göre (en yeni üstte)
 async function convPin(id, on) { const d = await api("conv_pin", { conv: String(id), on }); if (d.error) { toast("❌ " + d.error, true); return; }
   setCpins(d.report || { cpins: [] }); sortInbox(); renderInbox(); toast(d.ok || "Tamam"); }
+// 🔁 (04.12) "live" kaybolursa (bayi bağlantısının sinyal soketi o an kapalı): liste açık sohbette ekrandakinden yeni mesaj gösteriyorsa sohbet hemen çekilir (satırın her yeni zamanı için bir kez)
+var lsdSon = {};
+function listeSohbetDenet() { if (!cur || !$("chat").classList.contains("on")) return; const c = String(cur), x = inbox.find((i) => String(i.id) === c); if (!x || x.rx) return; const at = Number(x.at) || 0; if (!at || lsdSon[c] === at) return;
+  const son = Math.max(0, ...hist.map((m) => Date.parse(m.at) || 0)); if (at > son + 1500 && !liveFresh(c)) { lsdSon[c] = at; schedChat(); } }
 let inboxV = null, inboxVAt = 0; // 📉 liste özeti: değişmediyse sunucu listeyi yeniden göndermez ({ same }); dakikada bir yine tam liste (yerel durum sapmasın)
 async function loadInbox() { const q = Object.keys(vipm).length ? { vipsVer } : {}; if (inboxV && Date.now() - inboxVAt < 60_000) q.v = inboxV;
-  const d = await api("bayi_inbox_get", q); if (d && d.goz) gozAl(d.goz); if (d.report && d.report.same) { openRead(); return; } if (d.report && d.report.v) { inboxV = d.report.v; inboxVAt = Date.now(); } else inboxV = null; try { const s = d.report && d.report.link && d.report.link.status; if (s) { STAT.link = s.state === "open" ? "bağlı" : String(s.state || "–"); statLine(); if (window.odaModeSet) odaModeSet(s.state === "open" && s.roomMode ? s.roomMode : { mode: "audio", live: false }); } } catch (e) {} if (d.error) { toast(d.error, true); return; }
+  const d = await api("bayi_inbox_get", q); if (d && d.report) inboxOkAt = Date.now(); if (d && d.goz) gozAl(d.goz); if (d.report && d.report.same) { openRead(); listeSohbetDenet(); return; } if (d.report && d.report.v) { inboxV = d.report.v; inboxVAt = Date.now(); } else inboxV = null; try { const s = d.report && d.report.link && d.report.link.status; if (s) { STAT.link = s.state === "open" ? "bağlı" : String(s.state || "–"); statLine(); if (window.odaModeSet) odaModeSet(s.state === "open" && s.roomMode ? s.roomMode : { mode: "audio", live: false }); } } catch (e) {} if (d.error) { toast(d.error, true); return; }
   if (d.report && !!d.report.seenMine !== seenMine) { seenMine = !!d.report.seenMine; try { localStorage.setItem("bw_seenMine", seenMine ? "1" : "0"); } catch (e) {} } // 👁️ sunucu kişiye özel okunmamış veriyor
   const its = (d.report && d.report.inbox && d.report.inbox.items) || []; try { apInboxIzle(its); } catch (e) {}
   sysRows = noSys() ? [] : mergeRows(its.filter((x) => isSys(x.id)), sysRows); try { localStorage.setItem("bw_sysrows", JSON.stringify(sysRows)); } catch (e) {} // 📢 sistem sohbetleri: listede tek SUGO TEAM satırında
@@ -2910,7 +2914,7 @@ async function loadInbox() { const q = Object.keys(vipm).length ? { vipsVer } : 
   openRead(); // açık sohbete yeni mesaj geldiyse (sunucu listesi okunmamış diyor) okundu yap
   if (d.report && d.report.vips) { vipm = d.report.vips; vipsVer = d.report.vipsVer ?? null; try { localStorage.setItem("bw_vipm", JSON.stringify(vipm)); localStorage.setItem("bw_vipm_ver", JSON.stringify(vipsVer)); } catch (e) {} if (cur) chVip(); } // yalnız vipsVer geldiyse (değişmedi) önbellektekiler kalır // 👑 SVIP çerçevesi
   setCpins(d.report); if (d.report) { if (d.report.alias) setAliases(d.report.alias); setCtags(d.report.ctags); setCmutes(d.report.cmutes); if (d.report.assign) assigns = d.report.assign; if (d.report.rem) rems = d.report.rem; setTagx(d.report); }
-  sortInbox(); checkNew(inbox); renderInbox(); chOnUpd();
+  sortInbox(); checkNew(inbox); renderInbox(); chOnUpd(); listeSohbetDenet();
   try { localStorage.setItem("bw_inbox", JSON.stringify(inbox.slice(0, 120))); } catch (e) {} } // sonraki açılış anında
 const SYS = [["30000", "SUGO TEAM", "📢", ""], ["30003", "Sistem Asistanı", "⚙️", "#6366f1"], ["30005", "Ajans Asistanı", "🏢", ""], ["30006", "Yayıncı Asistanı", "🎙", ""], ["30004", "Etkinlik Asistanı", "🎉", "#10b981"], ["30001", "Oyun Asistanı", "🎮", "#8b5cf6"], ["30007", "SVIP Asistanı", "👑", "#eab308"]];
 const isSys = (id) => /^300\d\d$/.test(String(id));
@@ -3182,7 +3186,7 @@ async function loadChat1(c, scroll) { const gen = ++LC.gen, sys = isSys(c);
   if (!sys) { const lsOb = (v) => { obInHist = v; try { localStorage.setItem("bw_hist_ob", v ? "1" : "0"); } catch (e) {} };
     if (hob) { o = { outbox: hob }; if (!obInHist) lsOb(true); } // ayrı outbox isteği gerekmez
     else if (!o) { if (h && h.report) lsOb(false); o = await api("outbox", { conv: c }); } } // sunucu (henüz) vermiyor: eski yol
-  if (c !== cur || gen < LC.applied) return; LC.applied = gen; if (h && h.report) pollAt = Date.now();
+  if (c !== cur || gen < LC.applied) return; LC.applied = gen; if (h && h.report) { pollAt = Date.now(); chatOkAt = Date.now(); }
   if (!sys && h && h.report && "lock" in h) clockSet(c, h.lock);
   if (!sys && h && h.report && "goz1" in h) gozBir(c, h.goz1); // 👁 HZ1: açık sohbetin özeti / risk / bekleme (yedekte alan gelmez) // 🔒 sunucu: bu sohbetin kilidi (yoksa null → açılır)
   if (h && h.report) { const before = hist.length ? hist[hist.length - 1].id : null; const latest = h.report.chat || [];
@@ -8630,7 +8634,7 @@ function shSablonHtml() { const d = shS.d, L = ((d && d.sablonlar) || []).filter
 // devir / bitiş nedeni: sunucu kodu (sohbet_gonder.ts devret · sohbet_secici.ts karar) → sade Türkçe; bilinmeyen kod olduğu gibi
 const SH_NEDEN = { gecikme: "10 dk içinde cevap seçilemedi", cinsiyet: "erkek değil (profil)", kucuk: "18 yaş altı şüphesi", profil_yok: "profil bilinmiyor", secim_hata: "seçim kaydı açılamadı",
   uygun_yok: "uygun cümle yok", gonderim_red: "gönderim reddedildi", gonderim_hata: "gönderim hata verdi", ilk_hata: "ilk mesaj gitmedi", okul_sozu: "okuldan / dersten söz etti", bot_sorusu: "bot mu diye sordu", bot: "bot mu diye sordu",
-  uzun_sohbet: "sohbet uzadı (makine sınırı)", secim_eskidi: "seçilen cümle eskidi", model_bozuk: "seçici cevabı anlaşılmadı", model_bitir: "seçici sohbeti bitirdi", kriz: "kriz ifadesi", medya: "resim / ses gönderdi", yazma_dedi: "yazma dedi" };
+  uzun_sohbet: "sohbet uzadı (makine sınırı)", secim_eskidi: "seçilen cümle eskidi", model_bozuk: "seçici cevabı anlaşılmadı", model_bitir: "seçici sohbeti bitirdi", kriz: "kriz ifadesi", medya: "resim / ses gönderdi", yazma_dedi: "yazma dedi", bulusma: "buluşma / görüşme istedi" };
 const shNeden = (n) => { const k = String(n || ""); return SH_NEDEN[k] || k; };
 const shBek = (k) => !!k.son_gelen_at && (!k.son_giden_at || Date.parse(k.son_gelen_at) > Date.parse(k.son_giden_at)); // son söz karşıda: cevap bekliyor
 function shKisiSatir(k, neden) { const son = [k.son_gelen_at, k.son_giden_at, k.devir_at].filter(Boolean).sort().pop(), ad = k.ad || "UID " + k.uid;
@@ -8672,6 +8676,7 @@ function shKonHtml() { const k = shS.kon; if (!k) return ""; const bul = (L) => 
   const SD = { sirada: "⏳ sırada", bekliyor: "📤 gönderiliyor", gonderildi: "✓ gitti", hata: "⚠️ gitmedi / belirsiz — konuşmaya bakın" };
   const bekH = bek.map((g) => `<div class="m me shelle${g.durum === "hata" ? " hata" : ""}" data-elle="${esc(String(g.id))}"><div class="mk">✍️ elle${g.yazan ? " · " + esc(String(g.yazan)) : ""}</div>${emo(esc(String(g.metin || "")))}<div class="tm">${SD[g.durum] || esc(String(g.durum || ""))}${g.durum === "hata" && g.hata ? " · " + esc(String(g.hata)) : ""}</div></div>`).join("");
   const bal = (m) => { const t = String(m.t || ""); if (m.k === "system" || m.k === "unsupported") return `<div class="shsis">${t ? emo(esc(t)) : "Sugo kartı"} · ${esc(nkSaat(m.at))}</div>`; // Sugo'nun kendi kartı: cevap değil
+    const sk = !m.m && /^\[(Eşleşme|Çevrimiçi)\]/.exec(t); if (sk) return `<div class="shsis">🔔 Sugo bildirimi · ${emo(esc(t.slice(sk[0].length).trim()))} · ${esc(nkSaat(m.at))}</div>`; /* 04.12 (53): Sugo'nun eşleşme / çevrimiçi kartı karşı tarafın iletisi gibi kayıtlı (own=false, text); kişi yazmış gibi durmasın. Liste bilerek dar: [Dog] / [Görsel] gibi gerçek iletiler balon kalır */ // Sugo'nun kendi kartı: cevap değil
     return `<div class="m${m.m ? " me" : ""}">${m.m ? `<div class="mk">${mak(m, t)}</div>` : ""}${tur(m) || emo(esc(t))}<div class="tm">${esc(nkSaat(m.at))}</div></div>`; };
   return bas + (k.more ? `<button type="button" id="shKonDaha" style="width:100%;min-height:44px;margin-bottom:6px" onclick="shKonYukle(true)"${k.yuk ? " disabled" : ""}>${k.yuk ? "Yükleniyor…" : "↑ Daha eski mesajlar"}</button>` : "")
     + `<div class="shkon">${k.chat.length || bekH ? k.chat.map(bal).join("") + bekH : '<div class="s" style="padding:10px 2px">Bu kişiyle henüz mesaj yok.</div>'}</div>`; }
@@ -9736,14 +9741,15 @@ function ownRow(c, p) { const x = inbox.find((i) => String(i.id) === String(c));
   Object.assign(x, { at: Date.now(), own: true, rx: 0, p, u: "", rd: 0, loc: Date.now() }); sortInbox(); if ($("chat").classList.contains("on")) idleRun(renderInbox); else renderInbox(); } // sohbet açıkken gizli liste boşta çizilir (tuştan balona süre kısalır)
 // Sunucudaki liste birkaç saniye geride kalabilir: satırın yerelde daha yeni hâli (gönderdiğimiz / anlık gelen mesaj, okundu) varsa 2 dk boyunca korunur.
 // (Yoksa yenileme eski önizlemeyi yazıyor, satır "onun mesajı ↔ bizim mesajımız" arasında gidip geliyordu.)
-function mergeRows(items, base) { const prev = new Map((base || inbox).map((x) => [String(x.id), x])), now = Date.now();
-  return items.map((x) => { const o = prev.get(String(x.id)); if (!o) return x; let y = x;
+function mergeRows(items, base) { const prev = new Map((base || inbox).map((x) => [String(x.id), x])), now = Date.now(), ids = new Set(items.map((x) => String(x.id)));
+  const canli = base ? [] : [...prev.values()].filter((o) => o.yeni && !ids.has(String(o.id)) && now - (o.loc || 0) < 30_000); /* 📥 canlı eklenen yeni kişi: sunucu listesi yetişene dek kalır */
+  return canli.concat(items.map((x) => { const o = prev.get(String(x.id)); if (!o) return x; let y = x;
     if (o.loc && now - o.loc < 120_000 && (Number(o.at) || 0) > (Number(x.at) || 0)) y = { ...x, at: o.at, own: o.own, p: o.p, rd: o.rd, u: o.u, rx: o.rx, loc: o.loc };
     if (o.onAt && now - o.onAt < ON_CANLI_MS && "on" in o) y = { ...y, on: o.on, onAt: o.onAt }; // 🟢 Ç1: açık sohbetin canlı çevrimiçi bilgisi (liste 60–80 sn bayat olabilir)
     if (o.readAt && (Number(y.at) || 0) <= o.readAt && (Number(y.u) || Number(y.us))) y = { ...y, u: "", ...("us" in y ? { us: "" } : {}), readAt: o.readAt }; // sunucu önbelleği (10 sn) eski "1" derse kendi okuduğumuz ezilmez else if (o.readAt) y = { ...y, readAt: o.readAt };
     if (o.rdLoc && now - o.rdLoc < 120_000 && y.own && !y.rd && (Number(y.at) || 0) <= (Number(o.at) || 0)) y = { ...y, rd: 1, rdLoc: o.rdLoc }; // ✓✓ anlık "read" olayından (liste geride kalabilir)
     if (o.um) y = { ...y, um: o.um }; // 👁️ yerelde sayılan son mesaj (aynı mesaj iki kez sayılmasın)
-    return y; }); }
+    return y; })); }
 // Diğer ekranın (tablet / başka telefon) gönderdiği mesaj: Sugo onaylayana kadar soluk "gönderiliyor"
 let rpend = [];
 // 📡 Canlı mesaj durumu (yerel): canlı gelen/gönderilen mesajlar 2 dk tutulur ve sunucu listesiyle birleştirilir (veritabanına düşmeden yapılan yenileme onları silmesin)
@@ -9789,7 +9795,8 @@ function liveRow(pl, c, fresh) { const r = pl.row, x = inbox.find((i) => String(
     if (nw && !see && Number(u) > 0 && !document.hidden) liveDing(c, Number(r.at) || 0); // 🔔 27.11: kapalı sohbete gelen yeni mesaj bip'i canlı olaydan (eskiden yalnız yoklamadaki checkNew); arka planda değişiklik yok
     if (see && !r.own && (nw || Number(r.u))) readSoon(c, Number(r.at) || Date.now()); // ekranda açık sohbete gelen mesaj okundu sayılır (Sugo'ya da; yoksa 2 dk sonra liste yine "okunmadı" diyordu)
     sortInbox(); renderInbox(); }
-  else if (!x) schedInbox(); }
+  else if (!x) { if (r && !isSys(c) && !(typeof sohbetYasak === "function" && sohbetYasak(c))) { inbox.unshift({ id: c, n: alOf(c) || "UID " + c, av: "", at: r.at, own: r.own, p: r.p, u: r.u, rd: 0, loc: Date.now(), yeni: 1 }); sortInbox(); renderInbox(); } /* 📥 04.12: yeni kişi satırı yükteki veriyle hemen; ad / resim listeden */
+    schedInbox(); setTimeout(() => { if (inbox.some((i) => String(i.id) === c && i.yeni)) schedInbox(); }, 2500); } }
 // 👁️ Açık sohbet gerçekten ekranda mı (sayfa görünür + sohbet ekranı açık). Arka plandayken gelen mesaj okunmamış kalır, dönünce okundu olur.
 const chatSeen = (c) => cur === String(c) && !document.hidden && $("chat").classList.contains("on");
 const readT = {};
@@ -9850,7 +9857,7 @@ function connectRt(cfg) { cfg = cfg || rtConf(me) || rtCfg; if (!cfg) return; if
   ws.__beat = beat;
   ws.onopen = () => { if (rt !== ws) return; ws.send(JSON.stringify({ topic: "realtime:" + cfg.topic, event: "phx_join", payload: { config: { broadcast: { self: false }, presence: { key: "" } } }, ref: String(ref++) }));
     STAT.rtOn = true; statLine(); rtLast = Date.now(); rtTry = 0; beat(); hb = setInterval(beat, 25_000);
-    if (rtWasOn) { schedChat(); schedInbox(); } rtWasOn = true; }; // yeniden bağlandı: arada kaçanlar bir kez çekilir
+    if (rtWasOn) rtYenile(); rtWasOn = true; }; // yeniden bağlandı: arada kaçanlar bir kez çekilir
   ws.onmessage = (m) => { if (rt !== ws) return; rtLast = Date.now(); let d = {}; try { d = JSON.parse(m.data); } catch (e) {}
     if (d.event === "phx_reply" && d.topic === "phoenix" && hbAt[d.ref]) { STAT.rt = Math.round(performance.now() - hbAt[d.ref]); for (const k in hbAt) delete hbAt[k]; clearTimeout(wd); wd = 0; statLine(); return; }
     if (d.event !== "broadcast" || !d.payload) return; rtOlay(d.payload.event, d.payload.payload || {}); };
@@ -9908,7 +9915,7 @@ function rtYeniDur() { clearTimeout(rtSagT); rtSagT = 0; clearInterval(rtBurT); 
 const rtSac = (ms) => Math.round(ms * (0.75 + Math.random() * 0.5)); // artan aralığa ±%25: sunucu dönünce bütün telefonlar aynı anda gelmesin
 // Tam yenileme 20 sn'de en çok bir kez (bağlantı fırtınasında dashboard/bayi-web'e istek dalgası olmasın); arada geçiş olursa süre dolunca bir kez daha
 let rtYenAt = 0, rtYenT = 0, rtDonBek = 10_000; // rtDonBek: yedekteyken birincil sağlık yoklaması aralığı (10 sn; gidip gelmede 20 → 40 → 60 sn)
-function rtYenile() { if (rtYenT) return; const kalan = rtYenAt + 20_000 - Date.now();
+function rtYenile() { if (rtYenT) return; const kalan = Date.now() - (visAt || 0) < 10_000 ? 0 : rtYenAt + 5_000 - Date.now(); /* 04.12 (kullanıcı: "panel geç güncelleniyor"): 20 → 5 sn; öne gelişte bekleme yok */
   const yap = () => { rtYenT = 0; rtYenAt = Date.now(); rtYenileme++; schedChat(); schedInbox(); };
   if (kalan <= 0) yap(); else rtYenT = setTimeout(() => { if (tok) yap(); else rtYenT = 0; }, kalan); }
 // Çıkış / oturum kapandı (401): canlı kanal kapanır, yeni düzenin zamanlayıcıları (yoklama, yedek_burada, yeniden bağlanma) durur (iki biçimde de)
@@ -10176,17 +10183,22 @@ function pollAralik() { const ok = rtHealthy(), t = cur && ok ? 60_000 : 20_000;
 setInterval(() => { if (!tok || document.hidden || Date.now() - pollAt < pollAralik() - 500) return; pollAt = Date.now();
   if (cur) loadChat(); else if (curTab === "msg") { loadInbox(); loadDm(); } }, 5_000);
 setInterval(() => { if (tok && !document.hidden) loadTablet(); }, 60_000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && tok) { if (cur) { schedChat(); openRead(); } else schedInbox(); loadTablet(); rtWake(); } });
-addEventListener("pageshow", () => { if (tok) rtWake(); }); addEventListener("online", () => { if (tok) { rtWake(); if (cur) schedChat(); else schedInbox(); } });
+// 📲 (04.12, kullanıcı: "panel geç güncelleniyor bildirim önce geliyor") öne geliş / pageshow / online: açık sohbet + liste İKİSİ BİRDEN hemen; iPhone uyanınca ilk istek ağ hazır
+//   olmadan düşebiliyor → 2,5 sn sonra o turda başarılı çekim yoksa bir kez daha (yoklama aralığını beklemez). Kaçan canlı olaylar da böylece gelir.
+var visAt = 0, inboxOkAt = 0, chatOkAt = 0, visT = 0; /* var: açılışta (bu satırdan önce) loadInbox çağrılabilir */
+function visTazele(neden) { if (!tok) return; const t0 = visAt = Date.now(); if (cur) schedChat(); schedInbox(); if (cur) openRead(); rtWake();
+  clearTimeout(visT); visT = setTimeout(() => { if (!tok || document.hidden || visAt !== t0) return; if (inboxOkAt < t0) schedInbox(); if (cur && chatOkAt < t0) schedChat(); }, 2500); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && tok) { visTazele("gorunur"); loadTablet(); } });
+addEventListener("pageshow", (e) => { if (tok) { if (e.persisted) visTazele("pageshow"); else rtWake(); } }); addEventListener("online", () => { if (tok) visTazele("online"); });
 $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !/iPhone|iPad|Android/.test(navigator.userAgent)) { e.preventDefault(); send(); } });
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.267"></script>
-<script src="durum.js?v=2.1.267"></script>
-<script src="odaemoji.js?v=2.1.267"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.267"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.267"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.267"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.268"></script>
+<script src="durum.js?v=2.1.268"></script>
+<script src="odaemoji.js?v=2.1.268"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.268"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.268"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.268"></script><!-- </sugo-veri> -->
 </body>
 </html>
