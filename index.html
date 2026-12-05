@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.270">
+<meta name="build" content="2.1.271">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.270">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.270">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.270">
+<link rel="manifest" href="manifest.json?v=2.1.271">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.271">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.271">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -88,6 +88,10 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   header .sysb { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px 0 9px; border-radius: 16px; font-size: 13px; font-weight: 600;
     border: 1px solid var(--line); background: #ffffff10; color: inherit; flex: none; cursor: pointer; }
   header .sysb:active { transform: scale(.95); background: #ffffff1f; }
+  .cgk { cursor: pointer; } .cgl .cgs { position: relative; display: grid; grid-template-columns: minmax(64px, 1fr) minmax(80px, auto) minmax(58px, auto) minmax(64px, auto); gap: 8px; align-items: center; padding: 7px 2px; border-top: 1px solid #ffffff12; font-variant-numeric: tabular-nums; } /* 🪙 05.12 gün gün */
+  .cgl .cgs > span { position: relative; z-index: 1; } .cgl .cgc { text-align: right; font-weight: 600; } .cgl .cgn, .cgl .cga { text-align: right; opacity: .8; font-size: 13px; }
+  .cgl .cgs i { position: absolute; left: 0; bottom: 2px; height: 3px; border-radius: 2px; background: #f59e0b55; } .cgl .cgb .cgd { font-weight: 700; } .cgl .cg0 { opacity: .55; }
+  .cgl .cgt { border-top: 1px solid #ffffff30; font-weight: 700; } .cgl .cgt .cgn, .cgl .cgt .cga { opacity: 1; }
   header .sysb .dot { width: 9px; height: 9px; box-shadow: 0 0 0 3px #22c55e33; } /* 🌡️ (25.11) durağan: sonsuz box-shadow (sysp) her karede yeniden boyatıyordu (tablet %120 CPU, iPhone pil) */
   header .sysb .dot.bad { box-shadow: 0 0 0 3px #ff4d4f33; }
   
@@ -1129,7 +1133,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.270" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.271" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1138,7 +1142,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.270" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.271" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1202,7 +1206,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.270"></script>
+<script src="emoji.js?v=2.1.271"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -5208,11 +5212,22 @@ window.borcAc = function () { br.hata = "";
 window.borcSek = function (k) { if (br.donem === k || !BR_SEK.some((x) => x[0] === k)) return; br.donem = k; br.hata = ""; brCiz(); const D = br.d[k]; if (!D || Date.now() - D.at > 30_000) { br.yuk = ""; br.tk++; brYukle(k, false); } };
 window.borcDaha = function () { if (!br.yuk) brYukle(br.donem, true); };
 window.borcSatirAc = function (uid) { if (!/^\d{3,15}$/.test(String(uid))) return; closeModal(); pick(String(uid)); };
+/* 🪙 (05.12, kullanıcı: "coins sekmesinde gün bazlı coin satışını görebilmek istiyorum son 7 güne basınca") "Son 7 gün" kartına dokununca gün gün liste
+   (sunucu week_gun: aynı satırlar / tanım, Bakü günü; satışsız gün 0). Toplam satırı karttaki week'ten. Eski sunucuda (week_gun yok) kart eskisi gibi, dokunulmaz. */
+let cgAcik = false;
+const CG_GUN = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+function cgGunAd(g) { const d = new Date(g + "T00:00:00Z"); return `${CG_GUN[d.getUTCDay()]} ${g.slice(8, 10)}.${g.slice(5, 7)}`; }
+function cgKart(c) { const wk = c.week || {}, gl = Array.isArray(c.week_gun) && c.week_gun.length ? c.week_gun : null;
+  const kart = `<div class="card${gl ? " cgk" : ""}"${gl ? ` onclick="cgToggle()" role="button" aria-expanded="${cgAcik}"` : ""}><div class="k">🗓️ Son 7 gün${gl ? ` <span class="s">${cgAcik ? "▴ gizle" : "▾ gün gün"}</span>` : ""}</div><div class="v">${nf(wk.coins)}</div><div class="s">${wk.n || 0} satış · ${azn(wk.azn || 0)}</div></div>`;
+  if (!gl || !cgAcik) return kart;
+  const enCok = Math.max(1, ...gl.map((x) => Number(x.coins) || 0));
+  return kart + `<div class="card cgl" style="grid-column:1/-1"><div class="k">🗓️ Son 7 gün · gün gün <span class="s">(Bakü saati)</span></div>${gl.map((x, i) => `<div class="cgs${i === 0 ? " cgb" : ""}${!x.n ? " cg0" : ""}"><span class="cgd">${i === 0 ? "Bugün" : esc(cgGunAd(String(x.gun)))}</span><span class="cgc">${nf(x.coins || 0)}</span><span class="cgn">${x.n || 0} satış</span><span class="cga">${azn(x.azn || 0)}</span><i style="width:${Math.round(100 * (Number(x.coins) || 0) / enCok)}%"></i></div>`).join("")}<div class="cgs cgt"><span class="cgd">Toplam</span><span class="cgc">${nf(wk.coins || 0)}</span><span class="cgn">${wk.n || 0} satış</span><span class="cga">${azn(wk.azn || 0)}</span></div></div>`; }
+window.cgToggle = function () { cgAcik = !cgAcik; renderCoins(); };
 function renderCoins() { const c = coinData; if (!c) return; const td = c.today || {}, wk = c.week || {}, du = c.dm_unpaid || {}, db = c.debt || {}, low = c.stock != null && c.low_coin > 0 && c.stock < c.low_coin;
   if ($("hStock")) $("hStock").style.color = low && !ustSabit() ? "#f87171" : ""; // 🪙 "960K" açıkken düşük bakiye rengi de görünmez
   $("coinBody").innerHTML = `${low ? `<div class="card" style="border-color:#ef4444;background:rgba(239,68,68,.12)">🔻 <b>Coin bakiyesi düşük:</b> ${nf(c.stock)} · eşik ${nf(c.low_coin)}. Coin alın.</div>` : ""}<div class="grid"><div class="card" style="grid-column:1/-1;border-color:#f59e0b"><div class="k"><span class="gc"></span> Coin bakiyemiz (bayi paneli)</div><div class="v" style="font-size:28px;color:#fbbf24">${c.stock != null ? nf(c.stock) : "—"}</div><div class="s">${c.stock_at ? "son okuma " + rel(Date.parse(c.stock_at)) : ""}${c.stock != null ? " · ≈ " + azn(Math.round(c.stock / 1000 * 100) / 100) + " değerinde (1000 coin = 1 ₼)" : ""}</div>${c.recall && c.recall.pending_n > 0 ? `<div class="s rcsum">↩️ İade bekleyen: <b>${nf(c.recall.pending_coins)} coin</b> (${c.recall.pending_n} sipariş)</div>` : ""}</div>
       <div class="card"><div class="k">📅 Bugün gönderilen</div><div class="v">${nf(td.coins)}</div><div class="s">${td.n || 0} satış · ${azn(td.azn || 0)}</div></div>
-      <div class="card"><div class="k">🗓️ Son 7 gün</div><div class="v">${nf(wk.coins)}</div><div class="s">${wk.n || 0} satış · ${azn(wk.azn || 0)}</div></div>
+      ${cgKart(c)}
       <div class="card" onclick="tab('dm')" style="cursor:pointer"><div class="k">💎 Ödenmemiş elmas</div><div class="v">${azn(du.pay || 0)}</div><div class="s">${du.n || 0} bozum › Elmas</div></div>
       <div class="card" id="borcKart" role="button" tabindex="0" onclick="borcAc()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();borcAc()}" style="cursor:pointer"><div class="k">🧾 Bize açık borç</div><div class="v">${azn(db.azn || 0)}</div><div class="s">${db.n || 0} borç › Bugün · Dün · Tümü</div></div></div>
     ${cbBtnHtml()}
@@ -10200,11 +10215,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.270"></script>
-<script src="durum.js?v=2.1.270"></script>
-<script src="odaemoji.js?v=2.1.270"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.270"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.270"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.270"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.271"></script>
+<script src="durum.js?v=2.1.271"></script>
+<script src="odaemoji.js?v=2.1.271"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.271"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.271"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.271"></script><!-- </sugo-veri> -->
 </body>
 </html>
