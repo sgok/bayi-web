@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.276">
+<meta name="build" content="2.1.277">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.276">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.276">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.276">
+<link rel="manifest" href="manifest.json?v=2.1.277">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.277">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.277">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -766,6 +766,9 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   /* Profil (tabletteki gibi) */
   /* 💳 kart çipi: klasik kredi kartı (85,6 × 54 mm oranı), düzen sabit; bankanın rengi --kb (BIN); animasyon yok */
   .kcw { align-self: flex-start; max-width: 82%; width: 300px; margin: -2px 0 4px; }
+  .usw { align-self: flex-end; max-width: 82%; width: 300px; box-sizing: border-box; margin: -2px 0 6px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel2); font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+  .usw .ush { font-size: 12px; color: var(--muted); margin-bottom: 3px; } .usw .usr { padding: 2px 0; } .usw .usr.ok b { color: #4ade80; } .usw .usr.uy b { color: #fbbf24; } .usw .usr.bk { color: var(--muted); } .usw .usr.sol { opacity: .6; }
+  .usw .usn { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; color: #fbbf24; } /* N kişi notu soluk DEĞİL */
   .kcip { --kb: #312e81; position: relative; display: grid; grid-template-rows: auto auto auto 1fr auto; align-content: start; width: 100%; aspect-ratio: 1.586; box-sizing: border-box; padding: 12px 14px 10px; border-radius: 14px; border: 1px solid #ffffff2e; background: radial-gradient(120% 90% at 100% 0%, #ffffff26, transparent 55%), linear-gradient(135deg, color-mix(in srgb, var(--kb) 85%, #000), color-mix(in srgb, var(--kb) 45%, #0b1020)); color: #fff; text-align: left; font: inherit; cursor: pointer; box-shadow: 0 2px 8px #0005; overflow: hidden; }
   .kcip .kcu { display: flex; align-items: flex-start; gap: 8px; min-width: 0; } .kcip .kcb { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; overflow: hidden; } .kcip .kcb b { font-size: 16px; font-weight: 800; letter-spacing: .3px; } .kcip .kcb small { font-size: 11px; opacity: .8; } .kcip .kcb0 b { font-weight: 600; opacity: .85; font-size: 14px; }
   .kcip .kck { font-size: 11px; opacity: .85; white-space: nowrap; } .kcip .kcd { min-height: 15px; font-size: 11px; line-height: 15px; color: #e0e7ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1133,7 +1136,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.276" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.277" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1142,7 +1145,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.276" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.277" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1206,7 +1209,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.276"></script>
+<script src="emoji.js?v=2.1.277"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -3205,7 +3208,7 @@ async function loadChat1(c, scroll) { const gen = ++LC.gen, sys = isSys(c);
     hist = hidNo(c, applyRead(c, applyOpt([...keepOld, ...latest, ...lv].sort((a, b) => Date.parse(a.at) - Date.parse(b.at))))); coins = h.report.coins || [];
     older = keepOld.filter(hidKeep(c));
     const loc = chX.sent && (!h.report.sent || Date.parse(chX.sent.at) > Date.parse(h.report.sent.at)) ? chX.sent : h.report.sent || null; // az önce buradan yüklenen sunucuya düşmediyse yerel kalır
-    chX = { pay: h.report.pay || null, notes: h.report.notes || [], rems: h.report.rems || [], sent: loc };
+    chX = { pay: h.report.pay || null, notes: h.report.notes || [], rems: h.report.rems || [], sent: loc, usdt: Array.isArray(h.report.usdt) ? h.report.usdt : null }; /* 💵 0463: son sayfa yanıtı (sunucu yalnız ilk sayfada koyar) */
     if (Array.isArray(h.report.pins)) { pins = isSahip() ? h.report.pins : h.report.pins.filter(hidKeep(c)); chPinsSet(c, pins); renderPins(); }
     else if (!isSahip() && pins.some((p) => !hidKeep(c)(p))) { pins = pins.filter(hidKeep(c)); chPinsSet(c, pins); renderPins(); }
     const last = hist[hist.length - 1]; if (before && last && last.id !== before && !last.m && !(liveKeep[c] && liveKeep[c].has(String(last.id)))) dingTek(c); // canlı gelende zaten çaldı
@@ -4554,6 +4557,7 @@ function renderChat(scroll) {
       : c.paid_part > 0 ? `<span class="partl">${partTxt(c.paid_part, c.pay_azn)}</span>${whoPaid(c.paid_note)} <button class="go" style="padding:6px 12px;font-size:14px" data-pe onclick="coinPaid('${esc(c.tx)}',true)">💸 Ödendi yap</button> ${c.paid_note ? `<button style="padding:4px 10px;font-size:13px" data-pe onclick="coinPaid('${esc(c.tx)}',false,1)">geri al</button>` : `<span class="s"> · ${PART_HS_GERI}</span>`}` : `⏳ Ödenmedi · ödenecek <b>${esc(String(c.pay_azn))} ₼</b> <button class="go" style="padding:6px 12px;font-size:14px" data-pe onclick="coinPaid('${esc(c.tx)}',true)">💸 Ödendi yap</button>`}
       <div class="s">${pSaat(c.at)} · sadece sizde görünür</div>${okSatir(c.odeme, c.odeme && c.batch ? cns.filter((x) => x.batch === c.batch).length : 1)}</div>` }); // 🧾 yönetici: ödeme kartı (sunucu yalnız ona koyar)
   // Bu ekrandan gönderilenler (myOut): Sugo onayına kadar soluk, hata olursa kırmızı; asıl mesaj gelince AYNI balon (düğüm) onun hâlini alır (keyAlias)
+  if (Array.isArray(chX.usdt)) for (const u of chX.usdt) { const m = hist.find((x) => String(x.id) === String(u.mid)); if (m && !(hs && hs.has(String(m.id)) && !isSahip())) items.push({ k: "us" + m.id, at: Date.parse(m.at) + 0.6, html: usdtHtml(u) }); } // 💵 USDT ödeme satırı (adres mesajının hemen altında)
   try { const kz = KC.zincir(hist); for (const m of hist) { const c = kz[String(m.id)]; if (c && !(hs && hs.has(String(m.id)) && !isSahip())) items.push({ k: "kc" + m.id, at: Date.parse(m.at) + 0.5, html: `<div class="kcw">${kcHtml(c)}</div>` }); } } catch (e) {} // 💳 kart çipi (mesajın hemen altında)
   for (const o of mine) { if (o.mid && inHist.has(o.mid)) continue;
     const ys = outYavas(o), fl = o.status === "failed" || ys; // ⏱️ 10 sn'de gitmeyen metin: sunucuyu beklemeden "gönderilemedi" + tekrar gönder (sonradan giderse ✓ olur)
@@ -4919,6 +4923,18 @@ const KC = (() => {
 })();
 /** Çip (ekranda): KLASİK kredi kartı görünümü, düzen HEP AYNI (kullanıcı 26.11: "isim soy isim kısımları **** şeklinde yine aynı tarih cvv de o şekilde ** görünsün eğer verirse verdiği görünsün").
  *  Üstte banka (BIN) yazı işareti + durum (bizim kart / N mesajdan / Luhn uyarısı), altın çip, numara 4'erli, altta ad soyad · ay/yıl · CVV, sağ altta Visa / Mastercard. Dokununca numara (rakamlar) kopyalanır. Animasyon yok. */
+/* 💵 (05.12, 0463) USDT TRC20 ödeme satırı — kullanıcı (aynen): "Usdt hesabı verdiğimde altında bir process bar çıkabilir mi o cüzdana para geliyor mu ne durumda vs gibi?"
+   · "Örnek olarak bugün usdt cüzdanı attım birisine 780 Usdt attı onu göreyim hemen altında". Sunucu (Contabo usdt-izle) zincirden YALNIZ okur; muhasebe / coin değişmez.
+   ⏳ bekleniyor → 🔄 görüldü · onay ~N / 19 → ✅ geldi (YALNIZ zincir kesin dediğinde) · ⚠️ 30 dk kesinleşmezse doğrulanamadı. Görünür: verilişten sonraki 24 saatte gelen.
+   Aynı cüzdan pencerede N ≥ 2 kişiye verildiyse ödeme hepsinde görünür + not HER ZAMAN (soluk değil): kim ödedi bilinmez. Saat Bakü. */
+const usdtTutar = (n) => Number(n).toLocaleString("tr", Number.isInteger(Number(n)) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const usdtSaat = (iso) => { const b = new Date(Date.parse(iso) + 4 * 3600e3), bg = new Date(Date.now() + 4 * 3600e3); return (b.toISOString().slice(0, 10) === bg.toISOString().slice(0, 10) ? "" : b.toISOString().slice(8, 10) + "." + b.toISOString().slice(5, 7) + " ") + b.toISOString().slice(11, 16); };
+function usdtHtml(u) { const od = Array.isArray(u.odemeler) ? u.odemeler : [], n = Number(u.kisi) || 0;
+  const sat = (o) => o.durum === "kesin" ? `<div class="usr ok">✅ <b>${usdtTutar(o.tutar)} USDT geldi</b> · TRC20 · Bakü ${esc(usdtSaat(o.at))}</div>`
+    : o.durum === "dogrulanamadi" ? `<div class="usr uy">⚠️ <b>${usdtTutar(o.tutar)} USDT doğrulanamadı</b> · zincirde kesinleşmedi · Bakü ${esc(usdtSaat(o.at))}</div>`
+    : `<div class="usr gr">🔄 <b>${usdtTutar(o.tutar)} USDT görüldü</b> · onay ~${Number(o.onay) || 0} / 19</div>`;
+  return `<div class="usw"><div class="ush">💵 USDT TRC20 · ${esc(u.adres || "")}</div>${od.length ? od.map(sat).join("") : u.kapali || Date.parse(u.at) + 24 * 3600e3 < Date.now() ? `<div class="usr bk sol">— 24 saatte ödeme görülmedi</div>` : `<div class="usr bk">⏳ Ödeme bekleniyor</div>`}`
+    + (n >= 2 ? `<div class="usn">👥 Bu cüzdan ${n} kişiye verildi — ödemeyi kimin yaptığı bilinmiyor</div>` : "") + `</div>`; }
 function kcHtml(c) { const biz = pcs && pcs.cards ? pcs.cards.find((x) => String(x.number || "").replace(/\D/g, "") === c.no) : null, bk = KC.banka(c.no), ag = KC.ag(c.no);
   const durum = c.hatali ? "⚠️ Kontrol hanesi tutmuyor · müşteriyle teyit edin" : biz ? `Bizim kart · ${esc(pcWho(biz))}` : c.parca > 1 ? `${c.parca} mesajdan birleştirildi` : "";
   return `<button type="button" class="kcip${c.hatali ? " kcbad" : ""}" data-kc="${esc(c.no)}"${bk ? ` style="--kb:${bk.renk}"` : ""} aria-label="Kart numarasını kopyala: ${esc(KC.grup(c.no))}">`
@@ -8648,7 +8664,7 @@ const shSayi = (n) => n == null ? "—" : Number(n).toLocaleString("tr");
    { elmas_bugun, elmas_toplam, elmas_gun (Bakü günü), guncel_at }; yoksa eski alanlar (bugun / bakiye). Bugün yalnız elmas_gun = Bakü bugünü ise; elmas_gun gelmeyen eski sunucuda
    bugün = toplam (bilinen hata: nabız bugünü toplamla dolduruyordu) → "—" (yanlış sayı / sıfır gösterilmez). guncel_at 10 dk'dan eskiyse soluk. */
 /* ⚠️ (05.12) çakışma açıklaması — sunucu: sohbet_kisi_cakisma (hesap, uid) birikimli, silinmez; sahip = ilk gerçek yazışan hesap (0431 / 0453) */
-const SH_CAK_ACIK = "Başka sohbet hesabımızın önce yazıştığı kişi bu hesapla da yazıştı; kişi ilk hesabın kalır, bu hesap ona yazmaz. Birikimli sayı (hesap açıldığından beri).";
+const SH_CAK_ACIK = "Bu hesabın da yazıştığı ama ilk yazışanı başka sohbet hesabımız olan kişi (birden çok hesabımızla yazışıyor). Engel değil, yalnız bilgi. Birikimli sayı (hesap açıldığından beri)."; /* 0462 (05.12): aynı kişiye birden çok hesap yazabilir */
 const shBakuGun = () => new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10);
 function shEl(e) { e = e || {}; const sayi = (v) => v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v), top = sayi(e.elmas_toplam ?? e.bakiye), gun = e.elmas_gun || e.gun || null, at = e.guncel_at || e.elmas_guncel_at || null; /* liste (elmasOzet): gun / guncel_at; nabız / H1 kartı: elmas_gun / elmas_guncel_at */
   let bug = sayi(e.elmas_bugun ?? e.bugun); if (gun ? gun !== shBakuGun() : bug != null && top != null && bug === top && top > 0) bug = null;
@@ -8801,13 +8817,13 @@ function shKotaMetin(h) { const k = h && h.kota; if (!k || typeof k !== "object"
 function shHspIc(hl, isk) {
   const sat = (h) => { const du = h.durum || {}, b = h.bugun || {}, el = h.elmas || {}, on = Number(h.hesap) === shS.hs, ck = Number(h.cakisma) || 0;
     return `<button type="button" class="shhs${on ? " on" : ""}" data-sh-hs="${esc(String(h.hesap))}" onclick="shHsSec(this.dataset.shHs)" aria-pressed="${on}"><div class="r1"><b>${emo(esc(h.ad || "Hesap " + h.hesap))}</b>${shOturum(du)}<span class="s">${shOdaKisa(du.oda)}</span><span class="shgr${h.gonderim_acik ? " a" : ""}" title="Gönderim ${h.gonderim_acik ? "açık" : "kapalı"}">${h.gonderim_acik ? "🟢 açık" : "⚪ kapalı"}</span></div>`
-      + `<div class="r2 s">bugün: ilk ${shSayi(b.ilk)} · cevap ${shSayi(b.devam)} · hata ${shSayi(b.hata)}${ck > 0 ? ` <span class="shcak" title="${SH_CAK_ACIK}">⚠️ ${shSayi(ck)} çakışma</span>` : ""}</div><div class="r3 s">${shElHtml(shEl(el))}</div>${shKotaMetin(h) ? `<div class="r3 s shkota">${esc(shKotaMetin(h))}</div>` : ""}</button>`; };
+      + `<div class="r2 s">bugün: ilk ${shSayi(b.ilk)} · cevap ${shSayi(b.devam)} · hata ${shSayi(b.hata)}${ck > 0 ? ` <span class="shcak" title="${SH_CAK_ACIK}">👥 ${shSayi(ck)} ortak kişi</span>` : ""}</div><div class="r3 s">${shElHtml(shEl(el))}</div>${shKotaMetin(h) ? `<div class="r3 s shkota">${esc(shKotaMetin(h))}</div>` : ""}</button>`; };
   const t = hl.toplam || {};
   return `<div class="shhsl${isk ? " shisk" : ""}"${isk ? ' aria-hidden="true"' : ""}>${hl.hesaplar.map(sat).join("")}<div class="shhs top" id="shHsTop"><div class="r1"><b>Toplam</b><span class="s">${shSayi(t.hesap_sayisi)} hesap</span></div><div class="r2 s">bugün: ilk ${shSayi(t.ilk)} · cevap ${shSayi(t.devam)} · elle ${shSayi(t.elle)} · hata ${shSayi(t.hata)}</div><div class="r3 s">${shElTop(hl.hesaplar.map((h) => shEl(h.elmas)))} · 7 gün ${shSayi(t.elmas_gun7)}</div></div></div>`
 ; }
 function shEkHtml() { if (shS.hs === 1) return ""; const h = shHsBul(shS.hs); if (!h) return ""; const du = h.durum || {}, b = h.bugun || {}, el = h.elmas || {}, ck = Number(h.cakisma) || 0;
   const sat = (k, v) => `<div class="shs"><span class="s">${k}</span><b>${v}</b></div>`;
-  return `<div class="card shk">${sat("Hesap", shOturum(du) + (du.nabiz_at ? ` <span class="s">· son nabız ${esc(nkSaat(du.nabiz_at))}</span>` : ""))}${sat("Sugo ID", h.uid ? esc(String(h.uid)) : "—")}${sat("Profil adı", h.ad ? emo(esc(h.ad)) : "—")}${sat("Oda", shOdaUzun(du.oda))}${ck > 0 ? sat("⚠️ Çakışma", `<span class="shcak">${shSayi(ck)} kişi başka hesabın kişisi</span>`) + `<div class="s shcakn">${SH_CAK_ACIK}</div>` : ""}</div>`
+  return `<div class="card shk">${sat("Hesap", shOturum(du) + (du.nabiz_at ? ` <span class="s">· son nabız ${esc(nkSaat(du.nabiz_at))}</span>` : ""))}${sat("Sugo ID", h.uid ? esc(String(h.uid)) : "—")}${sat("Profil adı", h.ad ? emo(esc(h.ad)) : "—")}${sat("Oda", shOdaUzun(du.oda))}${ck > 0 ? sat("👥 Ortak kişi", `<span class="shcak">${shSayi(ck)} kişi başka hesabımızla da yazışıyor</span>`) + `<div class="s shcakn">${SH_CAK_ACIK}</div>` : ""}</div>`
     + `<div class="card shk"><div class="shs"><b>💎 Kazanç</b>${el.gun_sayisi != null && el.gun_sayisi < 7 ? `<span class="s">${shSayi(el.gun_sayisi)} günlük kayıt</span>` : ""}</div>${(() => { const x = shEl(el), c = x.eski ? ' class="shel eski"' : ' class="shel"'; return sat("Bugün", `<span${c}>${shArti(x.bug)}</span>`) + sat("Toplam", `<span${c}>${shSayi(x.top)}</span>`) + (x.eski ? sat("Son bilgi", `<span class="s">${esc(nkSaat(x.at))}</span>`) : ""); })()}${sat("Son 7 gün", shSayi(el.gun7))}</div>`
     + `<div class="card shk">${sat("Bugün ilk mesaj", shSayi(b.ilk))}${sat("Bugün cevap", shSayi(b.devam))}${sat("Bugün elle", shSayi(b.elle))}${sat("Bugün hata", shSayi(b.hata))}</div>`
     + shEkGonHtml(h); } /* 04.12: Lidya düzeni — başlat düğmesi üstte, ayarlar altta (Mesajlar / Devredilen / Cümleler sunucu uçları gelince) */
@@ -8923,16 +8939,16 @@ async function shEkGonderim() { const n = shS.hs, h = shHsBul(n); if (!h || n ==
   shHsCiz(); const kod = String((d && d.kod) || "");
   onayKart({ baslik: kod === "kapi" ? "Gönderim açılamadı" : kod === "yedek" ? "⏳ Şu an değiştirilemiyor" : "❌ Gönderim değiştirilemedi", metin: String((d && d.error) || "Yapılamadı"), ayrinti: kod === "kapi" ? "Kartta ✗ olan maddeleri tamamlayın; anahtar kapalı kaldı." : "Anahtar eski hâlinde kaldı.", onay: "Tamam", vazgec: "Kapat" }); shHsYenile(); }
 // Ek hesap ayarı: form yalnız DOKUNULMAMIŞKEN yeniden çizilir (shS.eaf = değişmiş form). Formdaki alanlar gönderilir (boş alan gönderilmez); sunucu bu formda olmayan ayar alanlarını korur.
-const SH_EK_AYAR = [["gunluk_ust", 1, 5000, true], ["ilk_ara_sn", 60, 86400, true], ["cevap_ara_sn", 3, 600], ["en_cok_makine", 5, 200], ["sessiz_bas", 0, 23], ["sessiz_bit", 0, 23], ["ilk_pencere_bas", 0, 23], ["ilk_pencere_bit", 0, 23], ["gecikme_dk", 2, 60], ["kota_pay", 0, 30], ["pay_acilis_dk", 0, 1439]]; /* ilk_pencere: 0444; çiftler yan yana (iki sütun); kota payı 0461 */
+const SH_EK_AYAR = [["gunluk_ust", 1, 5000, true], ["ilk_ara_sn", 60, 86400, true], ["cevap_ara_sn", 3, 600], ["en_cok_makine", 5, 200], ["sessiz_bas", 0, 23], ["sessiz_bit", 0, 23], ["ilk_pencere_bas", 0, 23], ["ilk_pencere_bit", 0, 23], ["gecikme_dk", 2, 60], ["kota_pay", 0, 30], ["pay_acilis_dk", 0, 1439], ["baska_ara_sa", 0, 168]]; /* 0462 başka hesap arası */ /* ilk_pencere: 0444; çiftler yan yana (iki sütun); kota payı 0461 */
 const shEkAyAd = (k) => ({ sessiz_bas: "Sessiz saat başı (Bakü)", sessiz_bit: "Sessiz saat sonu (Bakü)", ilk_pencere_bas: "İlk mesaj saatleri: baş (Bakü)", ilk_pencere_bit: "İlk mesaj saatleri: bitiş (Bakü)" }[k] || (SH_AYAR.find((x) => x[0] === k) || [])[1] || k);
-const shEkAyBir = (k) => ({ pay_acilis_dk: "Bakü saati", sessiz_bas: "saat", sessiz_bit: "saat", ilk_pencere_bas: "saat", ilk_pencere_bit: "saat" }[k] || (SH_AYAR.find((x) => x[0] === k) || [])[5] || "");
+const shEkAyBir = (k) => ({ baska_ara_sa: "saat", pay_acilis_dk: "Bakü saati", sessiz_bas: "saat", sessiz_bit: "saat", ilk_pencere_bas: "saat", ilk_pencere_bit: "saat" }[k] || (SH_AYAR.find((x) => x[0] === k) || [])[5] || "");
 function shEkAyFormHtml(h) { const a = h.ayar || {};
   return `<div class="shpfg">${SH_EK_AYAR.map(([k, lo, hi, zor]) => `<label class="shpf"><span class="s">${esc(shEkAyAd(k))}${zor ? " *" : ""} <small>(${SH_DK.has(k) ? "00:00–23:59" : `${shSayi(lo)}–${shSayi(hi)} ${esc(shEkAyBir(k))}`})</small></span><input data-ea="${k}" ${SH_DK.has(k) ? 'type="time" step="60"' : 'type="text" inputmode="numeric" maxlength="5"'} value="${a[k] == null ? "" : esc(SH_DK.has(k) ? shDkYaz(a[k]) : String(a[k]))}" placeholder="${zor ? "" : /^ilk_pencere/.test(k) ? "gün boyu" : "varsayılan"}" autocomplete="off" oninput="shEkAyDegisti(this)"><div class="shpfh" data-eah="${k}"></div></label>`).join("")}</div>`
     + `<div class="s">* zorunlu. Sessiz saat boşsa 0–11 Bakü. Boş alan varsayılanı kullanır.</div><div class="s">İlk mesaj saatleri: yeni kişiye ilk mesaj yalnız bu saatlerde gider; cevaplar gün boyu sürer. Boş bırakılırsa gün boyu.</div><div class="s">Kota payı: Sugo günde sınırlı sayıda yeni kişiye yazmaya izin veriyor. Bu sayının son kota payı kadarı, bize kendisi yazan ve bizi takip eden kişilere ayrılır; pay açılış saatinden sonra kullanılmayan kısım olağan ilk mesajlara açılır. 0 = kapalı. Pay açılış saati Bakü saatidir. Boşsa 3 mesaj · 22:30.</div><div class="shpfh" id="shEkAyH"></div><button type="button" class="go shpkay" id="shEkAyKay" onclick="shEkAyKaydet()" disabled>Kaydet</button>`; }
 function shEkAyCiz(zorla) { const w = $("shEkAy"); if (!w) return; const n = shS.hs, h = n !== 1 ? shHsBul(n) : null;
   if (!h) { if (w.innerHTML) { w.innerHTML = ""; w.__h = ""; } w.__n = null; return; }
   if (w.__n !== n) { w.__n = n; shS.eaf = null; zorla = true; }
-  const fh = `<div class="card shper"><div class="shs"><b>⚙️ Gönderim ayarı</b></div><div id="shEkAyG">${shEkAyFormHtml(h)}</div></div>`; if ((zorla || !shS.eaf) && w.__h !== fh) { w.__h = fh; w.innerHTML = fh; shS.eaf = null; } }
+  const fh = `<div class="card shper"><div class="shs"><b>⚙️ Gönderim ayarı</b></div><div class="setlist">${swPasif(shBaskaSw("shEkBaskaSw", (h.ayar || {}).baska_ilk === 1, "shEkBaskaIlk()"), !!shS.eaBusy, "")}</div><div id="shEkAyG">${shEkAyFormHtml(h)}</div></div>`; if ((zorla || !shS.eaf) && w.__h !== fh) { w.__h = fh; w.innerHTML = fh; shS.eaf = null; } }
 function shEkAyOku() { const o = {}, H = {}; document.querySelectorAll("#shEkAyG [data-ea]").forEach((e) => { const k = e.dataset.ea, dk = SH_DK.has(k), ham = dk ? String(e.value || "").trim() : String(e.value || "").replace(/\D/g, ""), sp = SH_EK_AYAR.find((x) => x[0] === k);
   if (ham === "") { if (sp[3]) H[k] = "Zorunlu."; return; } const v = dk ? shDkOku(ham) : Number(ham); if (dk && Number.isNaN(v)) { H[k] = "SS:DD biçiminde girin (ör. 22:30)."; return; } if (v < sp[1] || v > sp[2]) H[k] = `${shSayi(sp[1])}–${shSayi(sp[2])} arası olmalı.`; o[k] = v; });
   let g = ""; if (("sessiz_bas" in o) !== ("sessiz_bit" in o)) g = "Sessiz saatin başı ve sonu birlikte girilmeli (ikisi de boş = 0–11 Bakü)."; else if ("sessiz_bas" in o && o.sessiz_bas === o.sessiz_bit) g = "Sessiz saatin başı ve sonu aynı olamaz.";
@@ -9079,6 +9095,8 @@ const SH_AYAR = [["gunluk_ust", "Günlük üst sınır", "Bir günde (Bakü) yen
   ["ilk_pencere_bit", "İlk mesaj saatleri: bitiş", "Başıyla birlikte girilir; ikisi aynı olamaz.", 0, 23, "Bakü saati", true, null, "İlk mesaj saatleri (Bakü)"],
   /* 05.12 (0461, sohbet oturumu O1; kullanıcı "önerilerini uygula"): Sugo'nun günlük ilk-temas kotasından kendisi yazan / takip eden için ayrılan pay */
   ["kota_pay", "Kota payı", "Sugo günde sınırlı sayıda yeni kişiye yazmaya izin veriyor. Bu sayının son kota payı kadarı, bize kendisi yazan ve bizi takip eden kişilere ayrılır; pay açılış saatinden sonra kullanılmayan kısım olağan ilk mesajlara açılır. 0 = kapalı.", 0, 30, "mesaj", true, 3, "Kota payı"],
+  /* 0462 (05.12, a2: aynı kişiye birden çok hesap yazabilir; başka hesabın kişisine soğuk ilk mesaj anahtarı + ara) */
+  ["baska_ara_sa", "Başka hesap arası", "Başka sohbet hesabımız bu kişiye yazdıysa ya da kişi başka hesabımıza yazdıysa, ondan sonra en az bu kadar saat bu hesaptan ilk mesaj gitmez. 0 = ara yok.", 0, 168, "saat", true, 24, "Başka hesabımızın kişisi"],
   ["pay_acilis_dk", "Pay açılış saati", "Bu saatten (Bakü) sonra kullanılmayan pay olağan ilk mesajlara açılır.", 0, 1439, "Bakü saati", true, 1350, "Kota payı"]];
 /* ⏰ dakika alanı (Bakü gece yarısından dakika) ekranda SS:DD; girişte saat seçici (type=time) */
 const SH_DK = new Set(["pay_acilis_dk"]), shDkYaz = (n) => n == null || !Number.isFinite(Number(n)) ? "" : String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
@@ -9099,7 +9117,7 @@ function shAyarFHtml() { const a = shAyar(); if (!a) return `<div class="shaf"><
     <div class="s shac">${SH_SECICI[sc][1]}</div>${sd && sd.uyari ? `<div class="s shuy" role="alert">⚠️ ${esc(String(sd.uyari))}</div>` : ""}` : "";
   return `${sec}<div class="shaf">${SH_AYAR.filter((x) => x[0] in a).map(kutu).join("")}<div class="s shnot" id="shAyarNot">${shS.not ? esc(shS.not) : ""}</div><div class="s shah" id="shAyarHata" role="alert"></div>
     <div class="shab"><button type="button" id="shAyarVaz" onclick="shAyarVazgec()">Vazgeç</button><button type="button" class="go" id="shAyarKay" onclick="shAyarKaydet()">Kaydet</button></div></div>
-    <div class="setlbl">Kime</div><div class="setlist">${swPasif(swHtml("shYbSw", "Yalnız bizim yazdıklarımıza cevap", yb ? "🔒 " + SH_KILIT : "Kapalı — açmak için dokunun.", yb, "shYalnizBizim()"), yb || shS.busy, "")}</div>
+    <div class="setlbl">Kime</div><div class="setlist">${swPasif(swHtml("shYbSw", "Yalnız bizim yazdıklarımıza cevap", yb ? "🔒 " + SH_KILIT : "Kapalı — açmak için dokunun.", yb, "shYalnizBizim()"), yb || shS.busy, "")}${"baska_ilk" in a ? swPasif(shBaskaSw("shBaskaSw", a.baska_ilk === 1, "shBaskaIlk()"), shS.busy, "") : ""}</div>
     <div class="s shkil">👥 Kitle: ${a.kitle_gun ? `son ${shSayi(a.kitle_gun)} günde görülenler` : "yalnız çevrimiçi olanlar"} · 🔒 ${SH_KILIT}</div>${a.yalniz_uid ? `<div class="s shkil">🧪 Deneme: ilk mesajlar yalnız ${esc(String(a.yalniz_uid))} hesabına gidiyor.</div>` : ""}`; }
 /** form değerleri → {k: sayı | null | NaN}; değişenler; hata metni */
 function shAyarOku() { const a = shAyar() || {}, v = {}, deg = [], H = [];
@@ -9169,6 +9187,16 @@ function shBasHtml() { const d = shS.d; if (!d) return `<div class="shbas"><span
   const kd = esc(dolu.replace(" sınır", "")), durum = ac ? (dolu ? `🟡 ${kd} · yalnız cevap yazılıyor` : `🟢 Çalışıyor`) + (!dolu && yeni ? ` · sırada ${shSayi(yeni)} kişi` : "") + (b.son_ilk_at ? ` · son ilk mesaj ${esc(nkSaat(b.son_ilk_at))}` : "")
     : `⏸ Durdu` + (dolu ? ` · ${kd}` : "");
   return `<div class="shbas"><button type="button" id="shBasB" class="${ac ? "" : "go"}" onclick="shGonderim()"${shS.busy ? " disabled" : ""}>${ac ? "⏹ Durdur" : "▶ Mesajları başlat"}</button><div class="s">${durum}</div></div>`; }
+/* 0462 anahtarı: başka sohbet hesabımızın yazıştığı kişiye SOĞUK ilk mesaj (varsayılan KAPALI). Takip eden / kendisi yazan kişiye cevap bundan etkilenmez. */
+const shBaskaSw = (id, on, tik) => swHtml(id, "Başka hesabımızın kişisine ilk mesaj", on ? "Açık — başka sohbet hesabımızın yazıştığı kişiye de ilk mesaj gider (arası: başka hesap arası)." : "Kapalı — başka hesabımızın yazıştığı kişiye ilk mesaj gitmez. Takip eden / kendisi yazan kişiye cevap sürer.", on, tik);
+const shBaskaOnay = (on, ad, gon) => onayKart({ baslik: on ? "Başka hesabımızın kişisine ilk mesaj açılsın mı?" : "Başka hesabımızın kişisine ilk mesaj kapatılsın mı?", metin: on ? "Başka sohbet hesabımızın yazıştığı kişilere de bu hesaptan ilk mesaj gidebilir (başka hesap arası kadar bekledikten sonra)." : "Başka hesabımızın yazıştığı kişilere bu hesaptan ilk mesaj gitmez.", ayrinti: `${ad} · gönderim ${gon ? "AÇIK" : "KAPALI"} kalır. Takip eden / kendisi yazan kişiye cevap bundan etkilenmez.`, onay: on ? "Aç" : "Kapat", vazgec: "Vazgeç" });
+async function shBaskaIlk() { if (shS.busy) return; const t = await shAyarTaze(); if (!t || !("baska_ilk" in t.ayar)) return; const yeni = t.ayar.baska_ilk === 1 ? 0 : 1;
+  if (!(await shBaskaOnay(yeni === 1, "Lidya", !!t.gonderim_acik))) return; await shAyarYaz({ gonderim_acik: !!t.gonderim_acik, baska_ilk: yeni }, yeni ? "✅ Açıldı" : "✅ Kapatıldı"); }
+async function shEkBaskaIlk() { const n = shS.hs, h = shHsBul(n); if (!h || n === 1 || shS.eaBusy) return; const a = h.ayar || {}, yeni = a.baska_ilk === 1 ? 0 : 1;
+  if (!(await shBaskaOnay(yeni === 1, h.ad || "Hesap " + n, !!h.gonderim_acik))) return; shS.eaBusy = true; shEkAyCiz(true);
+  let d = null; try { d = await api("sohbet_hesap_ayar", { hesap: n, ayar: { ...a, baska_ilk: yeni } }); } catch (e) { d = { error: "Bağlantı hatası; değişmedi, yeniden deneyin." }; }
+  shS.eaBusy = false; const hh = shHsBul(n); if (d && d.ok && hh) { hh.ayar = d.ayar || { ...a, baska_ilk: yeni }; shS.eaf = null; shEkAyCiz(true); toast(yeni ? "✅ Açıldı" : "✅ Kapatıldı"); shHsYenile(); return; }
+  shEkAyCiz(true); onayKart({ baslik: "Değiştirilemedi", metin: String((d && d.error) || "Yapılamadı"), ayrinti: "Anahtar eski hâlinde kaldı.", onay: "Tamam", vazgec: "Kapat" }); }
 async function shYalnizBizim() { const a = shAyar(); if (shS.busy || !a || a.yalniz_bizim === true) return; const t = await shAyarTaze(); if (!t) return;
   if (t.ayar.yalniz_bizim === true) { await shDolur(); return; }
   if (!(await onayKart({ baslik: "Yalnız bizim yazdıklarımıza cevap açılsın mı?", metin: "Otomatik cevap yalnız bizim ilk mesaj attığımız kişilere gider.", ayrinti: `Gönderim ${t.gonderim_acik ? "AÇIK" : "KAPALI"} kalır. Açıldıktan sonra kapatma kilitli: ${SH_KILIT}`, onay: "Aç", vazgec: "Vazgeç" }))) return;
@@ -10257,11 +10285,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.276"></script>
-<script src="durum.js?v=2.1.276"></script>
-<script src="odaemoji.js?v=2.1.276"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.276"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.276"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.276"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.277"></script>
+<script src="durum.js?v=2.1.277"></script>
+<script src="odaemoji.js?v=2.1.277"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.277"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.277"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.277"></script><!-- </sugo-veri> -->
 </body>
 </html>
