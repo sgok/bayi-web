@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.275">
+<meta name="build" content="2.1.276">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.275">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.275">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.275">
+<link rel="manifest" href="manifest.json?v=2.1.276">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.276">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.276">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1133,7 +1133,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.275" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.276" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1142,7 +1142,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.275" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.276" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1206,7 +1206,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.275"></script>
+<script src="emoji.js?v=2.1.276"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -8792,10 +8792,16 @@ const shOturum = (du) => { const o = String((du && du.oturum) || "bilinmiyor"); 
 function shHspHtml() { const hl = shS.hl;
   if (!hl) return shS.hlHata ? `<div class="s shhsh">❌ Hesap listesi okunamadı: ${esc(shS.hlHata)}</div>` : shHspIc({ hesaplar: [{ hesap: 0, ad: "…", durum: {}, bugun: {}, elmas: {} }], toplam: {} }, true); /* iskelet: gerçek satırla aynı yapı (1 hesap + toplam), yazı gizli → kayma yok */
   return shHspIc(hl, false); }
+/* 👥 (05.12, 53: sohbet_hesaplar satırında kota: { gozlenen: number|null, bugun } | null) Yeni kişi sınırı satırı — a2 metni: "Yeni kişi: bugün 11 / sınır ~42 · pay 3 · 22:30'da açılır".
+   gozlenen null → "sınır henüz gözlenmedi"; kota null → satır yok; pay 0 → "pay kapalı"; Bakü saati açılış saatini geçtiyse "pay açıldı". Pay / saat: hesabın ayarı (Lidya: sohbet_ayar; ek: satır ayarı), yoksa 3 / 22:30 (sunucu varsayılanı). */
+function shKotaMetin(h) { const k = h && h.kota; if (!k || typeof k !== "object" || k.bugun == null) return "";
+  const a = Number(h.hesap) === 1 ? shAyar() || {} : h.ayar || {}, pay = a.kota_pay != null ? Number(a.kota_pay) : 3, ac = a.pay_acilis_dk != null ? Number(a.pay_acilis_dk) : 1350, d = new Date(), simdi = (d.getUTCHours() * 60 + d.getUTCMinutes() + 240) % 1440;
+  const sinir = k.gozlenen == null ? " · sınır henüz gözlenmedi" : ` / sınır ~${shSayi(k.gozlenen)}`;
+  return `Yeni kişi: bugün ${shSayi(k.bugun)}${sinir} · ${pay <= 0 ? "pay kapalı" : `pay ${shSayi(pay)} · ${simdi >= ac ? "pay açıldı" : shDkYaz(ac) + "'da açılır"}`}`; }
 function shHspIc(hl, isk) {
   const sat = (h) => { const du = h.durum || {}, b = h.bugun || {}, el = h.elmas || {}, on = Number(h.hesap) === shS.hs, ck = Number(h.cakisma) || 0;
     return `<button type="button" class="shhs${on ? " on" : ""}" data-sh-hs="${esc(String(h.hesap))}" onclick="shHsSec(this.dataset.shHs)" aria-pressed="${on}"><div class="r1"><b>${emo(esc(h.ad || "Hesap " + h.hesap))}</b>${shOturum(du)}<span class="s">${shOdaKisa(du.oda)}</span><span class="shgr${h.gonderim_acik ? " a" : ""}" title="Gönderim ${h.gonderim_acik ? "açık" : "kapalı"}">${h.gonderim_acik ? "🟢 açık" : "⚪ kapalı"}</span></div>`
-      + `<div class="r2 s">bugün: ilk ${shSayi(b.ilk)} · cevap ${shSayi(b.devam)} · hata ${shSayi(b.hata)}${ck > 0 ? ` <span class="shcak" title="${SH_CAK_ACIK}">⚠️ ${shSayi(ck)} çakışma</span>` : ""}</div><div class="r3 s">${shElHtml(shEl(el))}</div></button>`; };
+      + `<div class="r2 s">bugün: ilk ${shSayi(b.ilk)} · cevap ${shSayi(b.devam)} · hata ${shSayi(b.hata)}${ck > 0 ? ` <span class="shcak" title="${SH_CAK_ACIK}">⚠️ ${shSayi(ck)} çakışma</span>` : ""}</div><div class="r3 s">${shElHtml(shEl(el))}</div>${shKotaMetin(h) ? `<div class="r3 s shkota">${esc(shKotaMetin(h))}</div>` : ""}</button>`; };
   const t = hl.toplam || {};
   return `<div class="shhsl${isk ? " shisk" : ""}"${isk ? ' aria-hidden="true"' : ""}>${hl.hesaplar.map(sat).join("")}<div class="shhs top" id="shHsTop"><div class="r1"><b>Toplam</b><span class="s">${shSayi(t.hesap_sayisi)} hesap</span></div><div class="r2 s">bugün: ilk ${shSayi(t.ilk)} · cevap ${shSayi(t.devam)} · elle ${shSayi(t.elle)} · hata ${shSayi(t.hata)}</div><div class="r3 s">${shElTop(hl.hesaplar.map((h) => shEl(h.elmas)))} · 7 gün ${shSayi(t.elmas_gun7)}</div></div></div>`
 ; }
@@ -10251,11 +10257,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.275"></script>
-<script src="durum.js?v=2.1.275"></script>
-<script src="odaemoji.js?v=2.1.275"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.275"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.275"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.275"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.276"></script>
+<script src="durum.js?v=2.1.276"></script>
+<script src="odaemoji.js?v=2.1.276"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.276"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.276"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.276"></script><!-- </sugo-veri> -->
 </body>
 </html>
