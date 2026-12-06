@@ -25,7 +25,7 @@
     ".gk-u{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;border:1px solid rgba(128,128,128,.55);font-size:11px;font-weight:600;white-space:nowrap}" +
     ".gk-u-ok{border-color:rgba(34,160,90,.7)}.gk-u-fk{border-color:rgba(210,120,20,.8)}.gk-f{margin-top:6px;min-height:40px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}" +
     ".gk-go{min-height:40px;padding:6px 16px;border-radius:8px;border:1px solid rgba(128,128,128,.7);background:rgba(128,128,128,.12);color:inherit;font:inherit;font-weight:600;cursor:pointer;opacity:1}" +
-    ".gk-go[disabled]{opacity:.6;cursor:default}.gk-s{font-size:12px;opacity:.9}.gk-er{font-size:11.5px;color:#d9534f}";
+    ".gk-go[disabled]{opacity:.6;cursor:default}.gk-s{font-size:12px;opacity:.9}.gk-n{flex:1 1 0;min-width:0;font-size:11.5px;line-height:1.3;opacity:.85;overflow-wrap:anywhere}.gk-er{font-size:11.5px;color:#d9534f}";
   var stil = function () { try { if (typeof document !== "undefined" && document.head && !document.getElementById("gkStil")) { var s = document.createElement("style"); s.id = "gkStil"; s.textContent = STIL; document.head.appendChild(s); } } catch (e) {} };
 
   /** Tek kutu → HTML ("<div" ile başlar; ana kod data-k ekler). c: sohbetin yerel durumu (gönderiliyor / hata). */
@@ -38,7 +38,9 @@
     }
     h += '<div class="gk-b">' + esc(k.etiket || "") + "</div>";
     if (k.yazardi) h += '<div class="gk-y">şunu yazardı: «' + esc(k.yazardi) + "»</div>";
-    var g = k.gonder;
+    var g = k.gonder, a = k.atla; /* 🧾 06.12: neden gitmedi (sunucu: son atlama kaydı; yoksa yok) · yalnız elle giden tür */
+    var nd = !a ? "" : a.elle ? '<span class="gk-n">otomatik değil — Gönder\'e basılırsa gider</span>' : '<span class="gk-n">' + (a.gecici ? "bekliyor: " : "neden gitmedi: ") + esc(a.metin || a.kod || "") + "</span>";
+    if (!g && nd) h += '<div class="gk-f">' + nd + "</div>";
     if (g) {
       var id = String(k.k).slice(1), busy = c && c.busy && c.busy[id], er = c && c.err && c.err[id];
       h += '<div class="gk-f">';
@@ -46,7 +48,7 @@
       else if (g.durum === "belirsiz") h += '<span class="gk-s">sonuç belirsiz · sohbete bakın</span>';
       else if (g.durum === "eskidi") h += '<span class="gk-s">eskidi</span>';
       else h += '<button type="button" class="gk-go" data-gk-go="' + esc(id) + '"' + (busy ? " disabled" : "") + ">" + (busy ? "Gönderiliyor…" : "Gönder") + "</button>";
-      h += "</div>" + (er ? '<div class="gk-er">' + esc(er) + "</div>" : "");
+      h += (g.durum === "gonderildi" ? "" : nd) + "</div>" + (er ? '<div class="gk-er">' + esc(er) + "</div>" : "");
     }
     return h + "</div>";
   }
