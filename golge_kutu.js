@@ -10,7 +10,8 @@
   if (typeof window === "undefined" || window.GolgeKutu) return;
   var YOKLA_MS = 45000, SIK_MS = 10000, TAZE_MESAJ_MS = 120000, TIK_MS = 5000, S = {}, YAZ = {}, CTX = null, nGk = 0, TIK = null;
   var esc = function (x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var hm = function (ms) { try { return new Intl.DateTimeFormat("tr-TR", { timeZone: "Asia/Baku", hour: "2-digit", minute: "2-digit" }).format(new Date(ms)); } catch (e) { return ""; } };
+  /* 🕐 06.12 (kullanıcı "Önerilerin evet"): balonlarla AYNI saat dilimi ve biçim (ana koddaki rel: cihazın yerel saati, tr-TR SS:DD) — eskiden Bakü saatiydi, balon 13:57 / kutu 14:57 görünüyordu */
+  var hm = function (ms) { try { return new Date(ms).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
   var depo = function () { try { return window.sessionStorage; } catch (e) { return null; } };
   var oku = function (conv) { YAZ[conv] = 1; try { var d = depo(), t = d && d.getItem("gk_" + conv); return t ? JSON.parse(t) : null; } catch (e) { return null; } };
   var yaz = function (conv, c) { YAZ[conv] = 1; try { var d = depo(); if (d) d.setItem("gk_" + conv, JSON.stringify({ ozet: c.ozet, kutular: c.kutular, t: c.t })); } catch (e) {} };
