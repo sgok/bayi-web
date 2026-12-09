@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.302">
+<meta name="build" content="2.1.303">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.302">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.302">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.302">
+<link rel="manifest" href="manifest.json?v=2.1.303">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.303">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.303">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -49,6 +49,12 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   header h1 { font-size: 18px; margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); display: inline-block; }
   .dot.ok { background: #22c55e; } .dot.bad { background: var(--bad); }
+  .cgc, .ozc { margin-top: 10px; } .cglim { margin: 2px 0 8px; } .cgseg { margin: 4px 0 8px; } .cgseg button { min-height: 44px; } .cgbos { padding: 8px 0; }
+  .cgr { padding: 10px 0; border-top: 1px solid var(--line); } .cgr1 { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; } .cgr1 b { overflow-wrap: anywhere; } .cgd { margin-left: auto; font-size: 12.5px; white-space: nowrap; } .cgoz { font-size: 12px; } .cgr.cgdn { opacity: .6; } .cgr.cgdn .cgd { color: var(--mut, #9ca3af); font-weight: 400; }
+  .cgr-bark_bekliyor .cgd, .cgr-belirsiz .cgd { color: #f87171; font-weight: 600; } .cgr-gonderiliyor .cgd { color: #fbbf24; } .cgbel { color: #fbbf24; } .cgesk { color: #fbbf24; margin-top: 6px; } .cgr3.cgme { color: #f87171; font-weight: 600; } .cgr3.cgbel, .cgr3.cgbn { color: #fbbf24; } .cgrozme { border-color: #f87171; color: #fca5a5; } .cgbn { color: #fbbf24; } .cgr2 { font-size: 13.5px; margin-top: 2px; overflow-wrap: anywhere; } .cgr3 { font-size: 13px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+  .cgf { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; } .cgf button { min-height: 44px; padding: 6px 12px; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; } .cgyd { margin: 0 0 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid #f59e0b; } .cgroz { margin-left: 6px; padding: 1px 8px; border-radius: 999px; border: 1px solid #f59e0b; font-size: 12px; font-weight: 600; white-space: nowrap; } .cgmh { font-size: 13px; color: var(--muted); align-self: center; } .cgdk img { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; }
+  .ozr { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .ozb { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; } .ozr button { min-height: 44px; }
+  .ozek { display: flex; gap: 8px; margin-top: 10px; } .ozek input { flex: 1; min-width: 0; min-height: 44px; } .ozek button { min-height: 44px; white-space: nowrap; }
   .gsi { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); } .gsb { margin-top: 10px; padding: 4px 12px; } .gsb .swrow { min-height: 56px; } .gsb .swrow:disabled { opacity: .6; cursor: default; } .gsb.gsm .lsw { opacity: .55; } .gsb .st { overflow-wrap: anywhere; } .gsb .st small { line-height: 1.3; min-height: 2.6em; } .gsb.gsb3 .st small { min-height: 3.9em; } .gsb .gsnot { display: block; margin-top: 4px; min-height: 1.3em; color: var(--muted); } .gsb.gsbs .st small { min-height: 0; } /* 🪙 sabit açıklama + not satırı */ /* açıklama hep 2 satır yer tutar: aç / kapa'da kart boyu değişmez */ /* 🌘 gölge soru anahtarı */
   .gmb .gms { margin: 6px 0 8px; } .gmb .gms button { min-width: 0; min-height: 44px; padding: 6px 4px; font-size: 13.5px; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; } .gmb .gms button:disabled { cursor: default; opacity: .6; } .gmb .gmk { display: grid; grid-template-rows: 18px 18px 18px; gap: 2px; margin: 2px 0 6px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; line-height: 18px; color: var(--muted); font-variant-numeric: tabular-nums; } .gmb .gmk > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } /* 👁 ikinci göz karnesi: hep iki satır yer tutar (okunuyor / veri yok / sayılar aynı boy) */
   /* 🌘 Gölge sekmeleri + 💎 elmas ayarı + elmas sırası (20.11) */
@@ -1141,7 +1147,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.302" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.303" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1150,7 +1156,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.302" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.303" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1214,7 +1220,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.302"></script>
+<script src="emoji.js?v=2.1.303"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -1503,7 +1509,7 @@ async function logout() { if (swOn()) { swBack(); return; } closeModal(); if (!(
   await api("logout", ps && ps.endpoint ? { endpoint: ps.endpoint } : {}); if (ps) { try { await ps.unsubscribe(); } catch (e) {} } } finally { /* AE: ağ / abonelik adımı hata verse de temizlik atlanmaz */ tok = ""; ["bw_tok", "bw_me", "bw_me_t", "bw_inbox", "bw_pane_om"].forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} });
   try { cacheClear(); rtBitir(); loginMsg("Çıkış yapıldı", "wait"); show("login"); } finally { oturumSil(); } } } /* önce giriş ekranı: temizlik görünür ekranı kaydırmaz */
 /** 🔐 T: çıkış / oturum düştü — kimlik, yönetici verisi ve çizilmiş ekranlar bellekten ve DOM'dan silinir (sonraki girişte me gelene kadar hiçbir yönetici öğesi kalmaz) */
-function oturumSil() { pinCache = null; try { brSil(); } catch (e) {} /* 🧾 borçlu adları */ try { ssSil(); } catch (e) {} /* 🏆 */ try { dvList = []; localStorage.removeItem("bw_dvstrip"); const d = $("dvStrip"); if (d) d.innerHTML = ""; } catch (e) {} /* 🔁 devir şeridi müşteri adı taşır */ try { oyBilet = null; oyBiletYaz(null); oyunDur(); oyAyD = null; localStorage.removeItem("bw_oyay"); oyNavCiz(); } catch (e) {} /* 🎮 oyun bileti */ /* 🔢 26.11: çıkışta PIN belleği */ try { gozSil(); } catch (e) {} /* 👁 HZ1 */ try { hhSil(); } catch (e) {} /* 💵 Haiku harcaması */ try { oknSil(); } catch (e) {} /* 🗣️ OK1 */ try { mpSil(); } catch (e) {} /* 🏆 maaş puanı */ omD = null; omBusy = false; try { localStorage.removeItem("bw_pane_om"); } catch (e) {} try { eaSil(); } catch (e) {} try { gsnSil(); } catch (e) {} try { gmSil(); } catch (e) {} try { IO.yonVeri = true; } catch (e) {} /* çıkışta Giriş/Çıkış belleği her durumda silinsin */ me = null; meGuven = false; try { yonSil(); } catch (e) {} try { ajData = null; dmData = null; coinData = null; setApStrip(""); apInboxAt = null; } catch (e) {} document.documentElement.classList.add("nyon", "ndurum"); /* çıkışta Durum sekmesi de kapanır: sonraki girişte me gelene kadar (izin bilinmiyor) görünmez */
+function oturumSil() { pinCache = null; try { if (window.GolgeNot) GolgeNot.temizle(); } catch (e) {} /* 🔒 Gölge iç notu önbelleği (gn_<sohbet>) */ try { cgSil(); } catch (e) {} /* 🌸 Çiçek / Günay listesi */ try { brSil(); } catch (e) {} /* 🧾 borçlu adları */ try { ssSil(); } catch (e) {} /* 🏆 */ try { dvList = []; localStorage.removeItem("bw_dvstrip"); const d = $("dvStrip"); if (d) d.innerHTML = ""; } catch (e) {} /* 🔁 devir şeridi müşteri adı taşır */ try { oyBilet = null; oyBiletYaz(null); oyunDur(); oyAyD = null; localStorage.removeItem("bw_oyay"); oyNavCiz(); } catch (e) {} /* 🎮 oyun bileti */ /* 🔢 26.11: çıkışta PIN belleği */ try { gozSil(); } catch (e) {} /* 👁 HZ1 */ try { hhSil(); } catch (e) {} /* 💵 Haiku harcaması */ try { oknSil(); } catch (e) {} /* 🗣️ OK1 */ try { mpSil(); } catch (e) {} /* 🏆 maaş puanı */ omD = null; omBusy = false; try { localStorage.removeItem("bw_pane_om"); } catch (e) {} try { eaSil(); } catch (e) {} try { gsnSil(); } catch (e) {} try { gmSil(); } catch (e) {} try { IO.yonVeri = true; } catch (e) {} /* çıkışta Giriş/Çıkış belleği her durumda silinsin */ me = null; meGuven = false; try { yonSil(); } catch (e) {} try { ajData = null; dmData = null; coinData = null; setApStrip(""); apInboxAt = null; } catch (e) {} document.documentElement.classList.add("nyon", "ndurum"); /* çıkışta Durum sekmesi de kapanır: sonraki girişte me gelene kadar (izin bilinmiyor) görünmez */
   for (const id of ["ajBody", "dmBody", "coinBody", "cardBody"]) { const el = $(id); if (el) el.innerHTML = SKEL[id] ? SKEL[id]() : ""; }
   for (const id of ["nkBody", "pfBody"]) { const el = $(id); if (el) el.innerHTML = ""; } /* oda: yalnız sohbet kutusu (yonSil); koltuk / dinleyici herkesin · ödenmemiş müşteri bozumu şeridi ekip verisi: kalır (girişte yer değişmesin) */ }
 
@@ -1792,6 +1798,11 @@ const GS_AN = [
   { k: "gc", kok: "gcKok", sw: "gcSw", uc: "oto_golge_coin_ayar", ls: "bw_pane_gc", satir: 0, pin: true, golgesiz: true, baslik: "🪙 Gölge coin göndersin",
     sabitAlt: "Açıkken Gölge, parası gelen müşterinin coin'ini kendisi gönderir: dekont ile banka bildirimi tutmalı (tutar, saat, tarih), kart o anda başkasına verilmemiş olmalı. Ekip yazdıysa ya da coin'i ekip gönderdiyse, müşterinin borcu varsa ya da ilk alışverişse coin size kalır ve tablet alarmı çalar.",
     pinOzet: "🪙 Gölge, parası gelen müşterinin coin'ini kendisi gönderecek. Açmak için işlem PIN'i." },
+  // 🌸 (09.12) Çiçek / Günay kartları (kullanıcı aynen: "Gölge artık çiçek ve Günay in kartlarını da versin ama bizden daha önce en az 100k almış ve tutar olarak da 30 manati geçmeyen ödemelerde coini gondersin eğer dekont da varsa"): settings.oto_golge.cg.acik (sunucu oto_golge_cg_ayar, 49).
+  //    gc kalıbı BİREBİR (otomatik coin gönderir): yalnız sahip, AÇARKEN işlem PIN'i, kapatmak PIN'siz, yedekte açılamaz, satır yoksa KAPALI. Altında salt okunur sınırlar + işlenmemiş ödemeler + özel müşteriler (cgKok).
+  { k: "gg", kok: "ggKok", sw: "ggSw", uc: "oto_golge_cg_ayar", ls: "bw_pane_gg", satir: 0, pin: true, golgesiz: true, omYok: true, baslik: "🌸 Gölge Çiçek / Günay kartlarını versin",
+    sabitAlt: "Açıkken gündüz Günel'in kartı kalmayınca Gölge Çiçek / Günay kartı verir. Bu kartlara banka bildirimi gelmez: coin yalnız dekontla gider — en az 100k almış müşteri, en çok 30 ₼, günde 1 kez, dekont sıkı taranır. Biri tutmazsa coin gitmez, telefonunuzda Bark çalar, sohbette iç not çıkar. Gece verilmez.",
+    pinOzet: "🌸 Gölge Günel'in kartı bitince Çiçek / Günay kartı verecek ve şartlar tutarsa coin'i dekontla kendisi gönderecek (en çok 30 ₼, özel müşteri 100 ₼, günde toplam 300 ₼). Açmak için işlem PIN'i. Gece verilmez." },
   // 🪪 (25.11) Başka ID'ye yükleme (kullanıcı aynen: "emin olduktan sonra göndersin coinsi ama müşteri teyidi alsın mutlaka"): settings.oto_golge.baska_id (sunucu oto_golge_baska_id_ayar; öteki alanlar korunur).
   // Kapalı gelir, yalnız sahip açar; açarken onay kartı (PIN yok); açıklama sabit (gc kalıbı); Gölge kapalıyken kilitlenmez; otomatik mesajlara dokunmaz (omYok).
   { k: "gb", kok: "gbKok", sw: "gbSw", uc: "oto_golge_baska_id_ayar", ls: "bw_pane_gb", satir: 0, golgesiz: true, omYok: true, baslik: "🪪 Başka ID'ye yükleme",
@@ -1834,11 +1845,112 @@ async function gsTik(k) { const a = gsBul(k); if (!a || a.busy || a.kartta || !i
   else if (yeni) { a.kartta = true; let ok = false; try { ok = await onayKart({ baslik: a.onay.baslik, metin: a.onay.metin.replace("{SOZ}", eaSozOzet) + (omAcik() && !a.omYok ? "\n\n🤖 Otomatik mesajlar kapanır." : ""), onay: "Aç", vazgec: "Vazgeç" }); } finally { a.kartta = false; } if (!ok) return; } // 21.11: kart açıkken ikinci dokunma arkaya ikinci kart sıralamaz
   if (a.busy || !isSahip()) return; a.busy = true; a.d = { ...onceki, acik: yeni }; gsCiz(a);
   let r = null; try { r = await api(a.uc, { acik: yeni, ...(pin ? { pin } : {}) }); } catch (e) { r = { error: "Bağlantı yok" }; }
-  a.busy = false; if (!isSahip()) { gsSil(); return; } if (r && r.pin === "wrong") pinCache = null;
-  if (r && !r.error && typeof r.acik === "boolean") { a.d = { acik: r.acik, golge_acik: typeof r.golge_acik === "boolean" ? r.golge_acik : onceki.golge_acik }; gsKaydet(a); gsCiz(a); GS_AN.filter((x) => x.gerek === a.k).forEach((x) => gsCiz(x)); if (!a.golgesiz) omGolgeDegisti(yeni && r.acik); else toast(a.k === "gc" ? (r.acik ? "🪙 Gölge coin gönderimi açıldı" : "Gölge coin gönderimi kapandı") : `${a.baslik}: ${r.acik ? "açıldı" : "kapandı"}`); } // 28.11: gb / gd / gn kendi adıyla (önceden hepsi "coin gönderimi" diyordu)
-  else { a.d = onceki; gsCiz(a); onayKart({ baslik: "Ayar kaydedilemedi", metin: String((r && r.error) || "Ayar kaydedilemedi") + "\nAnahtar eski konumuna döndü.", onay: "Tamam", vazgec: "Kapat" }); } }
+  a.busy = false; if (!isSahip()) { gsSil(); return; } const pinYanlis = !!r && (r.pin === "wrong" || r.pin === "yanlis"); if (pinYanlis) pinCache = null; /* 09.12: sözleşme {acik, golge_acik, pin:"yanlis"} (error'suz) de yanlış PIN */
+  if (r && !r.error && !pinYanlis && typeof r.acik === "boolean") { a.d = { acik: r.acik, golge_acik: typeof r.golge_acik === "boolean" ? r.golge_acik : onceki.golge_acik }; gsKaydet(a); gsCiz(a); GS_AN.filter((x) => x.gerek === a.k).forEach((x) => gsCiz(x)); if (!a.golgesiz) omGolgeDegisti(yeni && r.acik); else toast(a.k === "gc" ? (r.acik ? "🪙 Gölge coin gönderimi açıldı" : "Gölge coin gönderimi kapandı") : `${a.baslik}: ${r.acik ? "açıldı" : "kapandı"}`); } // 28.11: gb / gd / gn kendi adıyla (önceden hepsi "coin gönderimi" diyordu)
+  else { a.d = onceki; gsCiz(a); onayKart({ baslik: "Ayar kaydedilemedi", metin: String((r && r.error) || (pinYanlis ? "PIN yanlış" : "Ayar kaydedilemedi")) + "\nAnahtar eski konumuna döndü.", onay: "Tamam", vazgec: "Kapat" }); } }
 /** 🔐 Gölge anahtarlarının üçünü bellekten, önbellekten ve açık pencereden siler (çıkış / rol sahip değil) */
-function gsSil() { try { ealSil(); } catch (e) {} GS_AN.forEach((a) => { a.d = null; a.busy = false; try { localStorage.removeItem(a.ls); } catch (e) {} const k = $(a.kok); if (k) k.remove(); }); }
+function gsSil() { try { ealSil(); } catch (e) {} try { cgSil(); } catch (e) {} GS_AN.forEach((a) => { a.d = null; a.busy = false; try { localStorage.removeItem(a.ls); } catch (e) {} const k = $(a.kok); if (k) k.remove(); }); }
+// 🌸 (09.12) Çiçek / Günay: salt okunur sınırlar + işlenmemiş ödemeler (golge_cg_odemeler) + ⭐ özel müşteriler (golge_ozel_musteri). Sözleşme ~/.sugo-devir/golge/cg-sozlesme.md (49).
+//    Yalnız sahip. Coin GÖNDERME yok: satırdan sohbete gidilir, coin mevcut elle yolla (PIN) gönderilir. Önce bu cihazdaki son liste (bw_pane_cg; gsSil → cgSil ile silinir), sonra sunucu; aynıysa yeniden çizilmez.
+//    Özel müşteri ekle / kaldır PIN'li (para yolu açar); kaldırma silme değildir (sunucu kaldirildi_at yazar).
+const CG_LS = "bw_pane_cg", OZ_LS = "bw_pane_oz", CG_DURUM = { bark_bekliyor: "📳 coin gitmedi · sizde", coin_gitti: "✅ coin gitti", elle_baglandi: "✔️ elle bağlandı", gelmedi: "✖️ para gelmedi", gonderiliyor: "⏳ coin gönderiliyor", belirsiz: "⚠️ gönderim belirsiz · sizde", ekip_gonderdi: "✅ ekip gönderdi" };
+/* 10.12 (49, 0478 7ce92f98): gönderim rezervasyonu (gonderim_basla_at) → "gönderiliyor"; 2 dk'da sonuç yoksa işleyici "belirsiz" yazar (elle bakılmalı); ekip coini dekontu karşıladıysa "ekip_gonderdi".
+   Sunucu durumu ayrı alanla da verebilir (gonderim: "belirsiz" | "ekip_gonderdi" | null; gonderim_basla_at) — ikisi de okunur. İşlenmemiş = bark_bekliyor + belirsiz. */
+/* sunucu durumu (öncelik: gelmedi > elle_baglandi > coin_gitti > ekip_gonderdi > belirsiz > gonderiliyor > bark_bekliyor; sözleşme §2) olduğu gibi; ham alanlardan türetme yalnız eski biçimli cevapta (bark_bekliyor) */
+const cgDurum = (o) => { const d = String((o && o.durum) || ""), g = String((o && o.gonderim) || ""); if (d !== "bark_bekliyor") return d;
+  if (g === "ekip_gonderdi" || g === "belirsiz") return g; if (o.gonderim_basla_at && !g) return "gonderiliyor"; return d; };
+/* 10.12 (38 kararı, sözleşme §2): muhasebe_eksik = coin gitti / ekip gönderdi ama muhasebe kaydı (claim) yazılamadı, denemeler bitti → ayrı "📒⚠️ muhasebe eksik" işareti; satış elle işaretlenip claim dolunca sunucu false verir, kaybolur. İşlenmemiş sekmesinde de görünür. */
+const cgMuhEksik = (o) => !!(o && o.muhasebe_eksik === true && !o.deneme); /* 🧪 deneme satırı muhasebeye girmez */
+const cgIslenmemis = (o) => { if (!o || o.deneme) return false; /* 10.12 (38): deneme yalnız "Bugünün hepsi"nde */ const d = cgDurum(o); return d === "bark_bekliyor" || d === "belirsiz" || cgMuhEksik(o); };
+/** Bark ulaştı mı: ilk deneme başarısız (bark_deneme_at) ve henüz ulaşmadıysa "yeniden deneniyor"; Telegram'a düştüyse o */
+const cgBarkNot = (o) => !o || !o.bark_deneme_at || o.bark_at || !/^(bark_bekliyor|belirsiz)$/.test(cgDurum(o)) /* 10.12 (38 a): kapanmış satırda Bark notu yok */ ? "" : o.tg_at ? "📨 Bark ulaşmadı · şahsi Telegram'a gitti" : "📳 Bark ulaşmadı, yeniden deneniyor";
+let cgEski = 0 /* 10.12 (38 b): son okuma başarısız → "güncellenemedi" notu (son başarılı okuma zamanı cgD.t) */, cgYedek = false, cgD = null, cgHepsi = false, cgUcan = false, cgT = 0, ozD = null, ozBusy = "", ozUcan = false;
+const cgOku = (k) => { if (!isSahip()) return null; try { const x = JSON.parse(localStorage.getItem(k) || "null"); return x && typeof x === "object" ? x : null; } catch (e) { return null; } };
+const cgYaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const cgSaat = (iso) => { try { return new Date(iso).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
+const cgUid = (x) => String(x == null ? "" : x).replace(/\D/g, "");
+const cgMid = (x) => String(x == null ? "" : x).replace(/[^\w.:-]/g, "");
+function cgSatir(o) { const k = o.kart || {}, dk = o.dekont || {}, uid = cgUid(o.uid), mid = /^(beyan|devir):/i.test(String(dk.msg_id || "")) ? "" : cgMid(dk.msg_id) /* "beyan:" (müşteri ödedim dedi, dekont yok) / "devir:" (motor devretti): dekont resmi değil, 🧾 yok */, url = typeof dk.url === "string" && /^https:\/\//.test(dk.url) ? dk.url : "";
+  const kart = [k.owner, k.bank].filter(Boolean).join(" ") + (k.son4 ? " ···" + String(k.son4).replace(/\D/g, "").slice(-4) : "");
+  const dr = cgDurum(o), bn = cgBarkNot(o), ekipUyg = dr === "ekip_gonderdi" && !o.coin_send_id && (o.kaynak === "sugo_uygulama" || (o.ayrinti && o.ayrinti.kaynak === "sugo_uygulama"));
+  return `<div class="cgr cgr-${esc(dr)}${o.deneme ? " cgdn" : ""}"><div class="cgr1"><b>${esc(hsAd(o.ad) || "UID " + uid)}</b>${o.ozel ? ' <span class="cgoz">⭐ özel</span>' : ""}<span class="cgd">${o.deneme ? "🧪 DENEME · Sugo'ya coin gitmedi" /* 10.12 (49 K4): taklit gönderim "coin gitti" yazılmaz */ : esc(CG_DURUM[dr] || dr || "") + (ekipUyg ? " (Sugo uygulamasından)" : "")}</span></div>
+    <div class="cgr2">${o.azn != null ? `<b>${esc(payN(o.azn))} ₼</b>` : "tutar okunamadı"} · ${esc(kart || "kart ?")} · ${esc(cgSaat(o.at))}${o.coin && !o.deneme ? ` · ${esc(Number(o.coin).toLocaleString("tr-TR"))} coin` : ""}</div>
+    ${o.neden_metin ? `<div class="cgr3">${esc(o.neden_metin)}</div>` : ""}${dr === "belirsiz" ? `<div class="cgr3 cgbel">Coin gidip gitmediği bilinmiyor: önce sohbette ve Coins'te bakın, iki kez göndermeyin.</div>` : ""}${bn ? `<div class="cgr3 cgbn">${esc(bn)}</div>` : ""}${cgMuhEksik(o) ? `<div class="cgr3 cgme">📒⚠️ Muhasebe eksik: satış kaydı yazılamadı — satışı elle işaretleyin${o.claim_hata ? ` (${esc(String(o.claim_hata).slice(0, 120))})` : ""}</div>` : ""}
+    <div class="cgf">${uid && mid ? `<button type="button" class="cgdk" onclick="cgGit('${uid}','${mid}')">${url ? `<img src="${esc(url)}" alt="dekont" loading="lazy">` : "🧾"} Dekont</button>` : ""}${uid ? `<button type="button" onclick="cgGit('${uid}','')">💬 Sohbete git ›</button>` : ""}${cgIsaretli(o) ? `<span class="cgmh">📒 hesaba işlendi · ${esc(cgSaat(o.muhasebe_at))}</span>` : cgIsaretlenir(o) ? `<button type="button" class="cgmb" onclick="cgIsaretle(${Number(o.id)})"${cgIsBusy ? " disabled" : ""}>${cgIsBusy === Number(o.id) ? "İşaretleniyor…" : "📒 Hesaba geldi"}</button>` : ""}</div></div>`; }
+/* 📒 (09.12, 38 kararı) muhasebe işareti: para / coin GÖNDERMEZ, yalnız "hesaba geldi" (golge_cg_isaretle {id, pin}); geri alma ŞİMDİLİK YOK; "para gelmedi" satırında düğme yok */
+const cgIsaretli = (o) => !!(o && o.muhasebe_at), cgIsaretlenir = (o) => !!o && o.id != null && !o.muhasebe_at && o.durum !== "gelmedi" && !o.deneme;
+let cgIsBusy = 0;
+async function cgIsaretle(id) { id = Number(id); if (!isSahip() || cgIsBusy || !id) return; const d = cgD || cgOku(CG_LS), o = d && Array.isArray(d.odemeler) ? d.odemeler.find((x) => Number(x.id) === id) : null; if (!o || !cgIsaretlenir(o)) return;
+  if (yedekMod) { onayKart({ baslik: "Şu an işaretlenemez", metin: "Sunucu yedek modunda: muhasebe işareti yazılamaz.\nAna sunucu dönünce yeniden deneyin.", onay: "Tamam", vazgec: "Kapat" }); return; }
+  const k = o.kart || {}, kart = [k.owner, k.bank].filter(Boolean).join(" ") + (k.son4 ? " ···" + String(k.son4).replace(/\D/g, "").slice(-4) : "");
+  const pin = await askPin("Hesaba geldi", true, `📒 ${esc(hsAd(o.ad) || "UID " + cgUid(o.uid))} · ${o.azn != null ? esc(payN(o.azn)) + " ₼" : "tutar okunamadı"} · ${esc(kart || "kart ?")}: para karta geldi olarak işaretlenecek. Para ya da coin gönderilmez; işaret şimdilik geri alınamaz. İşaretlemek için işlem PIN'i.`);
+  if (!pin || !isSahip()) return; cgIsBusy = id; cgCiz();
+  let r = null; try { r = await api("golge_cg_isaretle", { id, pin }); } catch (e) { r = { error: "Bağlantı yok" }; }
+  cgIsBusy = 0; if (r && (r.pin === "wrong" || r.pin === "yanlis")) pinCache = null;
+  if (r && !r.error && r.ok) { const at = r.muhasebe_at || new Date().toISOString(), dd = cgD || d; if (dd && Array.isArray(dd.odemeler)) { dd.odemeler = dd.odemeler.map((x) => Number(x.id) === id ? { ...x, muhasebe_at: x.muhasebe_at || at, muhasebe_by: x.muhasebe_by || (me && me.name) || null } : x); cgD = dd; cgYaz(CG_LS, dd); }
+    cgCiz(); toast(r.zaten ? "📒 Zaten işaretliydi" : "📒 Hesaba geldi işaretlendi"); cgYukle(); return; }
+  cgCiz(); onayKart({ baslik: "İşaretlenemedi", metin: String((r && r.error) || "İşaretlenemedi") + "\nÖdeme işaretsiz kaldı.", onay: "Tamam", vazgec: "Kapat" }); }
+function cgHtml() { if (!isSahip()) return ""; const d = cgD || cgOku(CG_LS), l = d && Array.isArray(d.odemeler) ? d.odemeler : null;
+  const tv = d && d.tavan_azn != null ? d.tavan_azn : 300, kul = d && d.toplam_azn != null ? payN(d.toplam_azn) + " ₼" : "…", kal = d && d.kalan_azn != null ? payN(d.kalan_azn) + " ₼" : "…";
+  const gor = !l ? [] : cgHepsi ? l : l.filter(cgIslenmemis), bek = l ? l.filter(cgIslenmemis).length : 0;
+  const isz = l ? l.filter(cgIsaretlenir).length : 0, mek = l ? l.filter(cgMuhEksik).length : 0;
+  const yd = cgYedek ? `<div class="s cgyd" role="status">🛟 Yedekte — liste okunamıyor.${l ? " Aşağıdaki, bu cihazdaki son bilinen liste; yeni ödemeler görünmeyebilir." : ""} Ana sunucu dönünce kendiliğinden tazelenir.</div>` : "";
+  return `<div class="eacard cgc"><div class="eah">🌸 Çiçek / Günay · bugün${isz ? ` <span class="cgroz" title="hesaba geldi işareti bekleyen">📒 ${isz} işaretsiz</span>` : ""}${mek ? ` <span class="cgroz cgrozme" title="muhasebe kaydı yazılamayan satış">📒⚠️ ${mek} muhasebe eksik</span>` : ""}</div>
+    <div class="s cglim">${"" /* 10.12 (38 d): 30 / 100 ₼ sunucu kuralının sabit yazımı (uç yalnız günlük tavanı verir); kural değişirse burası da */}Sınırlar (değiştirilemez): ödeme başına <b>30 ₼</b> · ⭐ özel müşteri <b>100 ₼</b> · günde toplam <b>${esc(payN(tv))} ₼</b><br>Bugün kullanılan <b>${esc(kul)}</b> · kalan <b>${esc(kal)}</b></div>
+    <div class="seg cgseg" role="tablist"><button type="button" role="tab" aria-selected="${!cgHepsi}"${!cgHepsi ? ' class="on"' : ""} onclick="cgSec(false)">📳 İşlenmemiş${bek ? ` <b>${bek}</b>` : ""}</button><button type="button" role="tab" aria-selected="${cgHepsi}"${cgHepsi ? ' class="on"' : ""} onclick="cgSec(true)">Bugünün hepsi</button></div>
+    ${yd}<div class="cgl">${!l ? `<div class="s cgbos">${cgYedek ? "" : d && d.hata ? esc(d.hata) : "Liste okunuyor…"}</div>` : gor.length ? gor.map(cgSatir).join("") : `<div class="s cgbos">${cgHepsi ? "Bugün Çiçek / Günay ödemesi yok." : "İşlenmemiş ödeme yok."}</div>`}</div>
+    <div class="s">Coin gitmeyen ödemede sohbete gidip coin'i her zamanki gibi elle (PIN'le) gönderin.</div>${cgEski && l ? `<div class="s cgesk" role="status">⚠️ Güncellenemedi · son bilinen liste${d && d.t ? " (" + esc(cgSaat(new Date(d.t).toISOString())) + ")" : ""}; 30 sn'de bir yeniden denenir.</div>` : ""}</div>`; } /* not kartın EN ALTINDA: üstteki satırlar kaymaz */
+function cgCiz() { const k = $("cgKok"); if (!k) return; if (!isSahip()) { k.innerHTML = ""; k.__h = ""; return; } const h = cgHtml(); if (k.__h !== h) { k.__h = h; k.innerHTML = h; } }
+function cgSec(h) { cgHepsi = !!h; cgCiz(); }
+async function cgYukle() { if (!isSahip() || !$("cgKok") || cgUcan) return; cgUcan = true; cgT = Date.now(); let r = null; try { r = await api("golge_cg_odemeler", {}); } catch (e) { r = null; } finally { cgUcan = false; }
+  if (!isSahip()) { cgSil(); return; } const x = r && !r.error ? (Array.isArray(r.odemeler) ? r : r.report && Array.isArray(r.report.odemeler) ? r.report : null) : null;
+  cgYedek = !!(x && x.yedek) || !!(r && r.yedek === true); /* 🛟 09.12 denetim: yedekte sunucu boş liste döner — YAZILMAZ; son bilinen liste kalır, üstte uyarı (bekleyen ödeme görünmez olmasın) */
+  cgEski = x || cgYedek || (r && r.perm) ? 0 : Date.now();
+  if (x && !cgYedek) { const n = { gun: x.gun, toplam_azn: x.toplam_azn, tavan_azn: x.tavan_azn, kalan_azn: x.kalan_azn, odemeler: x.odemeler, t: Date.now() }; cgD = n; cgYaz(CG_LS, n); }
+  else if (!cgD && !cgOku(CG_LS)) cgD = { hata: r && r.perm ? "Görme yetkiniz yok." : "Liste okunamadı · sayfayı yenileyince yeniden denenir" };
+  cgCiz(); }
+setInterval(() => { if (!document.hidden && $("gp_coin") && !$("gp_coin").hidden && Date.now() - cgT > 30_000) { cgYukle(); } }, 10_000); // açıkken 30 sn'de bir
+function cgGit(uid, mid) { uid = cgUid(uid); mid = cgMid(mid); if (!uid) return; relMsg(uid);
+  if (mid) { let n = 0; const t = setInterval(() => { const el = cur === uid && document.querySelector(`#msgs .m[data-mid="${CSS.escape(mid)}"]`); if (el) { clearInterval(t); el.scrollIntoView({ block: "center" }); el.classList.add("sel"); setTimeout(() => el.classList.remove("sel"), 2500); } else if (++n > 30) clearInterval(t); }, 200); } }
+function cgSil() { cgD = null; ozD = null; cgYedek = false; ozHataAt = 0; try { localStorage.removeItem(CG_LS); localStorage.removeItem(OZ_LS); } catch (e) {} const k = $("cgKok"); if (k) { k.innerHTML = ""; k.__h = ""; } const o = $("ozKok"); if (o) { o.innerHTML = ""; o.__h = ""; } }
+// ⭐ özel müşteriler
+function ozHtml() { if (!isSahip()) return ""; const d = ozD || cgOku(OZ_LS), l = d && Array.isArray(d.musteriler) ? d.musteriler : null;
+  return `<div class="eacard ozc"><div class="eah">⭐ Özel müşteriler</div>
+    <div class="s">Seçtiğiniz müşteride Gölge dekontla ödeme başına <b>en çok 100 ₼</b>, <b>günde 1 kez</b> coin gönderir; 100k şartı ve 30 ₼ sınırı yoktur. Dekont şarttır ve yine sıkı taranır; şüphede coin gitmez, Bark çalar. Ekleme ve çıkarma işlem PIN'i ister; çıkarılan kayıt silinmez.</div>
+    <div class="ozl">${!l ? `<div class="s cgbos">${d && d.hata ? esc(d.hata) : "Liste okunuyor…"}</div>` : l.length ? l.map((m) => { const u = cgUid(m.uid); return `<div class="ozr"><div class="ozb"><b>${esc(hsAd(m.ad) || "UID " + u)}</b><span class="s">UID ${esc(u)} · ${m.bugun_kullandi ? `bugün kullandı${m.bugun_azn ? " (" + esc(payN(m.bugun_azn)) + " ₼)" : ""}` : "bugün kullanmadı"}</span></div><button type="button" onclick="ozKaldir('${u}')"${ozBusy ? " disabled" : ""}>${ozBusy === u ? "…" : "Çıkar"}</button></div>`; }).join("") : `<div class="s cgbos">Henüz özel müşteri yok.</div>`}</div>
+    <div class="ozek"><input id="ozUid" inputmode="numeric" placeholder="Müşteri UID" aria-label="Özel müşteri UID"${ozBusy ? " disabled" : ""}><button type="button" class="go" onclick="ozEkle($('ozUid').value)"${ozBusy ? " disabled" : ""}>⭐ Ekle</button></div>
+    <div class="eaerr" id="ozHata" role="alert"></div></div>`; }
+function ozCiz() { const k = $("ozKok"); if (k) { if (!isSahip()) { k.innerHTML = ""; k.__h = ""; } else { const h = ozHtml(); if (k.__h !== h) { const i0 = $("ozUid"), v = i0 ? i0.value : "", od = !!i0 && document.activeElement === i0, ss = od ? i0.selectionStart : null; k.__h = h; k.innerHTML = h; const i1 = $("ozUid"); if (i1) { i1.value = v; if (od) { try { i1.focus({ preventScroll: true }); if (ss != null) i1.setSelectionRange(ss, ss); } catch (e) {} } } } } } if (window.__pfUid) ozPfCiz(String(window.__pfUid)); } /* 09.12 denetim: yazılan UID, odak ve imleç yeniden çizimde korunur (cg yoklaması ozKok'a dokunmaz) */
+/* 09.12 denetim: okuma sürerken yazım olursa o okuma sonucu atılır (ozSurum) ve yazımdan sonra kesin yeni okuma yapılır (ozSoz bekletilir) */
+let ozSoz = null, ozTekrar = false, ozSurum = 0, ozHataAt = 0;
+function ozYukle() { if (!isSahip()) return Promise.resolve(); if (ozSoz) { ozTekrar = true; return ozSoz; }
+  ozSoz = ozYukle1().finally(() => { ozSoz = null; if (ozTekrar) { ozTekrar = false; return ozYukle(); } }); return ozSoz; }
+async function ozYukle1() { const s0 = ozSurum; ozUcan = true; let r = null; try { r = await api("golge_ozel_musteri", {}); } catch (e) { r = null; } finally { ozUcan = false; }
+  if (s0 !== ozSurum) { ozTekrar = true; return; } /* araya yazım girdi: bu eski cevap yazılmaz */
+  if (!isSahip()) { cgSil(); return; } const l = r && !r.error ? (Array.isArray(r.musteriler) ? r.musteriler : r.report && Array.isArray(r.report.musteriler) ? r.report.musteriler : null) : null;
+  if (l) { ozD = { musteriler: l, t: Date.now() }; cgYaz(OZ_LS, ozD); } else { ozHataAt = Date.now(); if (!ozD && !cgOku(OZ_LS)) ozD = { hata: r && r.perm ? "Görme yetkiniz yok." : "Liste okunamadı · sayfayı yenileyince yeniden denenir" }; }
+  ozCiz(); }
+const ozVar = (uid) => { const d = ozD || cgOku(OZ_LS); return !!d && Array.isArray(d.musteriler) && d.musteriler.some((m) => cgUid(m.uid) === cgUid(uid)); };
+/* 10.12 (38 engelleyici): askPin özeti innerHTML basar — müşteri adı (Sugo takma adı) mutlaka esc() */
+async function ozYaz(uid, ekle) { uid = cgUid(uid); const h = $("ozHata"); if (h) h.textContent = "";
+  if (!isSahip() || ozBusy) return false; if (!/^\d{4,12}$/.test(uid)) { if (h) h.textContent = "Geçerli bir UID yazın (yalnız rakam)."; return false; }
+  if (yedekMod) { onayKart({ baslik: "Şu an değiştirilemez", metin: "Sunucu yedek modunda: özel müşteri listesi yalnız okunur.\nAna sunucu dönünce yeniden deneyin.", onay: "Tamam", vazgec: "Kapat" }); return false; }
+  if (ekle && ozVar(uid)) { if (h) h.textContent = "Bu müşteri zaten listede."; return false; }
+  const ad = hsAd((people[uid] || {}).n || (inbox.find((x) => String(x.id) === uid) || {}).n || "");
+  const pin = await askPin(ekle ? "Özel müşteri ekle" : "Özel müşteriden çıkar", true, ekle ? `⭐ ${esc(ad || "UID " + uid)} özel müşteri olacak: dekontla ödeme başına en çok 100 ₼, günde 1 kez coin Gölge'den gider. Eklemek için işlem PIN'i.` : `⭐ ${esc(ad || "UID " + uid)} özel müşteri listesinden çıkacak (kayıt silinmez). Çıkarmak için işlem PIN'i.`);
+  if (!pin || !isSahip()) return false; ozBusy = uid; ozCiz();
+  let r = null; try { r = await api("golge_ozel_musteri", ekle ? { ekle: uid, ...(ad ? { ad } : {}), pin } : { kaldir: uid, pin }); } catch (e) { r = { error: "Bağlantı yok" }; }
+  ozBusy = ""; ozSurum++; if (r && (r.pin === "wrong" || r.pin === "yanlis")) pinCache = null;
+  if (ozSoz) { try { await ozSoz; } catch (e) {} } /* sürmekte olan eski okuma bitsin (sonucu atılır) */
+  if (r && !r.error && r.ok) { toast(ekle ? "⭐ Özel müşteri eklendi" : "Özel müşteriden çıkarıldı"); if ($("ozUid") && ekle) $("ozUid").value = ""; await ozYukle(); return true; }
+  ozCiz(); onayKart({ baslik: "Kaydedilemedi", metin: String((r && r.error) || "Kaydedilemedi") + "\nÖzel müşteri listesi değişmedi.", onay: "Tamam", vazgec: "Kapat" }); return false; }
+const ozEkle = (uid) => ozYaz(uid, true), ozKaldir = (uid) => ozYaz(uid, false);
+// ⭐ profil kartında kısayol (kişi bazında Gölge anahtarının altında; yalnız sahip): dokununca ekle / çıkar (PIN)
+function ozPfRow(uid) { const d = ozD || cgOku(OZ_LS), bilinmez = !d || !Array.isArray(d.musteriler), var_ = !bilinmez && ozVar(uid), busy = ozBusy === uid;
+  return swPasif(swHtml("ozSw", "⭐ Özel müşteri (Çiçek / Günay)", esc(bilinmez ? (d && d.hata ? d.hata : "Durum okunuyor…") : var_ ? "Açık: dekontla ödeme başına 100 ₼'a kadar, günde 1 kez coin Gölge'den gider" : "Kapalı: olağan kurallar (100k şartı, 30 ₼)"), var_, `ozTik('${cgUid(uid)}')`), bilinmez || busy || !!ozBusy, busy ? 'aria-busy="true"' : ""); }
+function ozPfHtml(uid) { uid = cgUid(uid); if (!isSahip() || !uid) return ""; if (!ozSoz && Date.now() - ozHataAt > 60_000 && (!ozD || Date.now() - (ozD.t || 0) > 60_000)) setTimeout(ozYukle, 0); /* hata sonrası 60 sn yeniden denenmez (profil her çizilişte istek yok) */ return `<div id="ozPf">${ozPfRow(uid)}</div>`; }
+function ozPfCiz(uid) { const k = $("ozPf"); if (!k || String(window.__pfUid) !== String(uid)) return; const h = ozPfRow(uid); if (k.__h !== h) { k.__h = h; k.innerHTML = h; } }
+async function ozTik(uid) { await ozYaz(uid, !ozVar(uid)); ozPfCiz(uid); }
 // 🌘 Ayarlar › Gölge (20.11): üç gölge anahtarı (yalnız ajans sahibi) + "🤖 Otomatik mesajlar" bölümü. KURAL: biri açıksa öteki kapalı (sunucu da böyle zorlar: bayi-web auto_msgs_save / oto_golge_*_ayar; gönderim kapısı autoReply / card_after).
 // "Gölge açık" = soru / kart / elmas anahtarlarından en az biri açık. Otomatik mesaj anahtarı AÇILIRKEN Gölge açıksa yalnız sahip açabilir (onay kartı → golge_kapat: true; üç gölge anahtarı kapanır).
 // Sahip değilse (oto_ayar izni) Gölge açıkken anahtar kilitli. Önce bu cihazdaki son bilinen değer (bw_pane_om; çıkışta silinir), sonra sunucu sessizce tazeler; değişmediyse yeniden çizilmez. Yer tutucu hep aynı boyda (gsb3).
@@ -2155,7 +2267,7 @@ async function gmSec(sg) { if (gmBusy || gmKartta || !isSahip() || !gmD || gmD.s
   } finally { gmKartta = false; }
   if (!ok || !gmD || gmD.saglayici === sg) return;
   await gmYaz({ saglayici: sg }, (d) => d.saglayici === "haiku" ? "Model: Claude" : "Model: sunucudaki Gemma"); }
-function golgeDolur() { if (isSahip()) { gsYukle(); gsnYukle(); gmYukle(); ealYukle(); } omYukle(); eaYukle(); hhYukle(); golgeSekUygula(); }
+function golgeDolur() { if (isSahip()) { gsYukle(); cgYukle(); ozYukle(); gsnYukle(); gmYukle(); ealYukle(); } omYukle(); eaYukle(); hhYukle(); golgeSekUygula(); }
 // 💵 (22.11) Gölge sayfasının başında Haiku harcaması (dolar, tahmini). Kullanıcı (aynen): "Web bayi gölge ayarında haikunun bugüne kadar ne kadar harcadığı
 //   bugün o saate kadar ne harcadığı aylık haftalık günlük gibi yazsın dolar cinsinden". Sunucu haiku_harcama (_shared/haikuharcama.ts; fiyat orada, tek sabit).
 //   Gölge sayfasını gören (sahip ya da oto_ayar) görür. Önce bu cihazdaki son bilinen (bw_haiku_hh; çıkışta silinir), sonra sunucu; aynıysa yeniden çizilmez.
@@ -2687,7 +2799,7 @@ function golgePage() { if (!me || !(isSahip() || can("oto_ayar"))) return; const
   sheet("golge", `<h3>🌘 Gölge</h3><div class="gsi">Gölge açıkken otomatik mesajlar kapalıdır; biri açılınca öteki kapanır.</div>
     <div id="hhKok">${hhHtml()}</div>
     <div class="seg ${sh ? "seg3 " : ""}gsek" role="tablist">${gpSekler().map((k) => `<button type="button" role="tab" data-gsek="${k}" aria-selected="${k === gpSek}"${k === gpSek ? ' class="on"' : ""} onclick="golgeSekSec('${k}')">${ad[k]}</button>`).join("")}</div>
-    ${sh ? `<div class="gpn" id="gp_coin" role="tabpanel"${gz("coin")}>${kok(gsBul("gs"), gsBul("gk"), gsBul("gc"), gsBul("gb"), gsBul("gd"), gsBul("gn"))}<div id="gsnKok"></div><div id="gmKok"></div><button type="button" class="fullbtn gmtbtn" onclick="gmtAc()">✏️ Gölge'nin müşteri metinleri ›</button></div>` : ""}
+    ${sh ? `<div class="gpn" id="gp_coin" role="tabpanel"${gz("coin")}>${kok(gsBul("gs"), gsBul("gk"), gsBul("gc"), gsBul("gg"))}${kok(gsBul("gb"), gsBul("gd"), gsBul("gn"))}<div id="gsnKok"></div><div id="gmKok"></div><button type="button" class="fullbtn gmtbtn" onclick="gmtAc()">✏️ Gölge'nin müşteri metinleri ›</button><div id="ozKok">${ozHtml()}</div><div id="cgKok">${cgHtml()}</div></div>` : ""}
     <div class="gpn" id="gp_elmas" role="tabpanel"${gz("elmas")}><div id="eaKok"><div id="eaDurum"></div>${sh ? kok(gsBul("ge"), gsBul("gz"), gsBul("gp"), gsBul("ga")) : ""}<div id="eaForm"></div>${sh ? `<div id="ealKok"></div>` : ""}</div></div>
     <div class="gpn" id="gp_oto" role="tabpanel"${gz("oto")}><div id="omKok"></div></div>`); if (!setOn()) golgeDolur(); } // ayarlarda: setRender doldurur (geri dönüşte de)
 // 👥 Gruplar (W19, 16.11): bayi hesabının Sugo grupları ("AZ Opera", aile grubu) — YALNIZ yönetici, SALT OKUNUR (yazma kutusu yok, okunmamış sayısı yok).
@@ -4656,6 +4768,7 @@ function renderChat(scroll) {
   }
   for (const p of rpend) if (p.c === cur && Date.now() - p.at < 60_000) items.push({ k: "p" + p.at, at: p.at, html: `<div class="m me ${p.fail ? "fail" : "pend"}">${emo(esc(p.t || ""))}<div class="tm">${p.fail ? "❌ gitmedi: " + esc(p.fail) : "⏳ gönderiliyor…"}</div></div>` });
   try { if (window.GolgeKutu && cur && !isSys(cur)) { const gc = String(cur); GolgeKutu.ekle(items, { conv: gc, sahip: () => isSahip(), api: api, yenile: () => { if (cur === gc) renderChat(false); }, aktif: () => cur === gc && !document.hidden }); } } catch (e) {} // 🌘 gölge kutusu (yalnız sahip, her çizimde CANLI denetlenir: sahip değilse bağlam / önbellek temizlenir; dosya yüklenmezse / hata olursa sohbet aynen)
+  try { if (window.GolgeNot && cur && !isSys(cur)) { const gc = String(cur); GolgeNot.ekle(items, { conv: gc, api: api, yenile: () => { if (cur === gc) renderChat(false); }, aktif: () => cur === gc && !document.hidden }); } } catch (e) {} /* 🔒 Gölge iç notu (09.12 Çiçek / Günay): yalnız ekip görür, balon değil → alıntı / kopyala / ilet görmez; yetkiyi sunucu verir */
   items.sort((a, b) => a.at - b.at);
   let lastDay = "", h = "";
   for (const it of items) { const d = new Date(it.at).toLocaleDateString("tr-TR"); if (d !== lastDay) { h += `<div class="day" data-k="d${d}">${d}</div>`; lastDay = d; }
@@ -5230,7 +5343,7 @@ async function fiAc(be) { const x = ((cbD && cbD.bekleyen) || []).find((y) => Nu
   fiAc.l = l; fiAc.x = x; L.innerHTML = l.length ? l.map(fiSatir).join("") : `<div style="padding:16px;text-align:center">Uygun açık sipariş yok.<div class="s" style="margin-top:6px">Borçlunun (ya da Gölge'nin teyitli başka ID'sinin) bildirimden 1 saat öncesinden beri açık satışı bulunmuyor.</div></div>`; }
 async function fiSec(oid) { const x = fiAc.x, a = (fiAc.l || []).find((y) => String(y.order_id) === oid); if (!x || !a || fiBusy) return; const be = Number(x.bank_event_id);
   if (!(await onayKart({ baslik: "Fazla bu siparişe yazılsın mı?", metin: `${azn(Number(a.missing_azn) || 0)} bu siparişe yazılacak:\n${a.buyer_name || "UID " + a.buyer_uid} · ${nf(Number(a.coins) || 0)} coin · sipariş ${a.order_id}\nSipariş tarihi: ${fiBaku(a.ordered_at)}\nOtomatik işaret sayılır: ekip geri alamaz, yalnız yönetici 'Geri al' ile geri alabilir. Geri alınırsa para borçta kalır, fazlası bu ekrandan yeniden bağlanır.`, ayrinti: "Onaydan sonra işlem PIN'i istenir.", onay: "Devam", vazgec: "Vazgeç", tehlike: true }))) return;
-  const pin = await askPin("Fazlayı siparişe işaretlemek için işlem PIN'iniz", false, `🧾 ${azn(Number(a.missing_azn) || 0)} → sipariş ${a.order_id}`); if (!pin) return;
+  const pin = await askPin("Fazlayı siparişe işaretlemek için işlem PIN'iniz", false, `🧾 ${esc(azn(Number(a.missing_azn) || 0))} → sipariş ${esc(String(a.order_id))}`); if (!pin) return;
   fiBusy = true; let r = null; try { r = await api("fazla_isaret", { bank_event_id: be, order_id: String(a.order_id), pin }); } catch (e) { r = { error: "Bağlantı yok" }; } finally { fiBusy = false; }
   if (r && r.pin === "wrong") pinCache = null;
   if (r && !r.error) { toast("✅ " + (typeof r.ok === "string" ? r.ok : "İşaretlendi")); cbAc(); return; }
@@ -8347,7 +8460,7 @@ const gkGorur = () => isSahip() && yonOk();
 function gkRow(uid) { const v = gkD[uid], busy = gkBusy === uid, bilinmez = v !== true && v !== false;
   const alt = v === "hata" ? "Durum okunamadı · profili yenileyince yeniden denenir" : bilinmez ? "Durum okunuyor…" : v ? "Açık: Gölge bu kişinin mesajlarına bakar" : "Kapalı: Gölge bu kişiye bakmaz (soru, kart, elmas, coin dahil)";
   return swPasif(swHtml("gkSw", "🌘 Gölge bu kişiye baksın", esc(alt), v !== false, `gkTik('${String(uid).replace(/\D/g, "")}')`), bilinmez || busy, busy ? 'aria-busy="true"' : ""); }
-function gkPfHtml(uid) { uid = String(uid); if (!gkGorur() || gkD[uid] === "yok") return ""; setTimeout(() => gkYukle(uid), 0); return `<div class="pfgk" id="gkKutu">${gkRow(uid)}</div>`; }
+function gkPfHtml(uid) { uid = String(uid); if (!gkGorur() || gkD[uid] === "yok") return ""; setTimeout(() => gkYukle(uid), 0); const oz = ozPfHtml(uid); return `<div class="pfgk" id="gkKutu">${gkRow(uid)}</div>${oz ? `<div class="pfgk">${oz}</div>` : ""}`; } /* ⭐ 09.12 özel müşteri kısayolu */
 function gkCiz(uid) { const k = $("gkKutu"); if (!k || String(window.__pfUid) !== String(uid)) return; if (!gkGorur() || gkD[uid] === "yok") { k.remove(); return; } const h = gkRow(uid); if (k.__h !== h) { k.__h = h; k.innerHTML = h; } } // değişmeyen yeniden çizilmez
 async function gkYukle(uid) { if (!gkGorur() || gkUcan[uid] || gkBusy === uid) return; if (gkAt[uid] && Date.now() - gkAt[uid] < 20_000 && (gkD[uid] === true || gkD[uid] === false)) return;
   gkUcan[uid] = 1; let r = null; try { r = await api("oto_golge_kisi_ayar", { conv: uid }); } catch (e) { r = null; } finally { delete gkUcan[uid]; }
@@ -10408,11 +10521,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.302"></script>
-<script src="durum.js?v=2.1.302"></script>
-<script src="odaemoji.js?v=2.1.302"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.302"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.302"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.302"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.303"></script>
+<script src="durum.js?v=2.1.303"></script>
+<script src="odaemoji.js?v=2.1.303"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.303"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.303"></script><script src="golge_icnot.js?v=2.1.303"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.303"></script><!-- </sugo-veri> -->
 </body>
 </html>
