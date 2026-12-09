@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.291">
+<meta name="build" content="2.1.292">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.291">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.291">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.291">
+<link rel="manifest" href="manifest.json?v=2.1.292">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.292">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.292">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1140,7 +1140,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.291" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.292" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1149,7 +1149,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.291" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.292" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1213,7 +1213,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.291"></script>
+<script src="emoji.js?v=2.1.292"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -2399,7 +2399,7 @@ async function oyAyTik() { if (oyAyBusy || oyAyD === null || !isSahip()) return;
 async function oyHesapSec(h) { if (oySanal && oyAyD && oyAyD.hesap === h) { oySanalSec(false); return; } // 🧪 sanaldan aynı gerçek hesaba dönüş: sunucuya yazmaz
   if (oyAyBusy || !isSahip() || !oyAyD || oyAyD.hesap === h) return;
   const ok = await onayKart({ baslik: h === "bayi" ? "Oyunlar bayi hesabına geçsin mi?" : "Oyunlar Selçuk hesabına geçsin mi?", metin: h === "bayi" ? "Bahisler BAYİ hesabının (109476943) coin bakiyesinden düşer. Bağlantı birkaç saniye içinde bayi hesabıyla yeniden kurulur." : "Bahisler Selçuk hesabının (292920445) coin bakiyesinden düşer.", onay: "Evet, geç", vazgec: "Vazgeç" });
-  if (!ok) return; if (oySanal) oySanalSec(false); oyAyBusy = true; try { if (await oyAyKaydet({ hesap: h }, (a) => a.hesap === "bayi" ? "🏪 Oyunlar bayi hesabında" : "👤 Oyunlar Selçuk hesabında")) { oyOz = {}; oyMsg = "⏳ hesap değişiyor…"; const k = $("oyKok"); if (k) k.innerHTML = oyHtml(oySek); } } finally { oyAyBusy = false; } oyHesapCiz(); }
+  if (!ok) return; if (oySanal) oySanalSec(false); oyAyBusy = true; try { if (await oyAyKaydet({ hesap: h }, (a) => a.hesap === "bayi" ? "🏪 Oyunlar bayi hesabında" : "👤 Oyunlar Selçuk hesabında")) { oyOz = {}; oyStokSon = null; oyMsg = "⏳ hesap değişiyor…"; const k = $("oyKok"); if (k) k.innerHTML = oyHtml(oySek); } } finally { oyAyBusy = false; } oyHesapCiz(); }
 function oyHesapCiz() { const h = oySanal ? "sanal" : (oyAyD && oyAyD.hesap) || "selcuk"; document.querySelectorAll("[data-oyhs]").forEach((b) => { const on = b.dataset.oyhs === h; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
 // 🎮 (28.11) Ayarlar › Yönetim › Oyunlar — Sugo mini oyunları SELÇUK hesabıyla (yalnız ajans sahibi, kendi hesabında; sunucu: _shared/oyun.ts, yalnız Contabo).
 // Kullanıcı (aynen): "oyunlarda pin gerekmesin pinsiz oynanabilsin sadece o sekmeye geçerken pin istesin" → sayfaya her girişte PIN (oyun_ac → bilet), bahis / topla PIN'siz.
@@ -2427,7 +2427,7 @@ function oyunDolur() { if (oyBilet) { oyYokla(); return; } if (oyPinAcik) return
     let r = null; try { r = await api("oyun_ac", { pin }); } catch (e) { r = { error: "Bağlantı yok" }; }
     if (!oyTop()) return; if (r && r.bilet) { oyBilet = r.bilet; oyBiletYaz(r.bilet); oyYokla(); return; }
     toast((r && r.error) || "Açılamadı", true); if (r && r.pin === "wrong") oyunDolur(); else setClose(); }); }
-function oyunDur() { clearTimeout(oyT); oyT = null; clearInterval(oySay); oySay = null; oyAkisKapat(); }
+function oyunDur() { oyStokSon = null; clearTimeout(oyT); oyT = null; clearInterval(oySay); oySay = null; oyAkisKapat(); }
 // 📡 (28.11, kullanıcı: "hızlı olsun gecikme 0 a yakın olsun") Canlı akış: sugo-oyun her Sugo mesajında özeti iter (vps.sgok.dev/oyun/akis,
 // bilet X-Oyun-Bilet başlığında). Akış açıkken yoklama yalnız 4 sn'de bir (bileti canlı tutar); akış koparsa 3 sn sonra yeniden, arada eski yoklama.
 let oyAk = null, oyAkBekle = 0;
@@ -2529,7 +2529,17 @@ function oyHtml(k) { // iskelet: boyları sabit; değerler oyCiz'le dolar
   return `${ust}<div class="oyakim" id="oyAkim"></div><div class="oyakimn">🎯 Sunucu tahmini: saat, bahis / havuz, kişi, önceki eller · etkiler küçük, garanti değil · her tahmin kaydedilir</div>${chip}<div class="oyal n${OY_ALAN[k].length}${oyn ? "" : " izle"}" id="oyAl">${OY_ALAN[k].map(([i, ad]) => `<button type="button" data-oyal="${i}" onclick="oyBas(${i})" disabled><span>${ad}</span><small data-c>–</small><small data-h>–</small><small class="oyben" data-b></small></button>`).join("")}</div>
     <div class="oygec" id="oyGec"></div><div class="oymsg" id="oyMsg"></div>`; }
 function oySet(id, v, html) { const e = $(id); if (!e) return; if (html) { if (e.__h !== v) { e.__h = v; e.innerHTML = v; } } else if (e.textContent !== v) e.textContent = v; }
+/* 🪙 09.12 kullanıcı (aynen): "coins miktarı anında güncellenmiyor hem üst menü barda hemde coins sekmesinde sanki 15 saniye geriden geliyor gibi". Ölçüm: oyundaki
+   bahis / kazanç bayi bakiyesini değiştiriyor ama üst bant / Coins ancak 60 sn'lik sunucu okuyucusunun sinyaliyle yenileniyordu (ortalama ~30 sn geri). Oyun servisi AYNI
+   cüzdanın bakiyesini Sugo'dan anlık biliyor (oyun.bakiye = panel_snapshots, 09.12 karşılaştırma) → oyunlar BAYİ hesabındayken oyun bakiyesi DEĞİŞTİĞİNDE sunucu özeti (iyimser değer DEĞİL:
+   oyOz ham, Sugo'nun bildirdiği) üst bandı ve Coins bakiyesini o an yazar. Sanal / Selçuk hesabı / bağlantı kapalı / hesap değişirken yazılmaz. Ek çağrı yok. */
+let oyStokSon = null, oyStokCizAt = 0, oyStokT = 0;
+function oyStokYaz(k) { const o = oyOz[k]; if (oySanal || !o || o.baglanti !== "acik" || o.hesap !== "bayi" || !oyAyD || oyAyD.hesap !== "bayi" || !can("coins")) return;
+  const v = Number(o.bakiye); if (o.bakiye == null || !Number.isFinite(v) || v === oyStokSon) return; const ilk = oyStokSon === null; oyStokSon = v; if (ilk) return; /* ilk görülen değer yazılmaz (oyun bağlantısı başka yoldan gönderimden habersiz eski kalmış olabilir); yalnız Sugo yeni bakiye bildirince */ hStockYaz(v);
+  if (coinData) { coinData.stock = v; const h = $("hStock"); if (h && !ustSabit()) h.style.color = coinData.low_coin > 0 && v < coinData.low_coin ? "#f87171" : "";
+    if (curTab === "coin" && !document.hidden) { clearTimeout(oyStokT); oyStokT = setTimeout(() => { oyStokCizAt = Date.now(); if (curTab === "coin") renderCoins(); }, Math.max(0, 1000 - (Date.now() - oyStokCizAt))); } } }
 function oyCiz() { const k = oySek, o = oyGor(k); if (!o || !$("oyKok")) return; // 🧪 sanalda bakiye / benim / son tur sanal defterden
+  oyStokYaz(k);
   { /* 💸 08.12: bahsimizin olduğu tur bitince (sonraki tur başladı) oyun geliri (Coins kartı + Özellikler) bir kez yeniden okunur: bahisli tur başına 1 çağrı, bahissiz turda 0 */
     const ben = oySanal ? false : k === "roket" ? Object.values((o.roket && o.roket.bets) || {}).some((x) => x && Number(x.bet) > 0) : Object.values(o.benim || {}).some((x) => Number(x) > 0);
     if (ben && o.tur != null) oyBenTur = o.tur; else if (oyBenTur != null && o.tur != null && o.tur !== oyBenTur) { oyBenTur = null; setTimeout(() => ogYukle(true), 1500); } }
@@ -10350,11 +10360,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.291"></script>
-<script src="durum.js?v=2.1.291"></script>
-<script src="odaemoji.js?v=2.1.291"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.291"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.291"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.291"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.292"></script>
+<script src="durum.js?v=2.1.292"></script>
+<script src="odaemoji.js?v=2.1.292"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.292"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.292"></script><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.292"></script><!-- </sugo-veri> -->
 </body>
 </html>
