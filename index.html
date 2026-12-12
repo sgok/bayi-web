@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.320">
+<meta name="build" content="2.1.321">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.320">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.320">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.320">
+<link rel="manifest" href="manifest.json?v=2.1.321">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.321">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.321">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -860,11 +860,10 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .rkgec.ru, .rkgec.ag { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; min-height: 0; } .rkgec.ru .rk, .rkgec.ag .rk { min-width: 0; padding: 4px 0; font-size: 13px; }
   .rkgec .rk.as { border-color: #f0b400; background: #d99a00; color: #fff; } .rkgec .rk.kp { border-color: #3b82f6; background: #2563eb; color: #fff; } .rkgec .rk.be { border-color: #1fa463; background: #17924f; color: #fff; }
   .rkgec .rk.ilk { box-shadow: 0 0 0 2px #fff inset; }
-  .rkgec .rk { position: relative; } .rkgec { padding: 4px; margin: -4px; } /* 🎯 rozetler için üstte pay (yükseklik aynı: margin ile denk) */
+  .rkgec .rk { position: relative; } .rkgec { padding: 4px 4px 0; margin: -4px -4px 0; } /* 🎯 rozetler için üstte pay (yükseklik aynı: margin ile denk) */
   .rkis { position: absolute; top: -5px; right: -4px; width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #14141a; font: normal 700 9px/11px system-ui, sans-serif; text-align: center; color: #fff; pointer-events: none; }
   .rkis.cy { background: #1fa463; } .rkis.cs { background: #e0a800; } .rkis.ck { background: #e5484d; }
   .rkis:not(.ok) { background: #14141a !important; color: #c9c9d4; border-width: 2px; line-height: 10px; } .rkis.cy:not(.ok) { border-color: #1fa463; } .rkis.cs:not(.ok) { border-color: #e0a800; } .rkis.ck:not(.ok) { border-color: #e5484d; }
-  .rkor { position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); min-width: 16px; height: 10px; padding: 0 2px; border-radius: 5px; box-sizing: border-box; border: 1.5px solid #3b9cff; background: #14141a; color: #9fd0ff; font: normal 700 7.5px/7px system-ui, sans-serif; text-align: center; pointer-events: none; } .rkor.ok { background: #3b9cff; color: #fff; border-color: #14141a; } /* 🎯 oran tahmini işareti (alt orta) */
   .rkis.t20 { right: auto; left: -4px; border-radius: 3px; width: 13px; height: 13px; line-height: 10px; }
   .oysay { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13px; color: var(--muted); } .oysay .rk { padding: 2px 8px; border-radius: 8px; border: 1.5px solid; color: #fff; font-weight: 600; }
   .oysay .rk.k { border-color: #e5484d; background: #c9353a; } .oysay .rk.s { border-color: #e0a800; background: #c99400; } .oysay .rk.y { border-color: #1fa463; background: #17924f; }
@@ -873,8 +872,8 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .oyakim .ik { font-size: 22px; } .oyakim b { font-size: 15px; display: block; } .oyakim small { color: rgba(255,255,255,.8); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .oyakim > span:last-child { min-width: 0; flex: 1; } .oyakim .oygad { font-size: 12px; font-weight: 600; opacity: .85; display: inline; } .oyakim small.oytablo { font-size: 10.5px; letter-spacing: -0.1px; }
   .oyakim.y { border-color: #1fa463; background: linear-gradient(135deg, #17924f, #0f6b3a); } .oyakim.s { border-color: #e0a800; background: linear-gradient(135deg, #c99400, #8f6a00); } .oyakim.k { border-color: #e5484d; background: linear-gradient(135deg, #c9353a, #8e2226); }
   .oyakim.k, .oyakim.s, .oyakim.y { color: #fff; font-size: 13px; } /* 02.12 (yönetici): genel ".k { color: muted; font-size: 12px }" kırmızı kutunun başlığını soluk leylak yapıyordu */
-  .oyyon { height: 106px; box-sizing: border-box; margin: 0 0 6px; padding: 5px 10px; border-radius: 10px; border: 1.5px solid #4a4a58; border-left-width: 5px; font-size: 12px; line-height: 16px; overflow: hidden; } /* 🧭 12.12 örüntü şeridi: sabit yükseklik (kayma yok) */
-  .oyyon b { display: block; font-size: 12.5px; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .oyyon small { display: block; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .oyyon .oyyar { font-weight: 400; color: var(--muted); } .oyyon small.oy20 { color: var(--text); } .oyyon small.oyor { color: #9fd0ff; } .oyyon b.oy20 { font-size: 12.5px; }
+  .oyyon { height: 90px; box-sizing: border-box; margin: 0 0 6px; padding: 5px 10px; border-radius: 10px; border: 1.5px solid #4a4a58; border-left-width: 5px; font-size: 12px; line-height: 16px; overflow: hidden; } /* 🧭 12.12 örüntü şeridi: sabit yükseklik (kayma yok) */
+  .oyyon b { display: block; font-size: 12.5px; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .oyyon small { display: block; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .oyyon .oyyar { font-weight: 400; color: var(--muted); } .oyyon small.oy20 { color: var(--text); } .oyyon b.oy20 { font-size: 12.5px; }
   .oyyon.rk { border-left-color: #e5484d; } .oyyon.rs { border-left-color: #e0a800; } .oyyon.ry { border-left-color: #1fa463; } .oyyon.rg { border-left-color: #c8c8d0; } .oyyon.soluk.rk { border-left-color: rgba(229,72,77,.45); } .oyyon.soluk.rs { border-left-color: rgba(224,168,0,.45); } .oyyon.soluk.ry { border-left-color: rgba(31,164,99,.45); } .oyyon.soluk.rg { border-left-color: rgba(200,200,208,.4); } /* hafif / çok zayıf: soluk çerçeve */
   .oyakimn { margin: -4px 0 8px; font-size: 11px; color: var(--muted); }
   .rkgec .rk.sy, .oysay .rk.sy { border-color: #6b6b78; background: #0b0b0f; color: #fff; }
@@ -1157,7 +1156,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.320" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.321" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1166,7 +1165,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.320" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.321" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1230,7 +1229,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.320"></script>
+<script src="emoji.js?v=2.1.321"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -2686,7 +2685,7 @@ function oyCiz() { const k = oySek, o = oyGor(k); if (!o || !$("oyKok")) return;
       if (g) { const yaz = b && b.bet > 0 && o.asama === "BET" ? "+ Bahis ekle" : "Bahis yap"; if (g.textContent !== yaz) g.textContent = yaz; g.disabled = !bet; }
       if (tg) { const yz = topla ? "Topla ×" + (oyRkSimdi(o) || "") : "Topla"; if (tg.textContent !== yz) tg.textContent = yz; tg.disabled = !topla; } }); // 🔁 aynı tarafa tekrar bahis serbest; basışlar sıraya girer (oyKuyruk)
     // 🎨 (28.11, kullanıcı) son 50 (önce 30; "diğerleri gibi") · ≥ 2.00 yeşil, ≥ 5.00 sarı, ≥ 10.00 kırmızı (çerçeve + zemin, yazı beyaz) · 2.00 altı soluk gri
-    oySet("oyGec", (o.gecmis || []).length ? `${oyRkSayim(o.gecmis)}${oyRkTah(o)}<div class="rkgec">${(() => { const is = typeof o.isaret === "string" ? o.isaret.split(",") : [], io = typeof o.isaret_or === "string" ? o.isaret_or.split(",") : []; return o.gecmis.slice(0, oyGecN()).map((x, i) => { const v = Number(x), c = oyRkSinif(v), [a, b] = String(is[i] || "").split(":"); /* 12.12 gece (kullanıcı: "ne patladı gri de görünmüyor, o da görünsün"): gri gelen elde de söylenen renk rozeti çizilir; rozet rengi = söylenen, çip rengi = gelen */ return `<span class="rk${c ? " " + c : ""}"${a || b || io[i] ? ` title="${esc([oyIsTit(a, "🧭"), oyIsTit(b, "📊"), oyOrTit(io[i])].filter(Boolean).join(" · "))}"` : ""}>${esc(Number.isFinite(v) ? v.toFixed(2) : String(x))}${oyIsRoz(a, "")}${oyIsRoz(b, " t20")}${oyOrRoz(io[i])}</span>`; }).join(""); })()}</div>${oyGecDug(o.gecmis)}` : "", true);
+    oySet("oyGec", (o.gecmis || []).length ? `${oyRkSayim(o.gecmis)}${oyRkTah(o)}<div class="rkgec">${(() => { const is = typeof o.isaret === "string" ? o.isaret.split(",") : []; return o.gecmis.slice(0, oyGecN()).map((x, i) => { const v = Number(x), c = oyRkSinif(v), [a, b] = String(is[i] || "").split(":"); /* 12.12 gece (kullanıcı: "ne patladı gri de görünmüyor, o da görünsün"): gri gelen elde de söylenen renk rozeti çizilir; rozet rengi = söylenen, çip rengi = gelen */ return `<span class="rk${c ? " " + c : ""}"${a || b ? ` title="${esc(oyIsTit(a, "🧭") + (b ? " · " + oyIsTit(b, "📊") : ""))}"` : ""}>${esc(Number.isFinite(v) ? v.toFixed(2) : String(x))}${oyIsRoz(a, "")}${oyIsRoz(b, " t20")}</span>`; }).join(""); })()}</div>${oyGecDug(o.gecmis)}` : "", true);
   } else { const kz = new Set(k === "aslan" ? (o.sonuc && o.sonuc.win_item ? [o.sonuc.win_item] : []) : ((o.sonuc && o.sonuc.win_items) || []));
     document.querySelectorAll("#oyAl [data-oyal]").forEach((b) => { const i = b.dataset.oyal, c = (o.carpan || {})[i];
       b.querySelector("[data-c]").textContent = c ? "×" + c : "–"; b.querySelector("[data-h]").textContent = "havuz " + oySay1((o.havuz || {})[i] || 0);
@@ -2706,9 +2705,6 @@ const oyGecN = () => (oyGecCok ? 100 : 50);
    tanım şeritteki isabetle AYNI (söylenen renk VEYA ÜSTÜ). Çipin sağ üst köşesinde 🧭 rozeti (söylenen renk, ✓ / ✗), sol üstte 📊 (20'lik konuştuysa). Mutlak konum: liste büyümez, kayma yok. */
 const oyIsTit = (k, ik) => { if (!k) return ""; const r = k.toLowerCase(), ad = { y: "yeşil", s: "sarı", k: "kırmızı" }[r] || r; return `${ik} ${ad} dedi · ${k === r ? "tutmadı" : "tuttu"}`; };
 const oyIsRoz = (k, ek) => { if (!k) return ""; const r = k.toLowerCase(), ok = k !== r; return `<i class="rkis c${r}${ok ? " ok" : ""}${ek}">${ok ? "✓" : "✗"}</i>`; };
-/* 🎯 oran tahmini çip işareti: sunucu o.isaret_or ("O3.12" tuttu / "o3.12" tutmadı; sayı = söylenen ortanca), alt ortada küçük mavi hap (✓ dolu / ✗ boş) */
-const oyOrTit = (k) => { if (!k) return ""; const p = Number(k.slice(1)); return `🎯 ≈ ${p.toFixed(1).replace(".", ",")}x dedi (±%20) · ${k[0] === "O" ? "tuttu" : "tutmadı"}`; };
-const oyOrRoz = (k) => k ? `<i class="rkor${k[0] === "O" ? " ok" : ""}">${k[0] === "O" ? "✓" : "✗"}</i>` : "";
 const oyRkSinif = (v) => (v >= 10.01 ? "k" : v >= 5.01 ? "s" : v >= 2.01 ? "y" : "");
 /** 🔢 (06.12, kullanıcı: "Rokette son 100 elde kaç kırmızı kaç sarı kaç yeşil geldigi yazsin") ızgaranın üstünde tek satır, sabit yükseklik; yalnız sayım (tahmin yok).
  *  Ekranda kaç kutu görünürse görünsün son 100 tur (azsa "Son N el"); gri = 2.00 altı, toplam N */
@@ -2718,11 +2714,11 @@ function oyRkSayim(g) { const n = (g || []).slice(0, 100).map(Number).filter(Num
    Kaynak / tanım rozetlerle AYNI (o.isaret, "renk veya üstü"); şans = söylenen renklerin "ve üstü" olağan oranı ortalaması (sunucu oruntu.ustu, canlı toplamlar). Sabit yükseklik. */
 function oyRkTah(o) { const g = (o.gecmis || []).slice(0, 100), is = typeof o.isaret === "string" ? o.isaret.split(",").slice(0, g.length) : null, u = o.oruntu && o.oruntu.ustu;
   if (!is) return `<div class="rkoz rktah">🧭 Tahmin: bekleniyor</div>`;
-  const R = { y: [0, 0], s: [0, 0], k: [0, 0] }; let m = 0, t = 0, b = 0, m2 = 0, t2 = 0; const io = typeof o.isaret_or === "string" ? o.isaret_or.split(",").slice(0, g.length) : [], m3 = io.filter(Boolean).length, t3 = io.filter((x) => x[0] === "O").length;
+  const R = { y: [0, 0], s: [0, 0], k: [0, 0] }; let m = 0, t = 0, b = 0, m2 = 0, t2 = 0;
   for (const x of is) { const [a, c] = x.split(":"); if (a) { const r = a.toLowerCase(); if (R[r]) { m++; R[r][0]++; if (a !== r) { t++; R[r][1]++; } if (u && u[r] != null) b += u[r]; } } if (c) { m2++; if (c !== c.toLowerCase()) t2++; } }
   const yz = (x) => "%" + Math.round(x * 100), ren = [["y", "🟢"], ["s", "🟡"], ["k", "🔴"]].filter(([r]) => R[r][0]).map(([r, ik]) => `${ik}${R[r][1]}/${R[r][0]}`).join(" ");
-  const tit = `Son ${g.length} elde 🧭 ${m} elde renk söyledi, ${t} tuttu (renk veya üstü)${ren ? " · " + ren : ""}` + (m2 ? ` · 📊 20'lik ${m2} elde söyledi, ${t2} tuttu` : "") + (m3 ? ` · 🎯 oran ${m3} elde söyledi, ${t3} tuttu (±%20)` : "");
-  return `<div class="rkoz rktah" title="${esc(tit)}">🧭 ${m ? `${t}/${m} tuttu ${yz(t / m)}${u ? ` (şans ${yz(b / m)})` : ""}` : "bu ellerde renk söylemedi"}<span class="rkren">${m2 ? ` · 📊 ${t2}/${m2}` : ""}${m3 ? ` · 🎯 ${t3}/${m3}` : ""}</span></div>`; } /* renk kırılımı (🟢 9/20 …) 375 / iPhone'a sığmadı (%118–127) → yalnız uzun dokunuş açıklamasında */
+  const tit = `Son ${g.length} elde 🧭 ${m} elde renk söyledi, ${t} tuttu (renk veya üstü)${ren ? " · " + ren : ""}` + (m2 ? ` · 📊 20'lik ${m2} elde söyledi, ${t2} tuttu` : "");
+  return `<div class="rkoz rktah" title="${esc(tit)}">🧭 ${m ? `${m} söyledi · ${t} tuttu ${yz(t / m)}${u ? ` (şans ${yz(b / m)})` : ""}` : "bu ellerde renk söylemedi"}<span class="rkren">${m2 ? ` · 📊 ${t2}/${m2}` : ""}</span></div>`; } /* renk kırılımı (🟢 9/20 …) 375 / iPhone'a sığmadı (%118–127) → yalnız uzun dokunuş açıklamasında */
 function oyGecDug(g) { return (g || []).length > 50 ? `<button type="button" class="fullbtn oygecd" onclick="oyGecCok = !oyGecCok; oyCiz()">${oyGecCok ? "⬆️ Son 50'yi göster" : "⬇️ Daha fazla (son 100)"}</button>` : ""; }
 // 🚦 (28.11, kullanıcı: "oyun şu an kırmızıda yani çok vermiyor, sarıda eh işte, yeşilde güzel gidiyor, son 20 eli baz alarak" · rulette sıfır, kaplanda beraberlik
 //   "veren zamanı") Son 20 elin DURUMU. Geçmiş veride sınandı (1063 roket turu): durum bir sonraki eli öngörmüyor → kutunun altında bu açıkça yazar.
@@ -2757,16 +2753,11 @@ function oyYon20(d) { const yz = (x) => "%" + (Math.round(x * 1000) / 10).toStri
 function oyYon(r) { const yz = (x) => "%" + (Math.round(x * 1000) / 10).toString().replace(".", ","), sy = (x) => String(x).replace(".", ","), d = r && r.d20,
     is = (r && r.isabet_n ? `🧭 isabet %${sy(r.isabet)}${r.sans != null ? ` (şans %${sy(r.sans)})` : ""}` : "🧭 isabet —") + (d && d.isabet_n ? ` · 📊 %${sy(d.isabet)}${d.sans != null ? ` (şans %${sy(d.sans)})` : ""}` : "") + (r && r.isabet_n ? ` · ${r.isabet_n}${d && d.isabet_n ? "/" + d.isabet_n : ""} el` : ""), /* 12.12 akşam (kullanıcı: "yeşil gelecek dedi … sarı gelince tutmuş sayiliyor mu"): isabet = söylenen renk VEYA ÜSTÜ; yanında aynı renklerle şans */
     sr = r && r.dizi ? `son ${r.dizi.length} el ${[...r.dizi].map((x) => (OY_YON_RENK[x] || OY_YON_RENK.g)[0]).join("")}→ ` : ""; /* 12.12 (kullanıcı: "kaç seriye baktığını söylemiyor"): bakılan seri eskiden yeniye, ok sıradaki ele */ /* belirgin isabeti ayrıca sunucu verir (bisabet); satır 375 px'e sığsın diye yazılmaz */
-  if (!r) return `<b>🧭 Seriler hazırlanıyor</b><small>sunucu geçmiş elleri sayıyor</small><small class="oyor">🎯 Oran: bekleniyor</small><small class="oy20">📊 Son 20 el: bekleniyor</small><small>&nbsp;</small><small>geçmiş sınamada şansı geçmedi</small>`;
+  if (!r) return `<b>🧭 Seriler hazırlanıyor</b><small>sunucu geçmiş elleri sayıyor</small><small class="oy20">📊 Son 20 el: bekleniyor</small><small>&nbsp;</small><small>geçmiş sınamada şansı geçmedi</small>`;
   const alt = `<small>${is}</small>`; /* şans yanında yazıldığı için "sınamada şansı geçmedi" notu çıktı (iPhone genişliği) */ /* 12.12 (kullanıcı: "İsabet yüzde 21 yazan … isabet oranı mı?"): 🧭 / 📊 işaretiyle hangi satırın isabeti olduğu belli */
   const ust = !r.renk ? (r.n > 0 ? `<b>🧭 ${r.n} kez gördüm: yükselen renk yok</b><small>${sr}yeşil, sarı, kırmızı olağan altı</small>` : `<b>🧭 Bu seri az görüldü</b><small>son ellerin dizisine yeterli örnek yok</small>`)
     : (([ik, ad, ar]) => `<b>🧭 ${r.n} kez gördüm: ${ik} ${ad} gelebilir</b><small>${sr}${yz(r.p)} (olağan ${yz(r.taban)}) · ${OY_YON_GUC[r.guc] || "çok zayıf"}</small>` /* 12.12 akşam: iPhone'da başlık kırpılıyordu ("Seriyi 602 kez gördüm: 🔴 kırmızı gelme olasılığı …") → kısa; seri 4–7 el */)(OY_YON_RENK[r.renk] || OY_YON_RENK.g);
-  return ust + oyOranSatir(r.oran) + oyYon20(d) + alt; }
-/* 🎯 12.12 gece (kullanıcı: "oranlara göre de yapabilir yüzde 15-20 aşağı yukarı" · "Renk tahmincisinin altında yer alsın"): aynı serinin ardından gelen oranların ortancası, ±%20 bant;
-   ortanca 2,00 ve altıysa söylenmez (gri). İsabet = son 200 söylenen el (önceki eller sunucuda geriye dönük hesaplı), yanında aynı bantların şansı. Tek satır, şerit yüksekliği sabit. */
-function oyOranSatir(t) { const sy = (x) => String(x).replace(".", ","), f = (x) => Number(x).toFixed(1).replace(".", ","), is = t && t.isabet_n ? ` · tuttu %${sy(t.isabet)}${t.sans != null ? ` (şans %${sy(t.sans)})` : ""}` : "";
-  if (!t) return `<small class="oyor">🎯 Oran: bekleniyor</small>`;
-  return `<small class="oyor">${t.p != null ? `🎯 ≈ ${f(t.p)}x (${f(t.lo)}–${f(t.hi)})` : "🎯 Oran: söylemiyor (gri beklenir)"}${is}</small>`; }
+  return ust + oyYon20(d) + alt; } /* 🎯 oran tahmini satırı 12.12 gece kaldırıldı (kullanıcı: "orana göre olan kısmını kaldır beğenmedim"); sunucu hesabı sürer, ekranda yok */
 function oyAkim(k, o) { const g = (o && o.gecmis) || [], n = g.slice(0, 50).map(Number).filter(Number.isFinite), N = n.length; oyAkim.renk = "";
   const [yesil, sari] = OY_ESIK[k].map((t) => Math.max(1, Math.round(t * N / 50))), fark = Math.round(N * 0.15), t = o && o.tahmin;
   let kutu;
@@ -10589,11 +10580,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.320"></script>
-<script src="durum.js?v=2.1.320"></script>
-<script src="odaemoji.js?v=2.1.320"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.320"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.320"></script><script src="golge_icnot.js?v=2.1.320"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.320"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.321"></script>
+<script src="durum.js?v=2.1.321"></script>
+<script src="odaemoji.js?v=2.1.321"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.321"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.321"></script><script src="golge_icnot.js?v=2.1.321"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.321"></script><!-- </sugo-veri> -->
 </body>
 </html>
