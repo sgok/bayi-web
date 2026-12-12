@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.310">
+<meta name="build" content="2.1.311">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.310">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.310">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.310">
+<link rel="manifest" href="manifest.json?v=2.1.311">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.311">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.311">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1150,7 +1150,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.310" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.311" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1159,7 +1159,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.310" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.311" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1223,7 +1223,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.310"></script>
+<script src="emoji.js?v=2.1.311"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -3507,12 +3507,12 @@ function idCands(list, mt) { const out = [];
     for (const x of idScan(String(m.t || ""))) { if (idLike(x) && !out.includes(x.n)) out.push(x.n); if (mt && idLike(x)) mt[x.n] = Math.max(mt[x.n] || 0, Date.parse(m.at) || 0); } }
   return out.slice(0, 40); }
 // Çip, mesajın yazıldığı ana yakın bozumları gösterir (mesajdan 12 saat önce – 30 dk sonra): aynı ID dün de yazıldıysa dünkü mesajda dünkü, bugünkünde bugünkü bozum (2026-11-11: bugünkü ödenmemiş yerine dünkü "ödendi" görünüyordu)
-const ID_BEFORE = 12 * 3600_000, ID_AFTER = 30 * 60_000;
+const ID_BEFORE = 24 * 3600_000, ID_AFTER = 30 * 60_000; /* 12.12 (kullanıcı: "Bunu son 24 saat yap bu kişiye borcumuz var ama görünmüyor"): ödenmiş bozum penceresi 12 → 24 saat; ödenmemiş zaten pencereye bakmaz */
 // Kart (ID'nin altında, alış partisi başına bir tane, hepsi aynı sabit boyda): sonuç yoksa ve ID sorulacaksa iskelet; sonuç "bozum yok" ise sakin kart kalır (balon zıplamaz)
 let idCandSet = new Set(); // açık sohbette sorulan / sorulacak ID'ler (renderChat kurar): yalnız bunlar iskelet alır (eski mesajlardaki sayılar beklemede kalmasın)
 function idChips(u, at) { const st = cur && !isSys(cur) && idState(cur); if (!st || !canSee("elmas_gor")) return "";
   if (!(u in st.got)) return idCandSet.has(u) ? `<div class="idk sk" data-iu="${esc(u)}" aria-label="Elmas bozumu bakılıyor"><div class="ia">💎 Bozum bakılıyor…</div></div>` : "";
-  const o = st.got[u], no = `<div class="idk no" data-iu="${esc(u)}"><div class="ia">💎 Son 12 saatte bozum yok</div></div>`; if (!o) return no;
+  const o = st.got[u], no = `<div class="idk no" data-iu="${esc(u)}"><div class="ia">💎 Son 24 saatte bozum yok</div></div>`; if (!o) return no;
   const nm = esc(String(o.name || "").replace(/\[[^\]]+\]/g, "").trim()), tl = esc((o.name ? o.name + " · " : "") + "UID " + u).replace(/\[/g, "&#91;").replace(/\]/g, "&#93;"); // ad içinde [emoji] kodu çizilmesin
   const gs = (o.groups || []).filter((g) => { const ga = Date.parse(g.at); return (!g.paid && !(Number.isFinite(at) && Number.isFinite(ga) && ga > at + ID_AFTER)) || !Number.isFinite(at) || !Number.isFinite(ga) || (ga >= at - ID_BEFORE && ga <= at + ID_AFTER); }); // 23.11: ödenmemiş bozum mesajdan önce ne zaman olursa olsun (dün atılan da); mesajdan sonrakiler eski mesaja girmez
   if (!gs.length) return no;
@@ -3526,20 +3526,21 @@ function idBirlesik(gs) { const tek = (L) => { if (L.length < 2) return L[0];
     return { key: "+" + L.map((g) => String(g.key)).join(","), at: L[L.length - 1].at, diamonds: L.reduce((t, g) => t + (Number(g.diamonds) || 0), 0), pay: r2(L.reduce((t, g) => t + (Number(g.pay) || 0), 0)),
       part: r2(L.reduce((t, g) => t + (Number(g.part) || 0), 0)), paid: L.every((g) => g.paid), mahsup: L.some((g) => g.mahsup), hs: L.some((g) => g.hs), txs: L.flatMap((g) => g.txs || []) }; };
   return [tek(gs.filter((g) => !g.paid)), tek(gs.filter((g) => g.paid))].filter(Boolean); }
-const ID_ODENMEMIS_MS = 60_000; // 22.11: "ödenmedi" görünen bozumu olan ID en çok bu aralıkla yeniden sorulur (ödeme başka cihazdan / sunucudan yapılınca şerit ve çip düzelsin)
+const ID_ODENMEMIS_MS = 60_000, ID_TAZE_MS = 5 * 60_000; /* 12.12 Niko ..3163: "bozum yok" / yalnız ödenmiş cevabı da 5 dk'da bir yeniden sorulur (tablet DMU_TTL ile aynı); yedek yoldan (Supabase kopyası geride olabilir) gelen cevap 1 dk sonra */ // 22.11: "ödenmedi" görünen bozumu olan ID en çok bu aralıkla yeniden sorulur (ödeme başka cihazdan / sunucudan yapılınca şerit ve çip düzelsin)
 function idWant(c) { if (!c || c !== cur || isSys(c) || chFresh !== c || !canSee("elmas_gor")) return; const st = idState(c);
   const mt = {}, cand = idCands(hist, mt), uAt = st.uAt || (st.uAt = {});
-  const odenmemis = (u) => { const o = st.got[u]; return !!(o && Array.isArray(o.groups) && o.groups.some((g) => !g.paid)) && Date.now() - (uAt[u] || 0) >= ID_ODENMEMIS_MS; }; // 22.11 Niko şeridi: ödeme sonradan yapılınca "ödenmedi" önbellekte kalıyordu
+  const acik = (u) => { const o = st.got[u]; return !!(o && Array.isArray(o.groups) && o.groups.some((g) => !g.paid)); }, odenmemis = (u) => Date.now() - (uAt[u] || 0) >= (acik(u) ? ID_ODENMEMIS_MS : ID_TAZE_MS); // 22.11 Niko şeridi: ödeme sonradan yapılınca "ödenmedi" önbellekte kalıyordu
   const ask = st.stale ? cand : cand.filter((u) => !(u in st.got) || mt[u] > (uAt[u] || 0) - 5000 || odenmemis(u)); if (st.busy) return;
-  if (!ask.length) { const kal = cand.filter((u) => { const o = st.got[u]; return !!(o && Array.isArray(o.groups) && o.groups.some((g) => !g.paid)); }).map((u) => (uAt[u] || 0) + ID_ODENMEMIS_MS - Date.now()); /* 💎 11.12 (Gülü 16 ₼): açık sohbet yeni mesaj gelmese de "ödenmedi" çipini dakikada bir yeniden sorar — ödeme sinyalsiz yoldan (elle SQL) yazılsa da çip / 🤝 şerit kendiliğinden düzelir */
+  if (!ask.length) { const kal = cand.filter((u) => u in st.got).map((u) => (uAt[u] || 0) + (acik(u) ? ID_ODENMEMIS_MS : ID_TAZE_MS) - Date.now()); /* 💎 11.12 (Gülü 16 ₼): açık sohbet yeni mesaj gelmese de "ödenmedi" çipini dakikada bir yeniden sorar — ödeme sinyalsiz yoldan (elle SQL) yazılsa da çip / 🤝 şerit kendiliğinden düzelir */
     if (kal.length && !st.tO) st.tO = setTimeout(() => { st.tO = 0; idWant(c); }, Math.max(1000, Math.min(...kal))); return; } /* ayrı zamanlayıcı (tO): yeni ID gelince idGap beklemesini (st.t) geciktirmez */ // önbellekteki ID son sorgudan sonra yeniden yazıldı: yeni bozum olabilir, yeniden sorulur; ödenmemiş bozumu olan ID dakikada bir yeniden sorulur
   const wait = st.at + idGap - Date.now();
   if (wait > 0) { if (!st.t) st.t = setTimeout(() => { st.t = 0; idWant(c); }, wait); return; }
   idFetch(c, ask, st.stale); }
 async function idFetch(c, uids, all) { const st = idState(c), g = st.gen; st.busy = true; st.at = Date.now(); clearTimeout(st.t); st.t = 0;
   let d = null; try { d = await api("dm_by_uids", { uids }); } catch (e) {}
-  st.busy = false; const dm = d && d.report && d.report.dm;
-  if (dm && typeof dm === "object") { const now = Date.now(); st.uAt = st.uAt || {}; for (const u of uids) { const o = dm[u]; st.got[u] = o && Array.isArray(o.groups) && o.groups.length ? o : null; st.uAt[u] = now; }
+  st.busy = false; const dm = d && d.report && d.report.dm, yedek = apiYolAd !== "Contabo"; /* vekil / Supabase: kopya geride olabilir → kısa ömür */
+  if (dm && typeof dm === "object") { const now = Date.now(); st.uAt = st.uAt || {}; for (const u of uids) { const o = dm[u]; st.got[u] = o && Array.isArray(o.groups) && o.groups.length ? o : null;
+      st.uAt[u] = yedek && !(o && o.groups && o.groups.some((x) => !x.paid)) ? now - ID_TAZE_MS + 60_000 : now; } /* ödenmemişi olan zaten 1 dk'da bir sorulur */
     if (all && g === st.gen) st.stale = false; idSave(c, st); if (cur === c) renderChat(); }
   if (cur === c) idWant(c); }
 function idRefresh(c) { if (!c || !idSt[c]) return; const st = idSt[c]; st.stale = true; st.gen++; st.at = 0; idWant(c); }
@@ -10558,11 +10559,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.310"></script>
-<script src="durum.js?v=2.1.310"></script>
-<script src="odaemoji.js?v=2.1.310"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.310"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.310"></script><script src="golge_icnot.js?v=2.1.310"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.310"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.311"></script>
+<script src="durum.js?v=2.1.311"></script>
+<script src="odaemoji.js?v=2.1.311"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.311"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.311"></script><script src="golge_icnot.js?v=2.1.311"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.311"></script><!-- </sugo-veri> -->
 </body>
 </html>
