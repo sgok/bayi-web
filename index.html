@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.322">
+<meta name="build" content="2.1.323">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.322">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.322">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.322">
+<link rel="manifest" href="manifest.json?v=2.1.323">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.323">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.323">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1134,6 +1134,17 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 .pfhero .wav.vr { box-shadow: 0 0 0 3px var(--vc), 0 0 0 7px color-mix(in srgb, var(--vc) 28%, transparent); }
 .pfhero .wav .vlab { left: 50%; transform: translateX(-50%); letter-spacing: .3px; font-size: 12.5px; line-height: 19px; bottom: -11px; padding: 0 10px; border-radius: 10px; }
 .pfdm{margin:10px 0 0}.pfdmdebt{margin-top:8px;padding:8px 10px;border-radius:10px;background:#f8717122;color:#fca5a5;font-size:14px}.pfdmdebt b{color:#f87171}.pfdmok{margin-top:6px;color:#4ade80;font-size:13px;font-weight:600}
+  /* 💰 17.12 yeni fiyat listesi: Yükleme Yap ₼ önce (yalnız yeni liste etkinken çizilir) + Ayarlar › Fiyat listesi */
+  .fychips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+  .fychips button { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px; }
+  .fychips small { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .fykutu { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: end; }
+  .fykutu label { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .fykutu input { width: 100%; min-width: 0; box-sizing: border-box; font-size: 17px; }
+  .fyok { padding-bottom: 12px; color: var(--muted); }
+  .fyipucu { margin-top: 6px; min-height: 34px; line-height: 1.35; }
+  .fyrozet { margin: 8px 0 0; padding: 6px 10px; border-radius: 10px; background: rgba(245,158,11,.15); color: #fbbf24; font-size: 13px; font-weight: 700; }
+  .fytab { width: 100%; border-collapse: collapse; font-size: 14px; } .fytab td { padding: 4px 6px; border-bottom: 1px solid var(--line, rgba(255,255,255,.08)); } .fytab td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 </style>
 <style id="genisEkran">
 /* 🖥️ Geniş ekran (15.11, kullanıcı: "Tablet genelde dikey kullanılıyor"; ofis tableti dikeyde ~800 CSS px): içerik ortada tek sütunda (en çok 720 px).
@@ -1156,7 +1167,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.322" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.323" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1165,7 +1176,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.322" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.323" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1229,7 +1240,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.322"></script>
+<script src="emoji.js?v=2.1.323"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -1263,7 +1274,7 @@ const VPS_YAVAS_OKU = YOL_TOLERANS ? { moments_feed: 27_000, moments_user: 17_00
 // hiç gitmedi: yeniden başlatma; vps/caddy/Caddyfile:13, 272). kapali / 404 / 413 kalıcıdır: yeniden denenmez, hemen sıradaki yol.
 const vpsGecici = (r) => !!r && ((r.status === 503 && (r.headers.get("x-yerel") === "beat-eski" || (r.headers.get("x-yerel") === "hazir-degil" && !r.headers.get("x-yerel-neden")))) || r.headers.get("x-vps") === "ulasilamadi");
 const webYol = () => { let m = me; if (!m) try { m = JSON.parse(localStorage.getItem("bw_me") || "null"); } catch (e) {} return (m && m.web_yol) || ""; };
-const API_OKU = /^(me|golge_devir_uyari|sugo_siralama|chat_history|outbox|outbox_get|bayi_inbox_get|pcards|buyer_stats|room_now|bayi_templates|tablet|profile|profiles_search|msg_search|dm_by_uids|coins_overview|bayi_coins_get|union_view|relations_list|team_report|bayi_state|account_list|own_exchanges|id_mentions|moments_feed|moments_user|moment_likes|moment_comments|room_live|room_list|room_chat_list|room_person_frames|nakit|nakit_hareket|odeme_karti|mahsup_ara|hesaplasma_onizle|odeme_tasi_adaylar|satis_kart_adaylar|dekont_ozet|dekont_liste|dekont_adres|grup_listesi|grup_mesajlari)$|_get$/;
+const API_OKU = /^(me|fiyat_ayar|golge_devir_uyari|sugo_siralama|chat_history|outbox|outbox_get|bayi_inbox_get|pcards|buyer_stats|room_now|bayi_templates|tablet|profile|profiles_search|msg_search|dm_by_uids|coins_overview|bayi_coins_get|union_view|relations_list|team_report|bayi_state|account_list|own_exchanges|id_mentions|moments_feed|moments_user|moment_likes|moment_comments|room_live|room_list|room_chat_list|room_person_frames|nakit|nakit_hareket|odeme_karti|mahsup_ara|hesaplasma_onizle|odeme_tasi_adaylar|satis_kart_adaylar|dekont_ozet|dekont_liste|dekont_adres|grup_listesi|grup_mesajlari)$|_get$/;
 // Contabo atlanırken yoklama: GET API_VPS (bayi-web'in kendi 405'i, CORS'lu, veritabanına dokunmaz; /f/health anahtarsız 403 verir ve CORS başlığı yok)
 let vpsBek = 10_000, vpsYokT = 0, vpsDonAt = 0, vpsSupheAt = 0, yolYedekAt = 0; const vpsOkuyan = new Set(); // Contabo'da bekleyen OKUMALAR (yol düşünce hemen sıradaki yola)
 const vpsUyku = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -1440,7 +1451,7 @@ function statLine() { if (!yonOk()) { const t = STAT.needLogin && Date.now() - S
 const kimAnah = (m) => (m ? [m.name || "", m.role || "", m.switched ? "sw:" + (m.switched.key || m.switched.by || 1) : ""].join("|") : "");
 function kimDegisti(eski, yeni) { if (!eski || kimAnah(eski) === kimAnah(yeni)) return; nkSifirla();
   const b = $("ajBody"); if (b && !ajData) b.innerHTML = SKEL.ajBody(); renderAj(); if (can("ajans")) loadAj(); }
-async function permsRefresh() { const d = await api0("me"); if (d && !d.error && d.name) { const m0 = me; me = d; meSakla(d); yedekSet(d.yedek === true); swDraw(); applyPerms(); kimDegisti(m0, d); renderInbox(); if (cur) renderChat(); if (tok && (rtYeni(rtConf(d)) || rtYeni(rtCfg))) rtEnsure(); } } // 📡 adres listesi değiştiyse (rt_yol) yeniden bağlanır
+async function permsRefresh() { const d = await api0("me"); if (d && !d.error && d.name) { const m0 = me; me = d; fyAl(d.fiyat); /* 💰 17.12 */ meSakla(d); yedekSet(d.yedek === true); swDraw(); applyPerms(); kimDegisti(m0, d); renderInbox(); if (cur) renderChat(); if (tok && (rtYeni(rtConf(d)) || rtYeni(rtCfg))) rtEnsure(); } } // 📡 adres listesi değiştiyse (rt_yol) yeniden bağlanır
 async function api(action, body = {}) { const t0 = performance.now(); try { const r = await api0(action, body); if (r && r.perm && action !== "me") permsRefresh(); uyariGoster(r); if (r && r.yedek === true && !yedekMod) yedekSet(true); if (r && r.nk_eski === true) nkEski(); return r; } finally { const ms = Math.round(performance.now() - t0); if (action !== "login") { STAT.api.push(ms); if (STAT.api.length > 6) STAT.api.shift(); statLine(); } } }
 async function api0(action, body = {}) {
   const t0 = tok; // isteğin gönderildiği oturum: geç gelen 401 (kapanmış geçiş oturumunun eski isteği) şimdiki oturumu düşürmesin (yavaş ağ testi, 11.11)
@@ -1599,7 +1610,7 @@ async function start() { swDraw(); // 🔀 geçişteyse şerit hemen (önbellekt
   const pInbox = loadInbox();
   if (canSee("kart_gor")) api("pcards").then((d) => { if (d.report && d.report.pcards) { pcs = d.report.pcards; if (cur) renderChat(); } }); // kart numaralarının bankası (sohbette soluk etiket)
   const d = await api("me"); if (d.error) { show("login"); loginMsg("❌ Oturum açılamadı: " + d.error, "err"); return; }
-  const m0 = me || cm; me = d; meSakla(d); yedekSet(d.yedek === true);
+  const m0 = me || cm; me = d; fyAl(d.fiyat); /* 💰 17.12 taze fiyat nesnesi */ meSakla(d); yedekSet(d.yedek === true);
   swDraw(); applyPerms(); kimDegisti(m0, d); if (!fast) { show("inbox"); tab(curTab); } await pInbox; kkYukle(true); dvYukle(true); loadDm(); loadCoins(); cbCiz(); cbYukle(true); /* 🪙⏳ */ loadWallet(); rtEnsure(); notifSetup(); molaYukle(); /* ☕ */ chCache.warm(inbox.map((x) => String(x.id)));
   setTimeout(() => { if (curTab !== "card") loadCards(); if (curTab !== "aj") { loadAj(); if (nkOk()) idleRun(nkLoad); } }, 4000); // gizli sekmeler boşta önceden çizilir (açınca hazır) · 💵 Nakit de
   const qp = new URLSearchParams(location.search), rs = takeResume(); if (!qp.get("pz")) pzLoad(); // bekleyen onay isteği
@@ -2989,8 +3000,8 @@ const hm = (t) => { try { return new Date(t).toLocaleTimeString("tr-TR", { hour:
 function chatInfoHtml() { if (!cur || isSys(cur)) return ""; let h = ""; const p = chX.pay;
   const el = p && !p.ev && p.elle && Number(p.elle.azn) > 0 ? p.elle : null; /* 💳 07.12: Günel dışı kart, elle "ödeme aldı" işareti (sunucu: claims; yoksa yok) */
   if (p) h += `<div class="xinfo${p.ev || (el && !(Number(el.kalan) > 0)) ? " ok" : ""}" data-k="xpay">💳 <b>${esc(p.owner)} ${esc(PCS[p.bank] || p.bank)} ···${esc(p.last4)}</b>${dvzRozet(p)} <span class="s">· verildi ${pSaat(p.at)}${p.by ? " · " + esc(p.by) : ""}</span>${can("kart") && p.result !== "undone" && p.result !== "unused" && !(p.ev && p.sure) && !el ? `<button class="xundo" onclick="payUndo()">↩️ Geri al</button>` : ""}<br>${el ? elleHtml(el) : p.ev
-    ? (() => { const r = payRound(p.ev.azn, p.ev.orig), co = Math.round(r * 1000), fark = r !== p.ev.azn;
-      return `✅ <b>${esc(String(p.ev.azn))} ₼</b>${p.ev.orig ? ` <span class="s">(${esc(p.ev.orig)})</span>` : ""} geldi · ${pSaat(p.ev.at)}${fark ? ` <span class="s">· çevirme farkıyla <b>${r} ₼</b> sayıldı</span>` : ""}${p.sure ? "" : ` <span class="s">(olabilir: aynı kart başkasına da verildiyse)</span>`}${sentAfter(p.ev.at) ? `<br>🪙 <b>${nf(chX.sent.coins)} coin yüklendi</b> <span class="s">· ${hm(chX.sent.at)}${chX.sent.by ? " · " + esc(chX.sent.by) : ""}</span>` : can("coin") && r > 0 ? `<button class="go" onclick="coinSuggest(${co})">⚡ ${nf(co)} coin yükle</button>` : ""}`; })()
+    ? (() => { const r = payRound(p.ev.azn, p.ev.orig), pa = Date.parse(p.at), co = fyCoin(r, Number.isFinite(pa) ? pa : Date.now()), fark = r !== p.ev.azn, ek = co != null && fyEskiKart({ at: pa, kart: Number.isFinite(pa) }) ? " (eski fiyat)" : ""; /* 💰 17.12: öneri tek yardımcıdan, kartın veriliş anıyla; fiyat okunamazsa öneri yok (elle Yükleme Yap açık) */
+      return `✅ <b>${esc(String(p.ev.azn))} ₼</b>${p.ev.orig ? ` <span class="s">(${esc(p.ev.orig)})</span>` : ""} geldi · ${pSaat(p.ev.at)}${fark ? ` <span class="s">· çevirme farkıyla <b>${r} ₼</b> sayıldı</span>` : ""}${p.sure ? "" : ` <span class="s">(olabilir: aynı kart başkasına da verildiyse)</span>`}${sentAfter(p.ev.at) ? `<br>🪙 <b>${nf(chX.sent.coins)} coin yüklendi</b> <span class="s">· ${hm(chX.sent.at)}${chX.sent.by ? " · " + esc(chX.sent.by) : ""}</span>` : can("coin") && r > 0 ? (co == null ? `<br><span class="s">⚠️ Fiyat ayarı okunamadı — coin önerisi yok.</span> <button class="go" onclick="coinOpen()">🪙 Yükleme Yap (elle)</button>` : `<button class="go" onclick="coinSuggest(${co})">⚡ ${nf(co)} coin yükle${ek}</button>`) : ""}`; })()
     : p.result === "unused" ? "❌ 15 dk içinde bu karta para gelmedi" : p.result === "undone" ? "↩️ Kart verme geri alındı" : "⏳ Para bekleniyor…"}</div>`;
   for (const n of (chX.notes || []).slice(0, 3)) h += `<div class="xinfo note" data-k="xn${n.id}"><span class="xt">📝 ${emo(esc(n.body))} <span class="s">· ${esc(n.by_user || "")} · ${rel(Date.parse(n.at))}</span></span><button onclick="noteHide(${n.id})" aria-label="Notu kaldır">✕</button></div>`;
   for (const r of chX.rems || []) { const due = Date.parse(r.due_at), late = due <= Date.now();
@@ -4082,7 +4093,7 @@ function msgMenuOpen(mid, el) {
   const prev = m.k === "image" ? "📷 Fotoğraf" : String(m.t || "").slice(0, 60);
   $("msgMenu").innerHTML = `<div class="mp">${emo(esc(prev))}</div>
     <div class="mq">${QUICK_REACT.map((c) => `<button class="${c === myE ? "on" : ""}" onclick="msgAct('react','${esc(mid)}','${c === myE ? "" : c}')">${emoSpan(c, 34)}</button>`).join("")}<button onclick="reactMore('${esc(mid)}')" style="font-size:22px;width:42px">➕</button></div>
-    <div class="ma">${m.k === "image" && dkAcik() && can("elmas") ? `<button type="button" data-dk="mbag" data-mid="${esc(String(mid))}">📎 Dekont olarak bağla</button>` : ""}${m.k !== "withdraw" ? `<button onclick="msgReply('${esc(mid)}')">↩️ Yanıtla</button>` : ""}<button onclick="msgCopy('${esc(mid)}')">📋 Kopyala</button>${iiIletOlur(m) ? `<button onclick="iiIletAc('${esc(mid)}')">📤 İlet</button>` : ""}${m.k === "image" && can("mesaj") ? `<button data-ii-indir="${esc(String(cur) + "|" + mid)}" onclick="iiIndir('${esc(String(cur))}','${esc(mid)}')">📥 İndir</button>` : ""}${!can("duzen") ? "" : pins.some((p) => String(p.id) === String(mid)) ? `<button onclick="msgPin('${esc(mid)}',false)">📌 Sabitlemeyi kaldır</button>` : `<button onclick="msgPin('${esc(mid)}',true)">📌 Sabitle</button>`}${!isSahip() ? "" : hidOf(cur).has(String(mid)) ? `<button onclick="msgHide('${esc(mid)}',false)">👁️ Gizlemeyi kaldır</button>` : `<button onclick="msgHide('${esc(mid)}',true)">🙈 Mesajı gizle</button>`}${m.m && m.k !== "withdraw" ? `<button onclick="msgAct('withdraw','${esc(mid)}')">↩️ Geri al</button><button onclick="msgAct('delete','${esc(mid)}')" style="color:#f87171">🗑️ Sil</button>` : ""}${myE ? `<button onclick="msgAct('react','${esc(mid)}','')">✖ Tepkimi kaldır</button>` : ""}${mcvOf(m).length ? `<button id="mcvBtn" onclick="mcvToggle('${esc(mid)}')">💎→₼ Manata çevir</button>` : ""}<button onclick="msgMenuClose()" style="margin-left:auto">Kapat</button></div>${mcvOf(m).length ? '<div class="mcv" id="mcv" hidden></div>' : ""}`;
+    <div class="ma">${m.k === "image" && dkAcik() && can("elmas") ? `<button type="button" data-dk="mbag" data-mid="${esc(String(mid))}">📎 Dekont olarak bağla</button>` : ""}${m.k !== "withdraw" ? `<button onclick="msgReply('${esc(mid)}')">↩️ Yanıtla</button>` : ""}<button onclick="msgCopy('${esc(mid)}')">📋 Kopyala</button>${iiIletOlur(m) ? `<button onclick="iiIletAc('${esc(mid)}')">📤 İlet</button>` : ""}${m.k === "image" && can("mesaj") ? `<button data-ii-indir="${esc(String(cur) + "|" + mid)}" onclick="iiIndir('${esc(String(cur))}','${esc(mid)}')">📥 İndir</button>` : ""}${!can("duzen") ? "" : pins.some((p) => String(p.id) === String(mid)) ? `<button onclick="msgPin('${esc(mid)}',false)">📌 Sabitlemeyi kaldır</button>` : `<button onclick="msgPin('${esc(mid)}',true)">📌 Sabitle</button>`}${!isSahip() ? "" : hidOf(cur).has(String(mid)) ? `<button onclick="msgHide('${esc(mid)}',false)">👁️ Gizlemeyi kaldır</button>` : `<button onclick="msgHide('${esc(mid)}',true)">🙈 Mesajı gizle</button>`}${m.m && m.k !== "withdraw" ? `<button onclick="msgAct('withdraw','${esc(mid)}')">↩️ Geri al</button><button onclick="msgAct('delete','${esc(mid)}')" style="color:#f87171">🗑️ Sil</button>` : ""}${myE ? `<button onclick="msgAct('react','${esc(mid)}','')">✖ Tepkimi kaldır</button>` : ""}${mcvOf(m).length ? `<button id="mcvBtn" onclick="mcvToggle('${esc(mid)}')">💎→₼ Manata çevir</button>` : ""}${ccvOf(m).length ? `<button id="ccvBtn" onclick="ccvToggle('${esc(mid)}')">₼→🪙 Coinse çevir</button>` : ""}<button onclick="msgMenuClose()" style="margin-left:auto">Kapat</button></div>${mcvOf(m).length ? '<div class="mcv" id="mcv" hidden></div>' : ""}${ccvOf(m).length ? '<div class="mcv" id="ccv" hidden></div>' : ""}`;
   $("msgMenu").hidden = false; if (m.k === "image" && can("mesaj")) { iiOnYukle(String(cur), String(mid)); iiDugmeGuncelle(); } // 📥 dosya menü açılınca hazırlanır: dokunuş anında paylaş sayfası açılabilsin (iPhone)
 }
 // ---------- 📤 İlet + 📥 İndir (02.12). Kullanıcı (aynen): "Web bayi de bir mesajı veya resmi başkasına ilet şeklinde gönderebilelim üstüne basınca ve resimlerde
@@ -4239,6 +4250,33 @@ function mcvCopy() { const t = mcvL ? mcvLines(mcvL).join("\n") : ""; msgMenuClo
   try { navigator.clipboard.writeText(t).then(() => toast("📋 Kopyalandı: " + t.split("\n")[0]), () => toast("Kopyalanamadı", true)); } catch (e) { toast("Kopyalanamadı", true); } }
 /** ✍️ Cevap taslağı yazı kutusuna KONUR, gönderilmez (var olan yazının altına eklenir) */
 function mcvDraft() { const t = mcvL ? mcvLines(mcvL).join("\n") : "", x = $("txt"); msgMenuClose(); if (!t || !x) return;
+  x.value = x.value.trim() ? x.value.replace(/\s*$/, "\n") + t : t; try { x.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+  kbFocus(x, "son"); toast("✍️ Cevap yazı kutusunda — gönder'e siz basın"); }
+/* <coin-oku> ₼→🪙 17.12 (kullanıcı: "Coinse çevir gibi bir buton koy aynı manata çevir gibi çalışsın sadece 55 manata Nece k olur dediğinde onu coinse çevirebileyim elle").
+   "Manata çevir"in eşi, YALNIZ bilgi (göndermez). Ayrıştırma manatOku ile aynı; "manata / manatlıq / azn-lik" gibi ekli yazımlar önce ₼'ye çevrilir.
+   Sayılır: ₼ (manat / azn) tutarları + çıplak küçük sayılar (< 1000, "55 nece k" → 55 ₼). Sayılmaz: "50k" gibi coin / elmas miktarı, elmas sözü geçen, döviz.
+   Hesap YALNIZ fiyat yardımcısından (fyCoin, sunucunun fiyat nesnesi): geçişten önce 55 ₼ = 55.000, sonra 53.382; ≥ 100 ₼ 1'e 1. Okunamazsa sonuç yok. */
+const CC_EK = /(\d)\s?-?(manat|azn)[\p{L}-]*/giu;
+function coinOku(t) { const L = manatOku(String(t || "").replace(CC_EK, "$1 ₼")), out = [], elmasVar = /elmas|almaz|алмаз|💎|diamond/iu.test(String(t || "")); /* elmas sözü varsa yalnız açık ₼ tutarı */
+  for (const x of L) { const v = x.tur === "para" ? (x.azn ? x.deger : null) : x.varsayim && !elmasVar ? x.dia / 1000 : null;
+    if (v > 0 && v <= 100000 && !out.some((y) => y.azn === v)) out.push({ azn: v, ham: x.ham, varsayim: x.tur !== "para" }); }
+  return out; }
+/* </coin-oku> */
+const ccvOf = (m) => (m && m.k !== "withdraw" && m.k !== "image" && m.t ? coinOku(m.t) : []);
+const ccvAzn = (v) => String(Math.round(v * 100) / 100).replace(".", ",");
+function ccvLines(L) { return L.map((x) => { const c = fyCoin(x.azn); return c == null ? null : `${ccvAzn(x.azn)} ₼ = ${nfAz(c)} coin`; }).filter(Boolean); }
+function ccvHtml(L) { if (fyDurum() === "hata") return `<div class="mcr"><b style="color:var(--warn)">⚠️ Fiyat ayarı okunamadı</b><span class="s">Coin karşılığı hesaplanmadı; birazdan yeniden deneyin.</span></div>`;
+  const y = fyYeni(), s = fySinir(); let h = "";
+  for (const x of L) { const c = fyCoin(x.azn); h += `<div class="mcr"><b>${esc(ccvAzn(x.azn))} ₼ → ${nf(c)} coin</b>${x.varsayim ? `<span class="mcn">“${esc(x.ham)}” → ${esc(ccvAzn(x.azn))} ₼ sayıldı</span>` : ""}</div>`; }
+  return h + `<div class="s mco">${y ? `Yeni liste · ${s} ₼ ve üstü 1'e 1` : "1 ₼ = 1.000 coin"} · her tutar ayrı hesaplanır</div>`
+    + (ccvLines(L).length ? `<div class="mcb"><button onclick="ccvCopy()">📋 Kopyala</button><button class="go" onclick="ccvDraft()">✍️ Cevaba yaz</button></div>` : ""); }
+let ccvL = null;
+function ccvToggle(mid) { const L = ccvOf(findMsg(mid)), box = $("ccv"), b = $("ccvBtn"); if (!box || !L.length) return; ccvL = L;
+  const on = box.hidden; box.innerHTML = on ? ccvHtml(L) : ""; box.hidden = !on; if (b) b.classList.toggle("on", on);
+  if (on && fyDurum() === "tamam") fyTazele(false).then(() => { if (!box.hidden && ccvL === L) box.innerHTML = ccvHtml(L); }, () => {}); }
+function ccvCopy() { const t = ccvL ? ccvLines(ccvL).join("\n") : ""; msgMenuClose(); if (!t) return;
+  try { navigator.clipboard.writeText(t).then(() => toast("📋 Kopyalandı: " + t.split("\n")[0]), () => toast("Kopyalanamadı", true)); } catch (e) { toast("Kopyalanamadı", true); } }
+function ccvDraft() { const t = ccvL ? ccvLines(ccvL).join("\n") : "", x = $("txt"); msgMenuClose(); if (!t || !x) return;
   x.value = x.value.trim() ? x.value.replace(/\s*$/, "\n") + t : t; try { x.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
   kbFocus(x, "son"); toast("✍️ Cevap yazı kutusunda — gönder'e siz basın"); }
 /** Tepki / geri al / sil: kuyruğa yazılır, bayi bağlantısı Sugo'da yapar; bitince sohbet yenilenir */
@@ -4969,8 +5007,19 @@ function tplFill(t) { const c = pcs && pcs.current; return String(t).replace(/\{
 // ⚡ (26.11) Hazır komutlar (kullanıcı aynen: "web bayide /id yazınca kullanıcıya id miz gitsin sonra /coins yazınca coins satış listemiz ve resmimiz gitsin. /elmas yazınca elmasları 25bin elmastan başlayarak 500k ya kadar alış fiyatlarımız gitsin yazı ile").
 // Yazı kutusuna komutu yazıp Gönder ya da "/" listesinden seç. Müşteriye giden metinler Azerbaycan Türkçesi. /coins: önce fiyat listesi resmi (sunucu fiyat_gorsel: pazarlamadaki "Fiyat listesi" görseli), sonra yazı.
 // /elmas tutarları Elmaslar sayfası / Gölge ile AYNI hesap (tek kur): k almaz → k × 360 coin → coin / 1000 × 33/36 ₼, tam manata aşağı (logic.ts purchasePayableAzn).
-const KMT_RE = /^\/(id|coins|elmas)\s*$/i;
-const KMT = [{ k: "id", ad: "/id", ac: "ID'mizi gönder" }, { k: "coins", ad: "/coins", ac: "Coin fiyat listesi + resim" }, { k: "elmas", ad: "/elmas", ac: "Almaz alış fiyatları (25k–500k)" }];
+const KMT_RE = /^\/(id|coins|elmas|yenifiyat)\s*$/i;
+const KMT = [{ k: "id", ad: "/id", ac: "ID'mizi gönder" }, { k: "coins", ad: "/coins", ac: "Coin fiyat listesi + resim" }, { k: "elmas", ad: "/elmas", ac: "Almaz alış fiyatları (25k–500k)" }, { k: "yenifiyat", ad: "/yenifiyat", ac: "Yeni fiyat duyurusu + resim", yeni: true }]; /* 💰 17.12: /yenifiyat yalnız yeni liste etkinken görünür / çalışır (9a) */
+/* ============ 💰 FIYAT-METIN-BASLA — 17.12 yeni fiyat listesi, MÜŞTERİYE GİDEN metinler (AZ). KULLANICI ONAYI BEKLİYOR: onaysız yayınlanmaz.
+   Değiştirmek için yalnız bu blok; satırlar sunucunun fiyat nesnesinden (liste, sınır) ve en az tutardan gelir, oran burada yok. ============ */
+const FIYAT_METIN = {
+  coinsBas: "🪙 Coin qiymətləri:",
+  coinsSatir: (azn, coin) => `${azn} ₼ = ${nfAz(coin)} coin`,
+  coinsUst: (s) => `${s} ₼ və yuxarı daha sərfəlidir: 1 ₼ = 1.000 coin`, /* kullanıcı 17.12: "100 manat ve üzerinin fiyat avantajlı olduğu belirtilsin" (endirim / bonus sözü yok) */
+  coinsSoru: "Neçə manatlıq coin istəyirsiniz? 🙂",
+  coinsMin: (m) => `Ən az sifariş: ${m} ₼`,
+  yenifiyat: (s) => `📢 Hörmətli müştərimiz, coin qiymətlərimiz yeniləndi!\nYeni qiymət siyahısı şəkildədir 👆\n${s} ₼ və yuxarı daha sərfəlidir: 1 ₼ = 1.000 coin.\nNeçə manatlıq coin almaq istəyirsiniz? 🙂`,
+};
+/* ============ FIYAT-METIN-BITIR ============ */
 // 💰 (03.12) En az satış tutarı AYARDAN — kullanıcı (aynen): "artık en az 15k yaptım satışı … heryerden 10k gitsin en az 15k". Kaynak settings.oto_golge.min_azn (Gölge › Sınırlar › En az),
 // komut_ayar_get cevabının min_azn alanıyla gelir (bu cihazda son bilinen saklanır); okunamazsa 10 (08.12, önce 15). Fiyat listesinin ilk basamağı = en az tutar, altındaki basamaklar düşer.
 const COIN_FIYAT_TABAN = [10, 20, 30, 50, 100], MIN_AZN_VARS = 10; /* 08.12: sunucu okunamazsa en az 10 ₼ (önce 15) */
@@ -4986,17 +5035,23 @@ async function kmtTazele(zorla) { if (!zorla && Date.now() - kmtAt < 30_000) ret
 function komutMetni(k) { const o = kmtAyar && typeof kmtAyar[k] === "string" && kmtAyar[k].trim() ? kmtAyar[k] : ""; return o || komutVarsayilan(k); }
 function komutVarsayilan(k) {
   if (k === "id") { const u = bayiMe() || "109476943"; return `Bizim ID: ${u} 🆔`; }
+  if (k === "coins" && fyYeni()) { const s = fySinir(); return [FIYAT_METIN.coinsBas, ...coinFiyat().map((a) => FIYAT_METIN.coinsSatir(a, fyCoin(a))), FIYAT_METIN.coinsUst(s), FIYAT_METIN.coinsSoru, FIYAT_METIN.coinsMin(kmtMin)].join("\n"); } /* 💰 17.12 yeni liste */
+  if (k === "yenifiyat") return fyYeni() ? FIYAT_METIN.yenifiyat(fySinir()) : "";
   if (k === "coins") return "🪙 Coin qiymətləri:\n" + coinFiyat().map((a) => `${a} ₼ = ${nfAz(a * 1000)} coin`).join("\n") + `\nƏn az sifariş: ${kmtMin} ₼ 🙂`;
   if (k === "elmas") return "💎 Almaz alış qiymətlərimiz:\n" + ELMAS_K.map((x) => `${x}k almaz = ${elmasOde(x)} ₼`).join("\n") + "\nƏn az: 25k almaz 🙂";
   return ""; }
 let kmtBusy = false;
 async function komut(k) { if (!cur || isSys(cur) || kmtBusy) return; if (!can("mesaj")) { toast("Mesaj yetkiniz yok", true); return; } const c = cur;
   await kmtTazele(false); if (cur !== c) return; // ⚡ Ayarlar › Komutlar: güncel metin (30 sn önbellek; 4 sn içinde gelmezse son bilinen)
-  if (k !== "coins") { await send(komutMetni(k)); return; }
+  if ((k === "coins" || k === "yenifiyat") && fyDurum() !== "yok") { await fyTazele(false); if (cur !== c) return; /* 💰 17.12: fiyat metni taze ayarla */
+    if (fyDurum() === "hata") { onayKart({ baslik: "Fiyat ayarı okunamadı", metin: "Fiyat listesi şu an gönderilemiyor; yanlış fiyat gitmesin diye durduruldu.", ayrinti: "Birazdan yeniden deneyin.", onay: "Tamam", vazgec: "Kapat" }); return; }
+  }
+  if (k === "yenifiyat" && !fyYeni()) { toast("Yeni fiyat listesi henüz etkin değil", true); return; } /* 💰 boş / eski metin gitmez */
+  if (k !== "coins" && k !== "yenifiyat") { await send(komutMetni(k)); return; }
   kmtBusy = true; try { toast("🪙 Fiyat listesi resmi hazırlanıyor…"); const r = await api("fiyat_gorsel", {});
-    if (cur !== c) return; if (!r || r.error || !/^data:image\//.test(String(r.data || ""))) { onayKart({ baslik: "Fiyat listesi resmi alınamadı", metin: String((r && r.error) || "Resim alınamadı") + "\nYalnız yazı gönderilsin mi?", onay: "Yazıyı gönder", vazgec: "Vazgeç" }).then((ok) => { if (ok && cur === c) send(komutMetni("coins")); }); return; }
+    if (cur !== c) return; if (!r || r.error || !/^data:image\//.test(String(r.data || ""))) { onayKart({ baslik: "Fiyat listesi resmi alınamadı", metin: String((r && r.error) || "Resim alınamadı") + "\nYalnız yazı gönderilsin mi?", onay: "Yazıyı gönder", vazgec: "Vazgeç" }).then((ok) => { if (ok && cur === c) send(komutMetni(k)); }); return; }
     let url = ""; try { url = await shrink(await (await fetch(r.data)).blob()); } catch (e) { url = ""; } if (!url) url = r.data;
-    kmtBusy = false; /* resim hazır: sonraki komut beklemesin (sıra: resim kuyruğa → yazı) */ await sendImgData(url); if (cur === c) await send(komutMetni("coins"), { lockOk: true }); } finally { kmtBusy = false; } }
+    kmtBusy = false; /* resim hazır: sonraki komut beklemesin (sıra: resim kuyruğa → yazı) */ await sendImgData(url); if (cur === c) await send(komutMetni(k), { lockOk: true }); } finally { kmtBusy = false; } }
 // ⚡ Ayarlar › Komutlar sayfası ("duzen" izni; yedekte kaydedilemez, sunucu da reddeder). Resim: etkin pazarlama görsellerinden seçilir ya da telefondan yüklenir (pazarlama listesine de eklenir).
 let kmtS = null;
 async function kmtPage() { kmtS = { gorseller: [], gorsel: null, onizleme: {}, busy: false }; setPage("kmt", kmtHtml()); const r = await kmtTazele(true);
@@ -5029,7 +5084,7 @@ async function kmtKaydet() { if (!kmtS || kmtS.busy || yedekMod) return; const v
   if (!r || r.error) { $("kmtHata").textContent = "❌ " + ((r && r.error) || "Kaydedilemedi"); return; } $("kmtHata").textContent = ""; kmtAyar = r.ayar || {}; kmtAt = Date.now(); try { localStorage.setItem("bw_kmt", JSON.stringify(kmtAyar)); } catch (e) {} toast("✅ Komutlar kaydedildi"); }
 function slashUpd() { const el = $("slashList"), v = $("txt").value; if (!el) return; const m = /^\/(\S*)$/.exec(v);
   if (!m) { if (!el.hidden) el.hidden = true; return; } const q = m[1].toLocaleLowerCase("tr"), list = tpls.filter((t) => t && t.trim() && (!q || t.toLocaleLowerCase("tr").includes(q))).slice(0, 12);
-  const km = can("mesaj") && cur && !isSys(cur) ? KMT.filter((x) => !q || x.k.startsWith(q) || x.ad.includes(q)) : [], kh = km.map((x) => `<button class="kmt" data-k="${x.k}" onclick="slashKmt(this.dataset.k)"><b>${x.ad}</b> <span class="s">· ${esc(x.ac)}</span></button>`).join("");
+  const km = can("mesaj") && cur && !isSys(cur) ? KMT.filter((x) => (!x.yeni || fyYeni()) && (!q || x.k.startsWith(q) || x.ad.includes(q))) : [], kh = km.map((x) => `<button class="kmt" data-k="${x.k}" onclick="slashKmt(this.dataset.k)"><b>${x.ad}</b> <span class="s">· ${esc(x.ac)}</span></button>`).join("");
   el.innerHTML = kh + (list.length ? list.map((t) => `<button data-t="${esc(t)}" onclick="slashPick(this.dataset.t)">⚡ ${emo(esc(t.length > 120 ? t.slice(0, 119) + "…" : t))}</button>`).join("") : (kh ? "" : `<span class="s">Hazır mesaj yok${q ? ` ("${esc(q)}")` : ""}. Kartlar sekmesinden eklenir.</span>`)); el.hidden = false; }
 function slashKmt(k) { const x = $("txt"); x.value = ""; grow(x); sendBtnUpd(); taslakYaz(cur, ""); $("slashList").hidden = true; komut(k); }
 // 🎤 Sesli mesaj: yazı kutusu boşken Gönder → 🎤. Kayıt tarayıcıda AMR'ye çevrilir (Sugo'nun biçimi; kütüphane ilk sohbette arka planda iner)
@@ -5200,13 +5255,14 @@ async function toggleCards() { const el = $("cards"), low = stick, keep = () => 
   const draw = () => { const cards = ((pcs && pcs.cards) || []).filter((x) => x.active && x.number), cu = pcs && pcs.current && pcCan(pcs.current) ? pcs.current : null;
     /* 💱 09.12 (kullanıcı: "Genellikle 15k dan yüksek coins alanlara dolar Euro kartları verilmesin(eğer boşta başka kart yoksa mecbur verilsin)"): verilebilir döviz kartları listenin altında (dolulardan önce);
        sohbetin bilinen tutarı (sunucu: Gölge kararındaki miktar) 15 ₼ üstüyse döviz kartında küçük uyarı. Elle veriş ENGELLENMEZ. */
-    const dv = (x) => !!dvzBirim(x), bos = cards.filter((x) => pcCan(x) && (!cu || x.id !== cu.id)), tz = kvTutar[cur], uyar = !!tz && Number(tz.azn) > 15;
+    const dv = (x) => !!dvzBirim(x), bos = cards.filter((x) => pcCan(x) && (!cu || x.id !== cu.id)), tz = kvTutar[cur], uyar = !!tz && Number(tz.azn) > DVZ_UYARI_AZN;
     const list = [...(cu ? [cu] : []), ...bos.filter((x) => !dv(x)), ...bos.filter(dv), ...cards.filter((x) => !pcCan(x))];
     const h = list.length ? list.map((x) => `<button class="${cu && x.id === cu.id ? "next" : ""} ${pcCan(x) ? "" : "full"}" ${pcCan(x) ? `onclick="giveCard(${x.id})"` : "disabled"}>${pcKripto(x.bank) ? "💠" : "💳"} ${esc(x.owner)} ${esc(PCS[x.bank] || x.bank)} ${esc(pcKisa(x))}${dvzRozet(x)}<div class="s">${pcKripto(x.bank) ? "USDT · elle verilir" : `${pcU(x)}/${x.max_uses} hak`}${cu && x.id === cu.id ? " · ⭐ sıradaki" : pcCan(x) ? "" : pcFull(x)}</div>${uyar && dv(x) && pcCan(x) ? `<div class="s dvzuy">⚠️ Döviz hesabı — 15k üstü ödemede önerilmez (bu sohbette ${esc(payN(tz.azn))}k)</div>` : ""}</button>`).join("")
       : `<div class="s">Kart yok</div>`; if (el.innerHTML !== h) el.innerHTML = h; };
   if (pcs && (pcs.cards || []).length) draw(); else el.innerHTML = `<button disabled><span class="sk" style="width:12em"></span></button><button disabled><span class="sk" style="width:10em"></span></button>`; // bilinen kartlar hemen
   el.classList.add("on"); keep();
   const c0 = cur, d = await api("pcards", c0 && !isSys(c0) ? { conv: c0 } : {}); if (d.report && d.report.pcards) pcs = d.report.pcards; if (d.report && "tutar" in d.report && c0) kvTutar[c0] = d.report.tutar || null; if (el.classList.contains("on") && cur === c0) { draw(); keep(); } }
+const DVZ_UYARI_AZN = 15; /* 💰 17.12 (9a): döviz kartı uyarısı TUTAR üzerinden 15 ₼ — kullanıcı teyidi bekleniyor; tek sabit */
 const kvTutar = {}; // 💱 sohbet → Gölge'nin bilinen tutarı { azn, at } | null (Kart ver uyarısı; yalnız gösterim)
 async function giveCard(id) { const conv0 = cur; const g = (lockOf(cur) ? await lockGate(cur) : {}); if (!g) return; // 🔒 kart mesajı da yazmadır: kilitliyken kart verilmez (hak düşmesin)
   const low = stick; $("cards").classList.remove("on"); if (low) { toBottom(); requestAnimationFrame(toBottom); }
@@ -8546,7 +8602,7 @@ function menuHtml() { const row = (ic, bg, t, sub, fn) => `<button class="setrow
   ${grp("Bayi hesabı", [can("takip_gor") && me ? row("👥", "", "Takip ve arkadaşlar", "takip ettiklerimiz · takipçiler · arkadaşlar", "relOpen()") : "",
     can("uygulama_iste") && me ? row("📱", "", "Sugo uygulamasını kullanacağım", "sunucuyu kısa süre bekletir, uygulama atılmaz", "appPage()") : "",
     isSahip() ? row("📱", "", "Selçuk hesabıyla Sugo'yu kullanacağım", "bu sürede Selçuk hesabına otomatik giriş yapılmaz", "smPage()") : ""])}
-  ${grp("Yönetim", [can("duzen") && me ? row("⚡", "", "Komutlar", "/id · /coins · /elmas metni ve resmi", "kmtPage()") : "", me && (isSahip() || can("oto_ayar")) ? row("🌘", "", "Gölge", "sorular · kart · elmas · otomatik mesajlar", "golgePage()") : "", me && isSahip() ? row("✨", "", "Özellikler", "", "ozPage()") : "", can("ekip_rapor") && me ? row("📊", "", "Ekip raporu", "kim ne kadar yazdı, ilk cevap süresi", "teamReport()") : ""])}
+  ${grp("Yönetim", [can("duzen") && me ? row("⚡", "", "Komutlar", "/id · /coins · /elmas metni ve resmi", "kmtPage()") : "", me && fyDurum() !== "yok" ? row("💱", "", "Fiyat listesi", esc(fyOzet()), "fyPage()") : "", me && (isSahip() || can("oto_ayar")) ? row("🌘", "", "Gölge", "sorular · kart · elmas · otomatik mesajlar", "golgePage()") : "", me && isSahip() ? row("✨", "", "Özellikler", "", "ozPage()") : "", can("ekip_rapor") && me ? row("📊", "", "Ekip raporu", "kim ne kadar yazdı, ilk cevap süresi", "teamReport()") : ""])}
   ${grp("👑 Ajans sahibi", isSahip() ? [row("💳", "", "Kartları yönet", "ekle · düzenle · sıra · hak sıfırla · pasif", "ownCards()"), row("👥", "", "Web kullanıcıları", "ekle · rol · izin · şifre / PIN · pasif", "ownUsers()"), yonOk() ? row("🔐", "", "İzinler", "rol rol: kim neyi görür, ne yapar", "izinAc()") : "",
     row("🔀", "", "Hesaplar arası geçiş", "şifresiz başka kullanıcının paneline geç", "acSwitch()"),
     row("🏆", "", "Maaş puanı", "koltuk · konuşma · görüntü · yazı · karşılama · başka oda", "mpPage()"),
@@ -9903,25 +9959,121 @@ async function olMode(m) { const L = olData && olData.link; if (!L || L.mode ===
 async function olToggle(on) { const S = olData && olData.st; if (!S || !!S.on === on) return;
   if (!(await onayKart({baslik:on ? "Sugo Bayi açılsın mı?" : "Sugo Bayi kapatılsın mı?",metin:on ? "Sugo Bayi açılsın mı?\n\nBayi hesabının mesaj takibi, bildirimleri, elmas bozumları ve ajans okuması yeniden başlar." : "Sugo Bayi kapatılsın mı?\n\nBayi hesabıyla ilgili takip, bildirimler, elmas bozumları ve ajans okuması durur. Eski kayıtlar silinmez.",ayrinti:"Hiçbir kayıt silinmez; istediğiniz an yeniden değiştirilebilir.",onay:on ? "Evet, aç" : "Evet, kapat",tehlike:!on}))) return;
   if (await ownAct("bayi_toggle", { on })) olLoad(); }
+/* FY-BASLA — 💰 17.12 yeni fiyat listesi: panelde TEK fiyat yardımcısı. Oran burada YAZILMAZ: sunucu (me.fiyat / fiyat_ayar ← _shared/fiyat_web.ts, çekirdek _shared/fiyat.ts)
+   katsayıyı ve geçiş anını verir; kesin değer coin_check. Durum: "yok" = sunucu alanı göndermiyor (eski sunucu → bugünkü fiyat) · "hata" = okunamadı
+   (önerilen / otomatik hesap KAPALI, coin elle yazılıp gönderilebilir — 9a 17.12) · "tamam". Çekirdekle eşlik: tests/fiyat_web_test.ts bu bloğu çalıştırıp her kuruşu karşılaştırır. */
+const FY_TAZE_MS = 60_000, FY_ESKI_MS = 10 * 60_000, FY_KART_MS = 6 * 3600_000; /* tazeleme aralığı · okunamayınca son bilinenin geçerlilik süresi · "eski fiyatla kapanır" için kartın en çok yaşı */
+let fyS = { at: 0, v: undefined, hata: false };
+function fyAl(v) { fyS = { at: Date.now(), v, hata: false }; }
+function fyHam() { return fyS.at ? fyS.v : me ? me.fiyat : undefined; }
+function fyDurum() { const v = fyHam(); if (v === undefined) return "yok";
+  if (!v || typeof v !== "object" || v.hata || !(Number(v.pay) > 0) || !(Number(v.payda) > 0) || !(Number(v.esik_azn) > 0)) return "hata";
+  return fyS.hata && Date.now() - fyS.at > FY_ESKI_MS ? "hata" : "tamam"; }
+function fyGecis() { const v = fyHam(); if (fyDurum() !== "tamam" || !v.gecis_at) return null; const t = Date.parse(v.gecis_at); return Number.isFinite(t) ? t : null; }
+/** bu an (ms; verilmezse şimdi) için yeni liste geçerli mi */
+function fyYeni(an) { const g = fyGecis(); return g != null && (an == null ? Date.now() : an) >= g; }
+/** ₼ → coin (hata → null) */
+function fyCoin(azn, an) { if (fyDurum() === "hata") return null; const k = Math.round(Number(azn) * 100); if (!(k > 0)) return 0; const v = fyHam();
+  if (!fyYeni(an) || k >= Number(v.esik_azn) * 100) return k * 10; return Math.round(k * 10 * Number(v.pay) / Number(v.payda)); } /* çekirdek coinFor: round(₼ × 1000 × pay / payda) */
+/** coin → ₼ (kuruşa yuvarlı; hata → null) */
+function fyAzn(coin, an) { if (fyDurum() === "hata") return null; const c = Math.round(Number(coin)); if (!(c > 0)) return 0; const v = fyHam();
+  if (!fyYeni(an) || c >= Number(v.esik_azn) * 1000) return Math.round(c / 10) / 100; return Math.round(c * Number(v.payda) / (Number(v.pay) * 10)) / 100; } /* çekirdek aznFor */
+/* FY-BITIR */
+/** sunucudan taze fiyat nesnesi (en çok FY_TAZE_MS'de bir; 4 sn'de gelmezse son bilinen) */
+async function fyTazele(zorla) { if (!zorla && Date.now() - fyS.at < FY_TAZE_MS) return; let r = null;
+  try { r = await Promise.race([api("fiyat_ayar", {}), new Promise((ok) => setTimeout(() => ok(null), 4000))]); } catch (e) { r = null; }
+  if (r && !r.error && "fiyat" in r) fyAl(r.fiyat); else if (r && r.error && /bilinmeyen|unknown/i.test(String(r.error))) fyAl(undefined); /* eski sunucu: uç yok → bugünkü fiyat */ else fyS.hata = true; }
+/** sohbetin fiyat anı: bu sohbete verilmiş (geri alınmamış, kullanılmış) kart son FY_KART_MS içindeyse kartın veriliş anı, yoksa şimdi */
+function fyAn() { const p = chX && chX.pay, t = p && p.result !== "undone" && p.result !== "unused" && !(p.ev && sentAfter(p.ev.at)) ? Date.parse(p.at) : NaN; /* 9a 17.12: kartın ödemesi için coin zaten gittiyse alış tamam → yeni yükleme şimdiki fiyatla */
+  return Number.isFinite(t) && Date.now() - t <= FY_KART_MS ? { at: t, kart: true } : { at: Date.now(), kart: false }; }
+/** kart geçişten önce verildi, şimdi yeni liste etkin → bu sohbet eski fiyatla kapanır */
+const fyEskiKart = (an) => an.kart && fyGecis() != null && !fyYeni(an.at) && fyYeni();
+const fyAznYaz = (a) => a == null ? "—" : Number(a).toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+/* 💰 17.12 Ayarlar › Fiyat listesi: YALNIZ gösterim (geçiş anahtarını yalnız yönetici çevirir; panelde düğme yok) */
+const fyTarih = (t) => { try { return new Date(t).toLocaleString("tr-TR", { timeZone: "Asia/Baku", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " (Bakü)"; } catch (e) { return ""; } };
+function fyOzet() { const d = fyDurum(), g = fyGecis(); if (d === "hata") return "⚠️ ayar okunamadı"; if (g == null) return "eski liste · 1.000 coin = 1 ₼"; return fyYeni() ? "YENİ liste · başlangıç " + fyTarih(g) : "geçiş planlı · " + fyTarih(g); }
+function fyHtml() { const d = fyDurum(), g = fyGecis(), v = fyHam(), s = fySinir();
+  const dur = d === "hata" ? `<div class="card" style="border-color:#ef4444">⚠️ <b>Fiyat ayarı okunamadı.</b><div class="s">Yükleme Yap'ta ₼ hesabı ve öneriler kapalı; coin elle yazılıp gönderilebilir.</div></div>`
+    : `<div class="card"><div class="k">Durum</div><div class="v" style="font-size:18px">${g == null ? "ESKİ liste etkin" : fyYeni() ? "YENİ liste etkin" : "Geçiş planlı"}</div><div class="s">${g == null ? "1.000 coin = 1 ₼ · geçiş ayarlanmadı" : fyYeni() ? "başlangıç: " + esc(fyTarih(g)) : "başlayacak: " + esc(fyTarih(g))}</div></div>`;
+  const tab = d === "tamam" && s && Array.isArray(v.liste) ? `<div class="card"><div class="k">Yeni liste${fyYeni() ? "" : " (geçişten sonra geçerli)"}</div><table class="fytab">${v.liste.map((x) => `<tr><td>${esc(String(x.azn))} ₼</td><td>${nf(Number(x.coin) || 0)} coin</td></tr>`).join("")}</table><div class="s" style="margin-top:6px">${s} ₼ ve üstü 1'e 1 · kesin değer her gönderimde sunucudan</div></div>` : "";
+  const uy = [];
+  if (fyYeni() && kmtAyar && typeof kmtAyar.coins === "string" && kmtAyar.coins.trim()) uy.push("Komutlar › /coins için özel metin kayıtlı — yeni fiyatı yazdığından emin olun.");
+  if (fyYeni() && fyGreet && /10k\s*=\s*10\s*₼/i.test(fyGreet)) uy.push("Otomatik karşılama metni hâlâ eski fiyatı yazıyor (10k = 10 ₼).");
+  return `<h3>💱 Fiyat listesi</h3>${dur}${tab}${uy.map((x) => `<div class="card" style="border-color:#f59e0b">⚠️ ${esc(x)}</div>`).join("")}<div class="s" style="margin:8px 4px">Geçişi yalnız yönetici yapar; bu sayfa yalnız gösterir.</div>`; }
+let fyGreet = "";
+async function fyPage() { setPage("fiyat", fyHtml()); await fyTazele(true); try { await kmtTazele(false); } catch (e) {}
+  try { const r = await api("auto_msgs_get", {}); const a = r && r.report && r.report.auto; fyGreet = a && typeof a.greet === "string" ? a.greet : ""; } catch (e) { fyGreet = ""; }
+  const t = setStack[setStack.length - 1]; if (t && t.key === "fiyat") setPage("fiyat", fyHtml()); }
+/* 💰 17.12 Yükleme Yap — yeni liste etkinken ₼ önce (kullanıcı: "müşteriye ne kadar almak istediğini soracak azn cinsinden"); geçişten önce bu parçalar ÇİZİLMEZ (ekran 2.1.322 ile aynı) */
+const FY_DUGME_AZN = [10, 20, 30, 50, 100, 200]; /* 9a 17.12 */
+const fySinir = () => { const v = fyHam(); return v && Number(v.esik_azn) > 0 ? Number(v.esik_azn) : null; };
+function fyGirisHtml(an) { const ek = fyEskiKart(an);
+  return `${ek ? `<div class="fyrozet">🕰️ Eski fiyat: kart ${esc(hm(an.at))}'de, geçişten önce verildi · 1 ₼ = 1.000 coin</div>` : ""}<div class="fychips">${FY_DUGME_AZN.map((a) => `<button type="button" onclick="coinAzn(${a})"><b>${a} ₼</b><small>${nf(fyCoin(a, an.at))}</small></button>`).join("")}</div>
+    <div class="fykutu"><label><span class="s">Tutar (₼)</span><input id="cnAzn" inputmode="decimal" autocomplete="off" placeholder="ör. 50" oninput="coinAznGir(this.value)"></label><span class="fyok" aria-hidden="true">⇄</span><label><span class="s">Coin</span><input id="cnIn" inputmode="numeric" autocomplete="off" placeholder="ör. 48529" oninput="coinAmt(Number(this.value.replace(/\D/g,'')),true)"></label></div>
+    <div id="cnFy" class="s fyipucu" aria-live="polite">${fyIpucu(an.at, null, 0)}</div>`; }
+/** 100 sınırı her zaman görünür; sınırın 10 ₼ altında "x ₼ daha" ipucu; listede üretilmeyen coin aralığında uyarı */
+function fyIpucu(at, azn, c) { const s = fySinir(); if (!s) return ""; const ek = cn && cn.fy && cn.fy.eskiK, sc = fyCoin(s, at), alt = fyCoin(s - 0.01, at);
+  let h = ek ? "Bu sohbet eski fiyatla kapanır." : `Yeni liste · ${s} ₼ ve üstü 1'e 1 (${s} ₼ = ${nf(sc)} coin)`;
+  if (cn && cn.fy && cn.fy.odeme > 0) h += `<br>🧩 Bölünmüş ödeme: toplam ${fyAznYaz(cn.fy.odeme)} ₼${cn.fy.parcaKalan > 0 ? ` · kalan ${nf(cn.fy.parcaKalan)} coin` : ""}`;
+  if (!ek && azn != null && azn >= s - 10 && azn < s) h += `<br>💡 ${fyAznYaz(Math.round((s - azn) * 100) / 100)} ₼ daha → ${nf(sc)} coin`;
+  if (!ek && c > alt && c < sc) h += `<br>⚠️ ${nf(c)} coin listede yok (${fyAznYaz(s - 0.01)} ₼ = ${nf(alt)} · ${s} ₼ = ${nf(sc)}); ₼ karşılığı yaklaşık`;
+  return h; }
+/** ₼ kutusu: yazılan tutar → coin (kaynak "azn"); coin yazıldıysa ₼ kutusu coin'den doldurulur */
+function fyKutular(c, kaynak) { const e = $("cnAzn"); if (!e || !cn || !cn.fy) return;
+  if (kaynak !== "azn") { cn.fy.azn = null; const a = c ? fyAzn(c, cn.fy.at) : null; e.value = a ? String(a).replace(".", ",") : ""; }
+  const f = $("cnFy"); if (f) f.innerHTML = fyIpucu(cn.fy.at, cn.fy.azn != null ? cn.fy.azn : c ? fyAzn(c, cn.fy.at) : null, c); }
+function coinAznGir(v) { if (!cn || !cn.fy) return; const t = String(v || "").replace(/\s/g, "").replace(",", "."), a = /^\d{1,6}(\.\d{0,2})?$/.test(t) ? Number(t) : NaN;
+  if (!(a > 0)) { cn.fy.azn = null; coinAmt(0, false, "azn"); return; } cn.fy.azn = a; coinAmt(fyCoin(a, cn.fy.at) || 0, false, "azn"); }
+function coinAzn(a) { const e = $("cnAzn"); if (e) e.value = String(a); coinAznGir(String(a)); }
+/** sunucuya giden fiyat anı (yalnız geçiş ayarlandıysa; öncesinde istek 2.1.322 ile aynı) */
+const fyIstek = () => cn && cn.fy && cn.fy.g != null ? { fiyat_at: new Date(cn.fy.at).toISOString() } : {};
+/* 💰 9a 17.12 bölünmüş gönderim (≥ 100 ₼ tek ödeme 2 parça: 2 M + 50k): sunucu ödemenin TOPLAM ₼'sini alır, 100k altı parça tek başına 34/33 sayılmaz.
+   Alanlar (PANO 17.12 15:32, muhasebe 60f62e00, göç 0563): her parçada AYNI odeme_azn (toplam ₼) + odeme_ref (parçaları bağlar). Parça azn'i GÖNDERİLMEZ:
+   sunucu orantılı hesaplar, son parçada kuruş artığını kapatır (parça tek başına 34/33 sayılmaz). Yalnız coin_send'e; tek gönderimde alan yok. Toplam, "İlk parça"da kişiye 30 dk saklanır. */
+const FY_PARCA_MS = 30 * 60_000, FY_PARCA_LS = "bw_fy_parca";
+/* 9a 17.12: iPhone ana ekran uygulaması Sugo beklemesinde (40–45 sn) yeniden yüklenebilir → toplam / kimlik localStorage'da da tutulur; açılışta süresi geçen atılır */
+function fyParcaYukle() { const o = {}; try { const h = JSON.parse(localStorage.getItem(FY_PARCA_LS) || "{}") || {}; for (const [u, x] of Object.entries(h)) if (x && Number(x.until) > Date.now() && Number(x.odeme) > 0 && typeof x.ref === "string" && Number(x.kalan) > 0) o[u] = { odeme: Number(x.odeme), ref: x.ref, kalan: Number(x.kalan), until: Number(x.until) }; } catch (e) {} return o; }
+function fyParcaYaz() { try { if (Object.keys(fyParcaH).length) localStorage.setItem(FY_PARCA_LS, JSON.stringify(fyParcaH)); else localStorage.removeItem(FY_PARCA_LS); } catch (e) {} }
+const fyParcaH = fyParcaYukle(); fyParcaYaz(); /* süresi geçenler hemen silinir */
+const fyOdeme = () => cn && cn.fy && cn.fy.odeme > 0 && cn.fy.ref ? { odeme_azn: cn.fy.odeme, odeme_ref: cn.fy.ref } : {};
+/** parçanın orantılı ₼ tahmini (ekran / onay kartı; kesin değeri sunucu yazar) */
+const fyParcaAzn = (c) => { const t = fyCoin(cn.fy.odeme, cn.fy.at); return t > 0 ? Math.round(cn.fy.odeme * c / t * 100) / 100 : null; };
+/** "İlk parça" düğmesi: ödemenin toplamı (yazılan ₼ ya da toplam coin'in ₼'si) bu kişi için saklanır, sonra parça miktarı yazılır */
+function coinParca(parca) { if (cn && cn.fy && cn.fy.g != null && !(cn.fy.odeme > 0)) { const top = cn.coins, a = cn.fy.azn != null ? cn.fy.azn : fyAzn(top, cn.fy.at);
+    if (a > 0) { cn.fy.odeme = a; cn.fy.ref = "web:" + cn.uid + ":" + Date.now(); fyParcaH[cn.uid] = { odeme: a, ref: cn.fy.ref, kalan: top, until: Date.now() + FY_PARCA_MS }; fyParcaYaz(); } }
+  coinAmt(parca); }
+/** bir parça gitti: kalan coin düşer, bitince unutulur */
+function fyParcaGitti(uid, c) { const h = fyParcaH[uid]; if (!h) return; h.kalan -= c; if (h.kalan <= 0 || Date.now() > h.until) delete fyParcaH[uid]; fyParcaYaz(); }
+/** Yükleme Yap açılışı: bu kişinin süren bölünmüş ödemesi varsa toplam ₼ geri gelir */
+function fyParcaAl(k) { const h = fyParcaH[k.uid]; if (h && Date.now() > h.until) { delete fyParcaH[k.uid]; fyParcaYaz(); return; } if (!h || !k.fy || k.fy.g == null) return; k.fy.odeme = h.odeme; k.fy.ref = h.ref; k.fy.parcaKalan = h.kalan; }
+const fyAznAlan = (a) => a == null ? {} : { azn: a };
+const fyEtiket = () => !cn || !cn.fy || cn.fy.g == null || !fyYeni() ? "" : cn.fy.odeme > 0 ? ` (≈ bölünmüş ${fyAznYaz(cn.fy.odeme)} ₼ ödemenin payı)` : cn.fy.eskiK ? " (eski fiyat)" : " (yeni liste)";
+/** yazılan ₼ ile sunucunun coin_check tutarı ayrıysa: kayda sunucununki yazılır */
+function fyFarkHtml(azn) { const y = cn && cn.fy && cn.fy.azn; return y != null && azn != null && Math.abs(y - azn) > 0.009 ? `<br>⚠️ Yazılan ${fyAznYaz(y)} ₼; sunucu bu coin için ${fyAznYaz(azn)} ₼ hesapladı — kayda sunucununki yazılır.` : ""; }
+/** pencere açıkken arkada taze ayar: durum / geçiş değiştiyse Gönder kapanır (yeniden açılınca doğru ekran) */
+function fyAcikTazele(k) { if (k.fy.du === "yok") return; /* eski sunucu: istek yok (2.1.322 ile aynı) */ const d0 = k.fy.du, g0 = k.fy.g, y0 = k.fy.yk; fyTazele(false).then(() => { if (cn !== k) return;
+  if (fyDurum() === d0 && fyGecis() === g0 && (fyDurum() === "tamam" && fyYeni()) === y0) return; k.fyDegisti = true; const i = $("cnInfo"), b = $("cnGo"); if (b) b.disabled = true;
+  if (i) i.innerHTML = "⚠️ Fiyat ayarı değişti — pencereyi kapatıp yeniden açın."; }, () => {}); }
 // 🪙 Yükleme Yap: alıcı panelden doğrulanır, tutar 1.000 coin = 1 ₼, gönderim işlem PIN'iyle (geri alınamaz)
 let cn = null;
-function coinOpen() { if (!cur || isSys(cur)) return; cn = { uid: cur, coins: 0, chk: null };
+function coinOpen() { if (!cur || isSys(cur)) return; const an = fyAn(), du = fyDurum(), yk = du === "tamam" && fyYeni(); /* 💰 17.12: yk = yeni liste etkin (₼ önce), an = sohbetin fiyat anı */
+  cn = { uid: cur, coins: 0, chk: null, fy: { at: an.at, du, yk, g: fyGecis(), eskiK: fyEskiKart(an), azn: null } }; fyParcaAl(cn);
   openModal(`<div style="position:relative"><h3 style="margin:0 0 4px"><span class="gc"></span> Yükleme Yap · ${esc(curName)}</h3><div class="s">UID ${esc(cur)} · geri alınamaz</div><div id="cnLock" class="lockpill" style="top:-6px;bottom:auto;left:-4px;right:-4px;min-height:calc(100% + 10px);box-sizing:border-box;display:flex;align-items:center;justify-content:center" hidden></div></div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0">${[10000, 20000, 50000, 100000, 200000, 500000].map((c) => `<button onclick="coinAmt(${c})">${(c / 1000)}k</button>`).join("")}</div>
-    <input id="cnIn" inputmode="numeric" placeholder="Coin miktarı (ör. 50000)" oninput="coinAmt(Number(this.value.replace(/\\D/g,'')),true)">
+    ${yk ? fyGirisHtml(an) : `<div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0">${[10000, 20000, 50000, 100000, 200000, 500000].map((c) => `<button onclick="coinAmt(${c})">${(c / 1000)}k</button>`).join("")}</div>
+    <input id="cnIn" inputmode="numeric" placeholder="Coin miktarı (ör. 50000)" oninput="coinAmt(Number(this.value.replace(/\\D/g,'')),true)">`}${du === "hata" ? `<div class="s" style="color:#f87171;margin-top:6px">⚠️ Fiyat ayarı okunamadı: ₼ hesabı ve öneriler kapalı. Coin miktarını elle yazıp gönderebilirsiniz; tutarı sunucu hesaplar.</div>` : ""}
     ${me && (me.coin_max || me.coin_day) ? `<div class="s" style="margin-top:6px;color:var(--warn)">🪙 Limitiniz: ${me.coin_max ? "tek seferde en fazla " + nf(me.coin_max) : ""}${me.coin_max && me.coin_day ? " · " : ""}${me.coin_day ? "günde en fazla " + nf(me.coin_day) : ""} coin</div>` : ""}
     <div id="cnInfo" class="s" style="margin:10px 0;min-height:40px">Miktar seçin.</div><div id="cnCiftN" class="s" style="color:#fbbf24;margin:-4px 0 8px;min-height:36px;visibility:hidden"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button onclick="closeModal()">Vazgeç</button><button class="go" id="cnGo" disabled onclick="coinSend()">Gönder</button></div>`); kbFocus("cnIn"); } // ⌨️ miktar kutusuna hemen odak + klavye (dokunuşun içinde; odak olayı pencereyi ilk boyamadan önce üste taşır)
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button onclick="closeModal()">Vazgeç</button><button class="go" id="cnGo" disabled onclick="coinSend()">Gönder</button></div>`); kbFocus(yk ? "cnAzn" : "cnIn"); fyAcikTazele(cn); } // ⌨️ miktar kutusuna hemen odak + klavye (dokunuşun içinde; odak olayı pencereyi ilk boyamadan önce üste taşır)
 let cnT = 0;
-function coinAmt(c, typing) { if (!cn) return; cn.coins = c || 0; cn.cift = null; if (!typing) $("cnIn").value = c ? String(c) : ""; $("cnGo").disabled = true; { const cs = $("cnCiftN"); if (cs) cs.style.visibility = "hidden"; }
+function coinAmt(c, typing, kaynak) { if (!cn) return; cn.coins = c || 0; cn.cift = null; if (!typing) $("cnIn").value = c ? String(c) : ""; fyKutular(c, kaynak); /* 💰 17.12 ₼ ⇄ coin (yalnız yeni listede kutu var) */ $("cnGo").disabled = true; { const cs = $("cnCiftN"); if (cs) cs.style.visibility = "hidden"; }
   $("cnInfo").innerHTML = c >= 1000 ? `⏳ kontrol ediliyor…` : "En az 1.000 coin"; clearTimeout(cnT); if (c < 1000) return;
-  cnT = setTimeout(async () => { const d = await api("coin_check", { uid: cn.uid, coins: c }); if (!cn || cn.coins !== c || !$("cnInfo")) return; const k = d.report && d.report.coin;
-    if (d.error || !k) { $("cnInfo").innerHTML = `❌ ${esc(d.error || "kontrol edilemedi")}`; return; } cn.chk = k;
-    const azn = k.azn != null ? Number(k.azn) : c / 1000; cn.azn = azn; const ok = k.ok && (!k.max || c <= k.max) && (!k.daily || (k.today || 0) + c <= k.daily);
-    $("cnInfo").innerHTML = `👤 <b>${esc((k.user && k.user.name) || "")}</b> · UID ${esc(cn.uid)}<br><span class="gc"></span> <b>${c.toLocaleString("tr-TR")} coin</b> = <b>${azn.toLocaleString("tr-TR")} ₼</b>` +
-      (k.ok ? "" : `<br>❌ Panel izin vermiyor: ${esc(k.prompt || "")}`) + (k.max && c > k.max ? `<br>❌ Tek seferde en fazla ${Number(k.max).toLocaleString("tr-TR")}<br>${coinParcaMetni(c, Number(k.max))} <button type="button" class="cnparca" id="cnParca" style="min-height:44px;margin-top:6px;width:100%" onclick="coinAmt(${Number(k.max)})">İlk parça: ${Number(k.max).toLocaleString("tr-TR")} yaz</button>` : "") +
+  cnT = setTimeout(async () => { const d = await api("coin_check", { uid: cn.uid, coins: c, ...fyIstek() }) /* fyIstek: fiyat_at + (alan kesinleşince) ödeme toplamı */; if (!cn || cn.coins !== c || !$("cnInfo")) return; const k = d.report && d.report.coin;
+    if (d.error || !k) { $("cnInfo").innerHTML = `❌ ${esc(d.error || "kontrol edilemedi")}`; return; } cn.chk = k; if (k.fiyat && typeof k.fiyat === "object") fyAl(k.fiyat); /* 💰 17.12 en taze fiyat nesnesi coin_check'ten (9a) */
+    const azn = cn.fy.odeme > 0 ? fyParcaAzn(c) : k.azn != null ? Number(k.azn) : fyAzn(c, cn.fy.at); cn.azn = azn; /* bölünmüş ödeme: parçanın orantılı payı */ /* 💰 17.12: yedek tek yardımcıdan (okunamazsa null → "—", tutarı sunucu yazar) */ const ok = k.ok && (!k.max || c <= k.max) && (!k.daily || (k.today || 0) + c <= k.daily);
+    $("cnInfo").innerHTML = `👤 <b>${esc((k.user && k.user.name) || "")}</b> · UID ${esc(cn.uid)}<br><span class="gc"></span> <b>${c.toLocaleString("tr-TR")} coin</b> = <b>${fyAznYaz(azn)} ₼</b>${fyFarkHtml(azn)}` +
+      (k.ok ? "" : `<br>❌ Panel izin vermiyor: ${esc(k.prompt || "")}`) + (k.max && c > k.max ? `<br>❌ Tek seferde en fazla ${Number(k.max).toLocaleString("tr-TR")}<br>${coinParcaMetni(c, Number(k.max))} <button type="button" class="cnparca" id="cnParca" style="min-height:44px;margin-top:6px;width:100%" onclick="coinParca(${Number(k.max)})">İlk parça: ${Number(k.max).toLocaleString("tr-TR")} yaz</button>` : "") +
       (k.daily && (k.today || 0) + c > k.daily ? `<br>❌ 24 saatlik sınır aşılıyor` : "") +
-      (c > SUGO_TEK_BILINEN && !(k.max && c > k.max) ? `<br>⚠️ Sugo tek işlemde en çok ${nf(SUGO_TEK_BILINEN)} kabul ediyor<br>${coinParcaMetni(c, SUGO_TEK_BILINEN)} <button type="button" class="cnparca" id="cnParca" style="min-height:44px;margin-top:6px;width:100%" onclick="coinAmt(${SUGO_TEK_BILINEN})">İlk parça: ${nf(SUGO_TEK_BILINEN)} yaz</button>` : "") /* 03.12: uyarı, gönderimi engellemez */ + (k.limit && k.limit.error ? `<br>⛔ <b>${esc(k.limit.error)}</b>` : "");
+      (c > SUGO_TEK_BILINEN && !(k.max && c > k.max) ? `<br>⚠️ Sugo tek işlemde en çok ${nf(SUGO_TEK_BILINEN)} kabul ediyor<br>${coinParcaMetni(c, SUGO_TEK_BILINEN)} <button type="button" class="cnparca" id="cnParca" style="min-height:44px;margin-top:6px;width:100%" onclick="coinParca(${SUGO_TEK_BILINEN})">İlk parça: ${nf(SUGO_TEK_BILINEN)} yaz</button>` : "") /* 03.12: uyarı, gönderimi engellemez */ + (k.limit && k.limit.error ? `<br>⛔ <b>${esc(k.limit.error)}</b>` : "");
     const lk = k.lock && Number(k.lock.left) > 0 ? k.lock : null; cn.lock = lk ? { ...lk, until: Date.now() + Number(lk.left) } : null; // 🔒 10 dk coin / 2 dk sohbet kilidi (sunucu söyler)
     const pl = $("cnLock"); if (pl) { pl.hidden = !lk; if (lk) pl.textContent = (lk.msg || "🔒 " + lk.by + " bu kişiyle ilgileniyor") + (canForce() ? " · 👑 onaylarsanız yine de gönderilir" : ""); } // başlığın üstüne biner: pencere boyu değişmez (kayma yok)
     $("cnGo").disabled = !ok || !!(k.limit && k.limit.error) || (!!lk && !canForce());
@@ -9964,17 +10116,17 @@ const coinCiftSor = (co) => { const ag = !!co.agir, on = Array.isArray(co.onayla
   return onayKart({ cift: true, baslik: co.baslik || "Aynı gönderim yakın zamanda yapılmış", metin: (co.yenilendi ? co.yenilendi + "\n\n" : "") + (co.metin || "") + (on[0] ? "\n\n" + on[0] : ""),
     ayrinti: "Coin henüz GÖNDERİLMEDİ. İki onayı da verirseniz bu gönderim yapılır ve geri alınamaz; vazgeçerseniz hiçbir şey gitmez.", onay: "Evet, devam", tehlike: ag,
     ikinci: { baslik: "Son onay", metin: on[1] || "Gönderim gerçekten yapılsın mı?", ayrinti: ag ? "Önceki gönderimin sonucu belirsizdi: aynı coin iki kez gidebilir." : undefined, onay: "Evet, GÖNDER", tehlike: ag } }); };
-async function coinSend(again, force) { if (!cn || !cn.chk) return; const html0 = $("modalBox").innerHTML, c = cn.coins, uid0 = String(cn.uid), name = (cn.chk.user && cn.chk.user.name) || "UID " + cn.uid;
+async function coinSend(again, force) { if (!cn || !cn.chk) return; if (cn.fyDegisti) { toast("Fiyat ayarı değişti — pencereyi kapatıp yeniden açın", true); return; } /* 💰 17.12 */ const html0 = $("modalBox").innerHTML, c = cn.coins, uid0 = String(cn.uid), name = (cn.chk.user && cn.chk.user.name) || "UID " + cn.uid;
   const lk = cn.lock && cn.lock.until > Date.now() ? cn.lock : null;
   if (lk && !force) { if (!canForce()) { toast(lk.msg || "🔒 Kilitli", true); return; } // 🔒 başkası bu kişiye az önce gönderdi / sohbeti yürütüyor
     if (!(await onayKart({baslik:"Başka biri ilgileniyor",metin:`${lk.kind === "coin" ? `${lk.by} bu kişiye az önce ${nf(lk.coins || 0)} coin gönderdi` : `${lk.by} bu müşteriyle ilgileniyor`}, yine de göndermek istiyor musun?`,ayrinti:"Yine de gönderirseniz çift gönderim olabilir; gönderilen coin geri alınamaz.",onay:"Evet, yine de devam"}))) return; force = true; }
   const ciftBilindi = canForce() && !!cn.cift && cn.cift.uid === String(cn.uid) && cn.cift.coins === c && !!$("cnCiftN") && $("cnCiftN").style.visibility === "visible"; // sarı not görünüyor ve aynı alıcı + miktara ait → ilk kart atlanır (güvenlik sunucuda: PIN + iki çift onay kartı sürer)
   const pinVar = !!pinGecerli(); // 19.11: PIN sorulacaksa kart yok (özet PIN penceresinde); PIN bellekteyse (art arda gönderim) kart çıkar
-  if (!ciftBilindi && pinVar && !(await onayKart({baslik:"Coin gönderilsin mi?",metin:`🪙 COIN GÖNDERİLECEK — GERİ ALINAMAZ\n\nKime: ${name} (UID ${cn.uid})\nMiktar: ${c.toLocaleString("tr-TR")} coin\nTutar: ${(cn.azn ?? c / 1000).toLocaleString('tr-TR')} ₼\n\nOnaylıyor musunuz?`.replace(/^[^\n]*\n+/, ""),ayrinti:"Gönderilen coin geri alınamaz.",onay:"Evet, gönder",tehlike:true}))) return;
-  const ozet = `👤 <b>${esc(name)}</b> · UID ${esc(String(cn.uid))}<br>🪙 <b>${c.toLocaleString("tr-TR")} coin</b> = <b>${(cn.azn ?? c / 1000).toLocaleString("tr-TR")} ₼</b><br>⚠️ Geri alınamaz.`;
+  if (!ciftBilindi && pinVar && !(await onayKart({baslik:"Coin gönderilsin mi?",metin:`🪙 COIN GÖNDERİLECEK — GERİ ALINAMAZ\n\nKime: ${name} (UID ${cn.uid})\nMiktar: ${c.toLocaleString("tr-TR")} coin\nTutar: ${fyAznYaz(cn.azn ?? fyAzn(c, cn.fy.at))} ₼${fyEtiket()}\n\nOnaylıyor musunuz?`.replace(/^[^\n]*\n+/, ""),ayrinti:"Gönderilen coin geri alınamaz.",onay:"Evet, gönder",tehlike:true}))) return;
+  const ozet = `👤 <b>${esc(name)}</b> · UID ${esc(String(cn.uid))}<br>🪙 <b>${c.toLocaleString("tr-TR")} coin</b> = <b>${fyAznYaz(cn.azn ?? fyAzn(c, cn.fy.at))} ₼</b>${fyEtiket()}<br>⚠️ Geri alınamaz.`;
   const pin = await askPin("Coin göndermek için işlem PIN'iniz", false, ozet); if (!pin) return;
   openModal(`<div style="text-align:center;padding:20px">⏳ Gönderiliyor…<div class="s" style="margin-top:6px">Kesinleşmesi bekleniyor (en fazla 10 sn)</div></div>`);
-  const gonder = (gecis) => api("coin_send", { uid: cn.uid, coins: c, azn: cn.azn ?? c / 1000, pin, ...(force ? { force: true } : {}), ...(gecis ? { gecis } : {}) });
+  const gonder = (gecis) => api("coin_send", { uid: cn.uid, coins: c, ...(cn.fy.odeme > 0 ? {} : fyAznAlan(cn.azn ?? fyAzn(c, cn.fy.at))), pin, ...fyIstek(), ...fyOdeme(), ...(force ? { force: true } : {}), ...(gecis ? { gecis } : {}) });
   let d = await gonder(), sonGecis = null; if (d.pin === "wrong") pinCache = null;
   for (let tur = 0; d.error && d.cift_onay && tur < 2; tur++) { // aynı dokunuşta en çok 2 çift onay turu (durum değişti / süre doldu → kart yeniden); sonra hata metni
     const co = d.cift_onay; if (!(await coinCiftSor(co))) { if (/id="cnIn"/.test(html0)) { openModal(html0); coinAmt(c); } else closeModal(); toast("Vazgeçildi, coin gönderilmedi"); return; }
@@ -9999,7 +10151,7 @@ async function coinSend(again, force) { if (!cn || !cn.chk) return; const html0 
     if (/Askıda|askıda|sonucu belirsiz|sonuçlanmadı|uzun süredir/.test(d.error)) { coinAskidaModal(d.error); return; }
     if (c > SUGO_TEK_BILINEN && d.kod !== "sugo_hiz" && /^Panel reddetti:/.test(d.error) && !/frequent|balance|bakiye|insufficient|yetersiz|not enough/i.test(d.error)) { coinBuyukRetModal(d.error, c); return; } /* 03.12: Sugo 500 binden büyük tek işlemi reddettiyse (bilinmiyor): cevabı aynen + parça önerisi */ // 🪙 W55: önceki gönderim askıda → satırdaki Gitti / Gitmedi düğmelerine yönlendir
     closeModal(); toast("❌ " + d.error, true); return; }
-  closeModal(); if (cn && cn.uid === cur) { chX.sent = { at: new Date().toISOString(), coins: c, by: (me && me.name) || "" }; renderChat(); } // ⚡ öneriler hemen kaybolur
+  fyParcaGitti(uid0, c); /* 💰 bölünmüş ödeme sayacı */ closeModal(); if (cn && cn.uid === cur) { chX.sent = { at: new Date().toISOString(), coins: c, by: (me && me.name) || "" }; renderChat(); } // ⚡ öneriler hemen kaybolur
   if (d.certain) { coinIyimser(cn, c, name, d.report && d.report.order_id); toast("✅ " + (d.ok || "Gönderildi") + (d.cift_onay_gecti ? " · çift onayla gönderildi" : ""));
     if (String(cur) === uid0) send(`✅ ${c.toLocaleString("tr-TR")} coin göndərildi. Təşəkkür edirik! 🙏`, force ? { force: true } : { lockOk: true }); else toast("✅ Coin gitti; sohbet değiştiği için teşekkür mesajı gönderilmedi", true); } /* 03.12 denetim Ö1: teşekkür yalnız coinin gittiği kişinin sohbetine (sonuç gelmeden sohbet değiştiyse başka kişiye yazılmaz) */ // teşekkür sadece kesin gönderimde
   else toast("⚠️ Gönderim kesinleşmedi, teşekkür mesajı gönderilmedi", true);
@@ -10007,7 +10159,7 @@ async function coinSend(again, force) { if (!cn || !cn.chk) return; const html0 
 
 // ⚡ 13.11: kesin gönderimde bakiye ve liste hemen (sunucu panelden okuyup sinyal gönderir; 3 sn sonra yedek okuma)
 function coinIyimser(k, c, name, oid) { try { if (coinData) { if (coinData.stock != null) { coinData.stock -= c; hStockYaz(coinData.stock); }
-    if (!(coinData.orders || []).some((o) => oid && String(o.order_id) === String(oid))) { coinData.orders = [{ order_id: oid || "iyimser-" + Date.now(), buyer_uid: k.uid, buyer_name: name, coins: c, recalled_coins: 0, status: "open", expected_azn: k.azn ?? c / 1000, ordered_at: new Date().toISOString(), by: (me && me.name) || "", _iyimser: true }, ...(coinData.orders || [])]; coinData.total = (coinData.total || 0) + 1; }
+    if (!(coinData.orders || []).some((o) => oid && String(o.order_id) === String(oid))) { coinData.orders = [{ order_id: oid || "iyimser-" + Date.now(), buyer_uid: k.uid, buyer_name: name, coins: c, recalled_coins: 0, status: "open", expected_azn: k.azn ?? fyAzn(c, k.fy && k.fy.at) ?? 0, ordered_at: new Date().toISOString(), by: (me && me.name) || "", _iyimser: true }, ...(coinData.orders || [])]; coinData.total = (coinData.total || 0) + 1; }
     renderCoins(); } } catch (e) {} clearTimeout(coinT); coinT = setTimeout(() => { coinPollAt = Date.now(); loadCoins(); }, 3000); }
 
 // ---------- telefon bildirimi + ses
@@ -10583,11 +10735,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.322"></script>
-<script src="durum.js?v=2.1.322"></script>
-<script src="odaemoji.js?v=2.1.322"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.322"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.322"></script><script src="golge_icnot.js?v=2.1.322"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.322"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.323"></script>
+<script src="durum.js?v=2.1.323"></script>
+<script src="odaemoji.js?v=2.1.323"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.323"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.323"></script><script src="golge_icnot.js?v=2.1.323"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.323"></script><!-- </sugo-veri> -->
 </body>
 </html>
