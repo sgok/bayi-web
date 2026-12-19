@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.327">
+<meta name="build" content="2.1.328">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.327">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.327">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.327">
+<link rel="manifest" href="manifest.json?v=2.1.328">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.328">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.328">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1169,7 +1169,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.327" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.328" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1178,7 +1178,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.327" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.328" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1242,7 +1242,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.327"></script>
+<script src="emoji.js?v=2.1.328"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -5269,7 +5269,10 @@ async function toggleCards() { const el = $("cards"), low = stick, keep = () => 
     /* 💱 09.12 (kullanıcı: "Genellikle 15k dan yüksek coins alanlara dolar Euro kartları verilmesin(eğer boşta başka kart yoksa mecbur verilsin)"): verilebilir döviz kartları listenin altında (dolulardan önce);
        sohbetin bilinen tutarı (sunucu: Gölge kararındaki miktar) 15 ₼ üstüyse döviz kartında küçük uyarı. Elle veriş ENGELLENMEZ. */
     const dv = (x) => !!dvzBirim(x), bos = cards.filter((x) => pcCan(x) && (!cu || x.id !== cu.id)), tz = kvTutar[cur], uyar = !!tz && Number(tz.azn) > DVZ_UYARI_AZN;
-    const list = [...(cu ? [cu] : []), ...bos.filter((x) => !dv(x)), ...bos.filter(dv), ...cards.filter((x) => !pcCan(x))];
+    /* 📌 19.12 (kullanıcı: "bu business kartı sıralamada en üste koy elle ben kart verirken bulamıyorum asagida"): ustte işaretli verilebilir kart(lar) EN ÜSTTE (sıradaki kart vurgusu kalır);
+       işaret Kartları yönet'teki anahtardan (payout_cards.ustte, 0579). Yalnız bu listenin sırası: Gölge / sıradaki kart / position değişmez. */
+    const ust = (x) => x.ustte === true && pcCan(x), tepe = cards.filter(ust);
+    const list = [...tepe, ...(cu && !ust(cu) ? [cu] : []), ...bos.filter((x) => !ust(x) && !dv(x)), ...bos.filter((x) => !ust(x) && dv(x)), ...cards.filter((x) => !pcCan(x))];
     const h = list.length ? list.map((x) => `<button class="${cu && x.id === cu.id ? "next" : ""} ${pcCan(x) ? "" : "full"}" ${pcCan(x) ? `onclick="giveCard(${x.id})"` : "disabled"}>${pcKripto(x.bank) ? "💠" : "💳"} ${esc(x.owner)} ${esc(PCS[x.bank] || x.bank)} ${esc(pcKisa(x))}${dvzRozet(x)}<div class="s">${pcKripto(x.bank) ? "USDT · elle verilir" : `${pcHak(x, pcU(x))} hak`}${cu && x.id === cu.id ? " · ⭐ sıradaki" : pcCan(x) ? "" : pcFull(x)}</div>${uyar && dv(x) && pcCan(x) ? `<div class="s dvzuy">⚠️ Döviz hesabı — 15k üstü ödemede önerilmez (bu sohbette ${esc(payN(tz.azn))}k)</div>` : ""}</button>`).join("")
       : `<div class="s">Kart yok</div>`; if (el.innerHTML !== h) el.innerHTML = h; };
   if (pcs && (pcs.cards || []).length) draw(); else el.innerHTML = `<button disabled><span class="sk" style="width:12em"></span></button><button disabled><span class="sk" style="width:10em"></span></button>`; // bilinen kartlar hemen
@@ -9771,6 +9774,7 @@ function ocHtml() { const cards = (pcs && pcs.cards) || [], cu = pcs && pcs.curr
     <label class="s ockr"${kr ? " hidden" : ""}>Ay/Yıl (varsa)<input id="ocS" inputmode="numeric" autocomplete="off" placeholder="12/29" maxlength="7" value="${esc(x.son_kullanma || "")}"></label>
     <label class="s ockr"${kr ? " hidden" : ""}>Toplam hak${x.limitsiz === true ? ` <b>♾️ sınırsız</b> <span class="s">(Gölge ayarı; kayıt hakkı değiştirmez)</span>` : ""}<input id="ocM" type="number" inputmode="numeric" min="1" max="100" value="${Number(x.max_uses) || 5}"${x.limitsiz === true ? " disabled" : ""}></label>
     <div class="occk full">${swHtml("ocA", "Aktif (sırada)", "", x.active, "swTik(this)")}</div>
+    <div class="occk full">${swHtml("ocU", "📌 Kart ver listesinde en üstte", "Yalnız sohbetteki 💳 Kart ver listesi; Gölge'nin ve sıradaki kartın sırası değişmez.", x.ustte === true, "swTik(this)")}</div>
     <button onclick="ocEdit=null;ocDraw()">Vazgeç</button><button class="go" onclick="ocSave(${Number(x.id) || 0})">💾 Kaydet</button></div>`; };
   return `${cu ? `<div class="card ocnext"><div class="k">⭐ Sıradaki kart</div><div class="v">${esc(cu.owner)} ${esc(PCS[cu.bank] || cu.bank)}${dvzRozet(cu)}</div><div class="ocnum">${esc(pcNum(cu.number, cu.bank))}</div><div class="s">${pcHak(cu, cu.uses)} hak kullanıldı</div></div>` : `<div class="card ocnext">⛔ Verilecek kart yok: tüm kartların hakkı dolmuş ya da pasif.</div>`}
   <div class="ownacts"><button class="go" onclick="ocEdit=0;ocBulk=null;ocDraw()">➕ Kart ekle</button><button onclick="ocBulk=ocBulk?null:{text:'',owner:'',items:[]};ocEdit=null;ocDraw()">📋 Toplu ekle</button><button onclick="ocReset()">🔄 Tüm hakları sıfırla</button></div>
@@ -9816,7 +9820,7 @@ document.addEventListener("click", (e) => { const br = e.target.closest && e.tar
 document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("#ocAg [data-ag]"); if (t) { ocAgSec = t.dataset.ag; document.querySelectorAll("#ocAg [data-ag]").forEach((b) => { const on = b.dataset.ag === ocAgSec; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); }); ocBanka(); return; }
   const k = e.target.closest && e.target.closest("[data-ockop]"); if (!k) return; const c = ((pcs && pcs.cards) || []).find((x) => x.id === Number(k.dataset.ockop)); if (!c) return;
   try { navigator.clipboard.writeText(pcTxt(c)).then(() => toast(`📋 Adres kopyalandı (USDT · ${pcAg(c.bank)})`), () => toast("Kopyalanamadı", true)); } catch (x) { toast("Kopyalanamadı", true); } });
-async function ocSave(id) { const bank = ocBankDeger(), kr = pcKripto(bank), ham = $("ocN").value, owner = $("ocO").value.trim(), number = kr ? pcAdres(ham) : pcM10(bank) ? pcTel(ham) : ham.replace(/\D/g, ""), max_uses = kr ? 5 : Math.round(Number($("ocM").value) || 0), active = swDeger("ocA");
+async function ocSave(id) { const bank = ocBankDeger(), kr = pcKripto(bank), ham = $("ocN").value, owner = $("ocO").value.trim(), number = kr ? pcAdres(ham) : pcM10(bank) ? pcTel(ham) : ham.replace(/\D/g, ""), max_uses = kr ? 5 : Math.round(Number($("ocM").value) || 0), active = swDeger("ocA"), ustte = swDeger("ocU"); /* 📌 0579 */
   if (kr && number && !pcAdresOk(pcAg(bank), number)) { ocNDenetle(); toast(`${pcAg(bank)} cüzdan adresi hatalı görünüyor — ağı ve adresi kontrol edin`, true); return; }
   if (pcM10(bank) && ham.trim() && !number) { toast("M10 için telefon numarası: 10 hane, 0 ile başlar (ör. 050 123 45 67)", true); return; }
   if (!owner) { toast("Kartın sahibini yazın", true); return; } if (!(max_uses >= 1 && max_uses <= 100)) { toast("Hak 1–100 arası olmalı", true); return; }
@@ -9825,7 +9829,7 @@ async function ocSave(id) { const bank = ocBankDeger(), kr = pcKripto(bank), ham
   if (son_kullanma && !/^(0?[1-9]|1[0-2])\s*[/.\- ]?\s*(\d{2}|\d{4})$/.test(son_kullanma)) { toast("Ay/yıl biçimi: AA/YY (ör. 12/29)", true); return; }
   const birim = kr ? "USDT" : ocBirimSec, once = id ? ((pcs && pcs.cards) || []).find((c) => c.id === id) : null, eskiB = kr ? "USDT" : ocBirimOf(once);
   if (!kr && birim !== eskiB && (id || birim !== "AZN") && !(await onayKart({ baslik: "Kartın birimi değişsin mi?", metin: `Bu kart ${id ? OC_BIRIM_AD[eskiB] + " değil " : ""}${OC_BIRIM_AD[birim]} hesabı olarak işaretlenecek; Gölge'nin kur payı ve rozet buna göre çalışır.`, ayrinti: "Yanlış birim, Gölge'nin ödeme hesabını ve ekrandaki rozeti yanıltır. Değişiklik iz kaydına yazılır.", onay: "Evet, " + OC_BIRIM_AD[birim], vazgec: "Vazgeç" }))) return;
-  const d = await ownAct("pcard_save", { ...(id ? { id } : {}), owner, bank, number, max_uses, active, son_kullanma, birim }, "Kartı kaydetmek için işlem PIN'iniz"); if (!d) return; ocEdit = null; ocSet(d); }
+  const d = await ownAct("pcard_save", { ...(id ? { id } : {}), owner, bank, number, max_uses, active, son_kullanma, birim, ustte }, "Kartı kaydetmek için işlem PIN'iniz"); if (!d) return; ocEdit = null; ocSet(d); }
 async function ocMove(id, dir) { const d = await ownAct("pcard_move", { id, dir }, "Sırayı değiştirmek için işlem PIN'iniz"); if (d) ocSet(d); }
 async function ocReset(id) { const x = id ? ((pcs && pcs.cards) || []).find((c) => c.id === id) : null;
   if (!(await onayKart({baslik:x ? "Kart hakkı sıfırlansın mı?" : "Tüm kart hakları sıfırlansın mı?",metin:x ? `${x.owner} ${pcKisa(x)}: kullanılan hak sıfırlansın mı? (${pcHak(x, x.uses)} → 0/${x.max_uses})` : "Tüm kartların kullanılan hakları sıfırlansın mı?",ayrinti:"Yalnız kullanılan hak sayacı sıfırlanır; kartlar silinmez. Sonradan elle düzeltilebilir.",onay:"Evet, sıfırla",tehlike:!x}))) return;
@@ -10769,11 +10773,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.327"></script>
-<script src="durum.js?v=2.1.327"></script>
-<script src="odaemoji.js?v=2.1.327"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.327"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.327"></script><script src="golge_icnot.js?v=2.1.327"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.327"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.328"></script>
+<script src="durum.js?v=2.1.328"></script>
+<script src="odaemoji.js?v=2.1.328"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.328"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.328"></script><script src="golge_icnot.js?v=2.1.328"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.328"></script><!-- </sugo-veri> -->
 </body>
 </html>
