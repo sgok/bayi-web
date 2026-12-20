@@ -4,13 +4,14 @@
 // Bağlama (tek satır, dosya yüklenmezse / hata olursa sohbet aynen çalışır):
 //   try { if (window.GolgeNot) GolgeNot.ekle(items, { conv: <sohbet no>, api: api, yenile: () => renderChat(false), aktif: () => <sohbet açık mı> }); } catch (e) {}
 // items: [{ k, at (ms), html }] — satırlar bu listeye EKLENİR, zamanına göre sıralama ana kodda.
-// Uç: golge_ic_notlar { conv } → { notlar: [{ id?, at, tur, metin }] } (tur: coin_gitti | coin_gitmedi | bark | dekont_iste). Yetki sunucuda;
+// Uç: golge_ic_notlar { conv } → { notlar: [{ id?, at, tur, metin }] } (tur: coin_gitti | coin_gitmedi | bark | dekont_iste | 20.12: bildirim | bildirim_belirsiz | coin_yol). Yetki sunucuda;
 // hata / yetki yoksa hiçbir şey çizilmez ve o sohbette bir daha sorulmaz (sayfa yenilenene dek).
 // Yoklama: sohbet açık + sekme görünürken; müşterinin son mesajı ≤ 10 dk ise 20 sn'de bir, değilse 90 sn'de bir; yedekteyken (window.__yedek) yok.
 (function () {
   if (typeof window === "undefined" || window.GolgeNot) return;
   var SIK_MS = 20000, SEYREK_MS = 90000, TAZE_MS = 600000, TIK_MS = 5000, S = {}, CTX = null, nGn = 0, TIK = null;
-  var TUR = { coin_gitti: { i: "✅", a: "coin gönderildi" }, coin_gitmedi: { i: "⛔", a: "coin gönderilmedi" }, bark: { i: "📳", a: "alarm çaldı" }, dekont_iste: { i: "🧾", a: "dekont istendi" } };
+  var TUR = { coin_gitti: { i: "✅", a: "coin gönderildi" }, coin_gitmedi: { i: "⛔", a: "coin gönderilmedi" }, bark: { i: "📳", a: "alarm çaldı" }, dekont_iste: { i: "🧾", a: "dekont istendi" },
+    bildirim: { i: "🏦", a: "banka bildirimi geldi", ic: 1 }, bildirim_belirsiz: { i: "❔", a: "banka bildirimi eşleşmedi", ic: 1 }, coin_yol: { i: "🪙", a: "coin gitti", ic: 1 } }; // 🏦 20.12 ödeme izi (0590): bildirim + coinin yolu; Gölge notu değil, ekip iç satırı
   var esc = function (x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var hm = function (ms) { try { return new Date(ms).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
   var depo = function () { try { return window.sessionStorage; } catch (e) { return null; } };
@@ -22,7 +23,7 @@
   var api = function (a, b) { return CTX && CTX.api ? Promise.resolve(CTX.api(a, b)) : tabletApi(a, b); };
 
   var STIL = ".gnot{margin:6px auto;width:min(92%,520px);box-sizing:border-box;padding:6px 10px;border:1px dashed rgba(217,160,40,.75);border-left:4px solid rgba(217,160,40,.9);border-radius:8px;background:rgba(217,160,40,.10);color:inherit;font-size:12.5px;line-height:1.38;text-align:left;clear:both;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}" +
-    ".gnot-h{font-size:11px;font-weight:600;opacity:.85;letter-spacing:.2px}.gnot-b{margin-top:2px;overflow-wrap:anywhere}.gnot-coin_gitmedi,.gnot-bark{border-color:rgba(217,83,79,.75)}.gnot-coin_gitti{border-color:rgba(34,160,90,.75)}";
+    ".gnot-h{font-size:11px;font-weight:600;opacity:.85;letter-spacing:.2px}.gnot-b{margin-top:2px;overflow-wrap:anywhere}.gnot-coin_gitmedi,.gnot-bark{border-color:rgba(217,83,79,.75)}.gnot-coin_gitti,.gnot-coin_yol{border-color:rgba(34,160,90,.75)}.gnot-bildirim{border-color:rgba(40,120,210,.75);background:rgba(40,120,210,.08)}.gnot-bildirim_belirsiz{border-color:rgba(140,140,140,.8);background:rgba(140,140,140,.08)}";
   var stil = function () { try { if (typeof document !== "undefined" && document.head && !document.getElementById("gnotStil")) { var s = document.createElement("style"); s.id = "gnotStil"; s.textContent = STIL; document.head.appendChild(s); } } catch (e) {} };
 
   var tarih = function (n) { var t = typeof n.at === "number" ? n.at : Date.parse(n.at); return isFinite(t) && t > 946684800000 ? t : 0; }; // geçersiz / 2000 öncesi zaman: not çizilmez (1970'e düşmesin)
@@ -30,7 +31,7 @@
   function html(n) {
     var t = TUR[n.tur] || { i: "🌘", a: "" }, at = tarih(n);
     return '<div class="gnot gnot-' + esc(n.tur || "") + '" data-icnot="1" role="note" aria-label="Gölge iç notu, müşteri görmez">' +
-      '<div class="gnot-h">🔒 Gölge notu · müşteri görmez' + (at ? " · " + hm(at) : "") + "</div>" +
+      '<div class="gnot-h">🔒 ' + (t.ic ? "İç not" : "Gölge notu") + ' · müşteri görmez' + (at ? " · " + hm(at) : "") + "</div>" +
       '<div class="gnot-b">' + t.i + " " + esc(n.metin || t.a) + "</div></div>";
   }
   var liste = function (d) { if (!d || d.error) return null; var l = d.notlar || (d.report && d.report.notlar); return Array.isArray(l) ? l : null; };
