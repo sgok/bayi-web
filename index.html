@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.342">
+<meta name="build" content="2.1.343">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.342">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.342">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.342">
+<link rel="manifest" href="manifest.json?v=2.1.343">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.343">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.343">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1120,7 +1120,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.342" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.343" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1129,12 +1129,13 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.342" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.343" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
     <div id="dvStrip"></div>
     <button type="button" class="dkbar" id="dkBar" data-dk="liste" hidden></button>
+    <div id="woStrip"></div><!-- 🧾 23.12 WA "Dekontlar" grubu onay şeridi (wa_onay.js; yalnız ajans sahibi, yalnız bekleyen varken) -->
     <div id="dmStrip"></div>
     <div id="apStrip"></div>
     <div id="kkStrip"></div>
@@ -1193,7 +1194,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.342"></script>
+<script src="emoji.js?v=2.1.343"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -1490,7 +1491,7 @@ async function logout() { if (swOn()) { swBack(); return; } closeModal(); if (!(
   await api("logout", ps && ps.endpoint ? { endpoint: ps.endpoint } : {}); if (ps) { try { await ps.unsubscribe(); } catch (e) {} } } finally { /* AE: ağ / abonelik adımı hata verse de temizlik atlanmaz */ tok = ""; ["bw_tok", "bw_me", "bw_me_t", "bw_inbox", "bw_pane_om"].forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} });
   try { cacheClear(); rtBitir(); loginMsg("Çıkış yapıldı", "wait"); show("login"); } finally { oturumSil(); } } } /* önce giriş ekranı: temizlik görünür ekranı kaydırmaz */
 /** 🔐 T: çıkış / oturum düştü — kimlik, yönetici verisi ve çizilmiş ekranlar bellekten ve DOM'dan silinir (sonraki girişte me gelene kadar hiçbir yönetici öğesi kalmaz) */
-function oturumSil() { pinCache = null; try { if (window.GolgeNot) GolgeNot.temizle(); } catch (e) {} /* 🔒 Gölge iç notu önbelleği (gn_<sohbet>) */ try { cgSil(); } catch (e) {} /* 🌸 Çiçek / Günay listesi */ try { brSil(); } catch (e) {} /* 🧾 borçlu adları */ try { ssSil(); } catch (e) {} /* 🏆 */ try { dvList = []; localStorage.removeItem("bw_dvstrip"); const d = $("dvStrip"); if (d) d.innerHTML = ""; } catch (e) {} /* 🔁 devir şeridi müşteri adı taşır */ /* 🔢 26.11: çıkışta PIN belleği */ try { gozSil(); } catch (e) {} /* 👁 HZ1 */ try { hhSil(); } catch (e) {} /* 💵 Haiku harcaması */ try { oknSil(); } catch (e) {} /* 🗣️ OK1 */ try { mpSil(); } catch (e) {} /* 🏆 maaş puanı */ omD = null; omBusy = false; try { localStorage.removeItem("bw_pane_om"); } catch (e) {} try { eaSil(); } catch (e) {} try { gsnSil(); } catch (e) {} try { gmSil(); } catch (e) {} try { IO.yonVeri = true; } catch (e) {} /* çıkışta Giriş/Çıkış belleği her durumda silinsin */ me = null; meGuven = false; try { yonSil(); } catch (e) {} try { ajData = null; dmData = null; coinData = null; setApStrip(""); apInboxAt = null; } catch (e) {} document.documentElement.classList.add("nyon", "ndurum"); /* çıkışta Durum sekmesi de kapanır: sonraki girişte me gelene kadar (izin bilinmiyor) görünmez */
+function oturumSil() { pinCache = null; try { if (window.WaOnay) WaOnay.temizle(); } catch (e) {} /* 🧾 */ try { if (window.GolgeNot) GolgeNot.temizle(); } catch (e) {} /* 🔒 Gölge iç notu önbelleği (gn_<sohbet>) */ try { cgSil(); } catch (e) {} /* 🌸 Çiçek / Günay listesi */ try { brSil(); } catch (e) {} /* 🧾 borçlu adları */ try { ssSil(); } catch (e) {} /* 🏆 */ try { dvList = []; localStorage.removeItem("bw_dvstrip"); const d = $("dvStrip"); if (d) d.innerHTML = ""; } catch (e) {} /* 🔁 devir şeridi müşteri adı taşır */ /* 🔢 26.11: çıkışta PIN belleği */ try { gozSil(); } catch (e) {} /* 👁 HZ1 */ try { hhSil(); } catch (e) {} /* 💵 Haiku harcaması */ try { oknSil(); } catch (e) {} /* 🗣️ OK1 */ try { mpSil(); } catch (e) {} /* 🏆 maaş puanı */ omD = null; omBusy = false; try { localStorage.removeItem("bw_pane_om"); } catch (e) {} try { eaSil(); } catch (e) {} try { gsnSil(); } catch (e) {} try { gmSil(); } catch (e) {} try { IO.yonVeri = true; } catch (e) {} /* çıkışta Giriş/Çıkış belleği her durumda silinsin */ me = null; meGuven = false; try { yonSil(); } catch (e) {} try { ajData = null; dmData = null; coinData = null; setApStrip(""); apInboxAt = null; } catch (e) {} document.documentElement.classList.add("nyon", "ndurum"); /* çıkışta Durum sekmesi de kapanır: sonraki girişte me gelene kadar (izin bilinmiyor) görünmez */
 /* 🧹 20.12 kaldırılan özelliğin bu cihazda kalan eski anahtarları (bilet, ayar, sekme) bir kez temizlenir */ try { for (const k of ["bw_oyay", "bw_oyb", "bw_oy_sek", "bw_oy_sanal"]) { localStorage.removeItem(k); sessionStorage.removeItem(k); } } catch (e) {}
   for (const id of ["ajBody", "dmBody", "coinBody", "cardBody"]) { const el = $(id); if (el) el.innerHTML = SKEL[id] ? SKEL[id]() : ""; }
   for (const id of ["nkBody", "pfBody"]) { const el = $(id); if (el) el.innerHTML = ""; } /* oda: yalnız sohbet kutusu (yonSil); koltuk / dinleyici herkesin · ödenmemiş müşteri bozumu şeridi ekip verisi: kalır (girişte yer değişmesin) */ }
@@ -1560,7 +1561,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && to
 function setDmStrip(h) { const el = $("dmStrip"); if (el && el.innerHTML !== h) el.innerHTML = h; try { localStorage.setItem("bw_dmstrip", h); } catch (e) {} }
 async function start() { swDraw(); // 🔀 geçişteyse şerit hemen (önbellekteki adla)
   // CLS: listenin üstündeki şeritler (bildirim, tablet uyarısı, elmas bozumu) ilk çizimde son bilinen hâliyle yer alır → liste sonradan aşağı kaymaz
-  try { notifBarShow(); setTabWarn(localStorage.getItem("bw_tabwarn") || ""); if ($("dmStrip")) $("dmStrip").innerHTML = localStorage.getItem("bw_dmstrip") || ""; if ($("apStrip")) $("apStrip").innerHTML = localStorage.getItem("bw_apstrip") || ""; if ($("kkStrip")) $("kkStrip").innerHTML = localStorage.getItem("bw_kkstrip") || ""; if ($("dvStrip")) $("dvStrip").innerHTML = localStorage.getItem("bw_dvstrip") || ""; } catch (e) {}
+  try { notifBarShow(); setTabWarn(localStorage.getItem("bw_tabwarn") || ""); if ($("dmStrip")) $("dmStrip").innerHTML = localStorage.getItem("bw_dmstrip") || ""; if ($("apStrip")) $("apStrip").innerHTML = localStorage.getItem("bw_apstrip") || ""; if ($("kkStrip")) $("kkStrip").innerHTML = localStorage.getItem("bw_kkstrip") || ""; if ($("dvStrip")) $("dvStrip").innerHTML = localStorage.getItem("bw_dvstrip") || ""; if ($("woStrip")) $("woStrip").innerHTML = localStorage.getItem("bw_wostrip") || ""; } catch (e) {}
   // Açılış anında: son liste telefonda saklıysa hemen gösterilir; kimlik ve liste aynı anda istenir (sırayla ~1.5 sn sürüyordu)
   paneBoot(); // sekmeler son hâlleriyle ya da yer tutucularla hazır
   let cm = null, ci = null; try { cm = JSON.parse(localStorage.getItem("bw_me") || "null"); ci = JSON.parse(localStorage.getItem("bw_inbox") || "null"); } catch (e) {}
@@ -1573,7 +1574,7 @@ async function start() { swDraw(); // 🔀 geçişteyse şerit hemen (önbellekt
   if (canSee("kart_gor")) api("pcards").then((d) => { if (d.report && d.report.pcards) { pcs = d.report.pcards; if (cur) renderChat(); } }); // kart numaralarının bankası (sohbette soluk etiket)
   const tokBas = tok, d = await api("me"); if (d.error) { if (tok && tok !== tokBas) return; /* 18.12: bu açılış eski anahtarla başlamıştı, bu arada yeni giriş yapıldı → yeni girişin ekranını bozma */ if (d.down && tok) { loginMsg(""); toast("⏳ " + d.error, true); setTimeout(() => { if (tok === tokBas && !me) start(); }, 5000); return; } /* sunucu yeniden başlıyor: oturum kalır, giriş ekranı yok */ show("login"); loginMsg("❌ Oturum açılamadı: " + d.error, "err"); return; }
   const m0 = me || cm; me = d; fyAl(d.fiyat); /* 💰 17.12 taze fiyat nesnesi */ meSakla(d); yedekSet(d.yedek === true);
-  swDraw(); applyPerms(); kimDegisti(m0, d); if (!fast) { show("inbox"); tab(curTab); } await pInbox; kkYukle(true); dvYukle(true); loadDm(); loadCoins(); cbCiz(); cbYukle(true); /* 🪙⏳ */ loadWallet(); rtEnsure(); notifSetup(); molaYukle(); /* ☕ */ chCache.warm(inbox.map((x) => String(x.id)));
+  swDraw(); applyPerms(); kimDegisti(m0, d); if (!fast) { show("inbox"); tab(curTab); } await pInbox; kkYukle(true); dvYukle(true); try { if (window.WaOnay) WaOnay.yukle(true); } catch (e) {} /* 🧾 WA dekont onayları */ loadDm(); loadCoins(); cbCiz(); cbYukle(true); /* 🪙⏳ */ loadWallet(); rtEnsure(); notifSetup(); molaYukle(); /* ☕ */ chCache.warm(inbox.map((x) => String(x.id)));
   setTimeout(() => { if (curTab !== "card") loadCards(); if (curTab !== "aj") { loadAj(); if (nkOk()) idleRun(nkLoad); } }, 4000); // gizli sekmeler boşta önceden çizilir (açınca hazır) · 💵 Nakit de
   const qp = new URLSearchParams(location.search), rs = takeResume(); if (!qp.get("pz")) pzLoad(); // bekleyen onay isteği
   // bildirimden açılış (adres ?c= / ?t= / ?pz= ya da SW önbelleğindeki hedef) kaldığı yere dönüşten önce gelir
@@ -10319,11 +10320,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.342"></script>
-<script src="durum.js?v=2.1.342"></script>
-<script src="odaemoji.js?v=2.1.342"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.342"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.342"></script><script src="golge_icnot.js?v=2.1.342"></script><script src="kart_tarama.js?v=2.1.342"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.342"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.343"></script>
+<script src="durum.js?v=2.1.343"></script>
+<script src="odaemoji.js?v=2.1.343"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.343"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.343"></script><script src="golge_icnot.js?v=2.1.343"></script><script src="kart_tarama.js?v=2.1.343"></script><script src="wa_onay.js?v=2.1.343"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.343"></script><!-- </sugo-veri> -->
 </body>
 </html>
