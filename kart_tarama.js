@@ -1,7 +1,7 @@
 // 💳 Kart tarama ekranı (23.12). Kullanıcı (aynen): "Bir de bizde çıkan kart çipi var ya ona uzun basınca sadece rakamların çıktığı etrafında başka hiç bir şey olmayan
 //   bir şey çıksın arka plan siyah yazı beyaz şeklinde. Bankaların kamera scan özelliği ile kullanmak için lazım".
 // WEB (web/kart_tarama.js) ve TABLET (assets/kart_tarama.js) AYNI dosyadır (tests/kart_tarama_test.ts bire bir denetler).
-// Kart çipine (.kcip[data-kc]) ~500 ms basılı tutunca tam ekran katman: düz siyah zemin, ortada YALNIZ numara (beyaz, 4'lü gruplar, tek satır, ekrana sığan en büyük punto; dikey ekranda 90° dönük, uzun kenarda;
+// Kart çipine (.kcip[data-kc]) ~500 ms basılı tutunca tam ekran katman: düz siyah zemin, ortada YALNIZ numara (beyaz, 4'lü gruplar, tek satır, ekrana sığan en büyük punto, dikeyde de düz;
 //   eşaralıklı rakam). Banka adı / çip / logo / düğme / gölge yok. Dokununca, Esc ya da geri ile kapanır. Kısa dokunuş (📋 kopyala) aynen çalışır.
 // Numara YALNIZ ekranda: günlük, uç çağrısı, pano, depo yok. Dosya yüklenmezse / hata olursa çip bugünkü gibi çalışır.
 // Geri: web'de açılınca bir geçmiş kaydı eklenir, panelin popstate işleyicisi önce KartTarama.geri()'yi sorar; tablette Muhasebe.kartDurum + window.kartGeri köprüsü.
@@ -14,19 +14,17 @@
     "#ktKat{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;cursor:pointer;" +
     "-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;overscroll-behavior:contain}" +
     "#ktKat span{color:#fff;font-family:\"OCR B\",\"OCR-B\",Menlo,\"SF Mono\",\"DejaVu Sans Mono\",Consolas,\"Roboto Mono\",ui-monospace,monospace;font-weight:600;" +
-    "font-variant-numeric:tabular-nums lining-nums;letter-spacing:.06em;word-spacing:.25em;white-space:pre;line-height:1;flex:none;transform-origin:50% 50%;text-shadow:none;-webkit-font-smoothing:antialiased}";
+    "font-variant-numeric:tabular-nums lining-nums;letter-spacing:.02em;word-spacing:.12em;white-space:pre;line-height:1;flex:none;text-shadow:none;-webkit-font-smoothing:antialiased}";
   var stil = function () { if (!document.getElementById("ktStil")) { var s = document.createElement("style"); s.id = "ktStil"; s.textContent = STIL; document.head.appendChild(s); } };
 
-  /** Yazıyı ekrana sığan en büyük boya getirir: uzun kenarın %92'si, kısa kenarın %60'ı. Dikey ekranda (yükseklik > genişlik) numara 90° döner, uzun kenara yazılır
-   *  (24.12 yönetici: dikeyde 25 px küçüktü → her tutuşta büyük punto); yatayda düz. */
+  /** Yazıyı ekrana sığan en büyük boya getirir: genişliğin %97'si, yüksekliğin %60'ı; HER tutuşta düz (soldan sağa, tek satır).
+   *  23.12 kullanıcı: "Kart ekranı niye yatay çıkıyor dikey de çıksın" → dikeyde 90° döndürme geri alındı, kenar payı ve aralık daraltıldı. */
   function sigdir() {
     if (!kat || !yazi) return;
-    var g = window.innerWidth || document.documentElement.clientWidth, y = window.innerHeight || document.documentElement.clientHeight, dik = y > g;
-    yazi.style.transform = "none"; yazi.style.fontSize = "100px";
+    var g = window.innerWidth || document.documentElement.clientWidth, y = window.innerHeight || document.documentElement.clientHeight;
+    yazi.style.fontSize = "100px";
     var r = yazi.getBoundingClientRect(); if (!r.width || !r.height) return;
-    var uzun = dik ? y : g, kisa = dik ? g : y;
-    yazi.style.fontSize = Math.max(12, Math.floor(Math.min(100 * 0.92 * uzun / r.width, 100 * 0.6 * kisa / r.height))) + "px";
-    yazi.style.transform = dik ? "rotate(90deg)" : "none"; kat.setAttribute("data-yon", dik ? "dik" : "yatay");
+    yazi.style.fontSize = Math.max(12, Math.floor(Math.min(100 * 0.97 * g / r.width, 100 * 0.6 * y / r.height) * 10) / 10) + "px";
   }
   function durumBildir(a) { try { if (window.Muhasebe && window.Muhasebe.kartDurum) window.Muhasebe.kartDurum(!!a); } catch (e) {} }
   function ac(no) {
