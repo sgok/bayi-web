@@ -27,8 +27,9 @@
     yazi.style.fontSize = Math.max(12, Math.floor(Math.min(100 * 0.97 * g / r.width, 100 * 0.6 * y / r.height) * 10) / 10) + "px";
   }
   function durumBildir(a) { try { if (window.Muhasebe && window.Muhasebe.kartDurum) window.Muhasebe.kartDurum(!!a); } catch (e) {} }
-  function ac(no) {
-    var g = grup(no); if (!g || kat) return;
+  /** gorunen: çipin data-kt'si (23.12 M10: "050 123 45 67" telefon gruplaması; yalnız rakam + boşluk); yoksa 4'lü gruplar */
+  function ac(no, gorunen) {
+    var g = gorunen && /^[\d ]+$/.test(gorunen) && gorunen.replace(/\D/g, "") === String(no || "").replace(/\D/g, "") ? gorunen.trim() : grup(no); if (!g || kat) return;
     stil(); tablet = !!(window.Muhasebe && window.Muhasebe.kartDurum);
     kat = document.createElement("div"); kat.id = "ktKat"; kat.setAttribute("role", "dialog"); kat.setAttribute("aria-modal", "true"); kat.setAttribute("aria-label", "Kart numarası, tarama için. Kapatmak için dokunun.");
     yazi = document.createElement("span"); yazi.textContent = g; kat.appendChild(yazi);
@@ -55,7 +56,7 @@
   var iptal = function () { if (bas) { clearTimeout(bas.t); bas = null; } };
   document.addEventListener("pointerdown", function (e) {
     var b = e.target && e.target.closest && e.target.closest(".kcip[data-kc]"); iptal(); if (!b || kat || (e.pointerType === "mouse" && e.button !== 0)) return;
-    var no = b.getAttribute("data-kc"); bas = { x: e.clientX, y: e.clientY, id: e.pointerId, t: setTimeout(function () { bas = null; yut = Date.now() + YUTMA_MS; ac(no); }, BASILI_MS) };
+    var no = b.getAttribute("data-kc"), kt = b.getAttribute("data-kt"); bas = { x: e.clientX, y: e.clientY, id: e.pointerId, t: setTimeout(function () { bas = null; yut = Date.now() + YUTMA_MS; ac(no, kt); }, BASILI_MS) };
   }, true);
   document.addEventListener("pointermove", function (e) { if (bas && e.pointerId === bas.id && (Math.abs(e.clientX - bas.x) > KAYMA_PX || Math.abs(e.clientY - bas.y) > KAYMA_PX)) iptal(); }, true);
   document.addEventListener("pointerup", function (e) { if (Date.now() < yut) yut = Date.now() + 350; iptal(); }, true); // bırakıştan sonraki tıklama da yutulsun
