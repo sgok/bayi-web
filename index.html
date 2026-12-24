@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.345">
+<meta name="build" content="2.1.346">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.345">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.345">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.345">
+<link rel="manifest" href="manifest.json?v=2.1.346">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.346">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.346">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -321,6 +321,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .tagbar button.on { background: linear-gradient(135deg, var(--go2), var(--go)); color: var(--gofg); border-color: var(--go); font-weight: 700; } .tagbar button.on b { color: var(--gofg); }
   .tagic { margin-left: 5px; font-size: 13px; }
   .chtags { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-bottom: 1px solid var(--line); overflow-x: auto; } .chtags:empty { display: none; } .chtags > .s { flex: none; white-space: nowrap; }
+  .chtags button.etsw { display: inline-flex; align-items: center; gap: 6px; opacity: 1; } .chtags button.etsw .lsw { transform: scale(.75); margin: -4px -6px -4px 0; } .chtags button.etsw.on { border-color: #a78bfa; background: rgba(167,139,250,.18); color: inherit; font-weight: 700; } .etis { padding: 6px 12px; font-size: 13px; line-height: 1.4; background: rgba(167,139,250,.14); border-bottom: 1px solid #a78bfa66; color: #ddd6fe; } .etis b { color: #fff; } /* 💎 toplu elmas fiyatı anahtarı + açıkken sohbet üstü işaret (24.12) */
   .chtags button { flex: none; padding: 4px 10px; font-size: 13px; border-radius: 999px; opacity: .75; } .chtags button.on { opacity: 1; background: linear-gradient(135deg, var(--go2), var(--go)); color: var(--gofg); border-color: var(--go); font-weight: 700; }
   nav.bn { flex-wrap: wrap; } .infol { flex-basis: 100%; text-align: center; font-size: 10px; line-height: 13px; color: var(--muted); opacity: .75; padding: 0 6px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
   .infol:empty::before { content: "\a0"; } /* 🔐 15.11: satır yalnız yöneticide dolu; boşken de aynı satır boyu (rol / ilk çizim farkı kaydırmaz) */
@@ -1121,7 +1122,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.345" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.346" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1130,7 +1131,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.345" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.346" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1167,6 +1168,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   <div id="chGoz" class="chgoz" hidden></div>
   <div id="chTrust"></div>
   <div id="chTags" class="chtags"></div>
+  <div id="etIs" class="etis" hidden></div>
   <div class="warnbar" id="tabWarn2"></div>
   <div class="systabs" id="sysTabs" hidden></div>
   <div id="pinBar" hidden></div>
@@ -1195,7 +1197,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.345"></script>
+<script src="emoji.js?v=2.1.346"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -2673,9 +2675,31 @@ function moreRows() { listLim += 100; renderInbox(); }
 function setLf(k) { lf = k; listLim = 100; try { localStorage.setItem("bw_lf", k); } catch (e) {} renderInbox(); const c = $("convs"); if (c && c.closest(".pane")) c.closest(".pane").scrollTop = 0; }
 function claimChip() { const a = asg(cur), mine = a && me && a.by === me.name; // 🙋 kim bakıyor (mesaj gönderen kendiliğinden üstlenir)
   return `<button class="${mine ? "on" : ""}" onclick="claimToggle()" title="Aynı müşteriye iki kişi yazmasın">${a ? (mine ? "🙋 Sizde · bırak" : `🙋 ${esc(a.by)} bakıyor`) : "🙋 Üstlen"}</button>`; }
-function renderChTags() { const el = $("chTags"); if (!el) return; showTyping(); if (!cur || isSys(cur)) { el.innerHTML = ""; return; }
+// 💎 Elmas toplu fiyat anahtarı (24.12, kullanıcı: "Sadece benim istediklerim böyle hesaplansın yani bir switch aktifleştireyim sohbette ve olsun"): sohbet başına; açıkken bu sohbette yazılan
+// ID'lerin ödenmemiş elmas alışları tek bozum gibi fiyatlanır (hesap sunucuda: muhasebe topluUygula + Gölge). Anahtar yalnız ajans sahibinde (etiket şeridinde, Üstlen'in yanında);
+// açıkken sohbetin üstünde mor işaret (açan + saat) — unutulmasın. PIN yok (para hareketi yok), onay kartı sorar. Durum sohbet açılınca okunur (sohbet başına ≥ 30 sn arayla); son bilinen bu cihazda saklanır (açılışta işaret kaymasın).
+const ET_LS = "bw_et"; let etD = (() => { try { return JSON.parse(localStorage.getItem(ET_LS) || "{}") || {}; } catch (e) { return {}; } })(), etAt = {}, etBusy = false;
+const etGor = () => !!(me && can("mesaj"));
+function etK(c) { const k = etD[String(c || "")]; return k && typeof k === "object" ? k : null; }
+function etYaz(c, r) { const k = String(c); if (r && r.acik === true) etD[k] = { acik: true, by: String(r.by_user || "").slice(0, 60), at: r.at || null }; else delete etD[k]; try { localStorage.setItem(ET_LS, JSON.stringify(etD)); } catch (e) {} }
+function etChip() { if (!yonOk() || !cur || isSys(cur)) return ""; const on = !!(etK(cur) || {}).acik;
+  return `<button type="button" class="etsw${on ? " on" : ""}" role="switch" aria-checked="${on}" ${etBusy ? 'aria-busy="true"' : ""} onclick="etTik()" title="Açıkken bu sohbette yazılan ID'lerin ödenmemiş elmas alışları tek bozum gibi fiyatlanır">💎 Toplu fiyat<span class="lsw${on ? " on" : ""}"></span></button>`; }
+function etCiz() { const el = $("etIs"); if (!el) return; const k = cur && !isSys(cur) && etGor() ? etK(cur) : null;
+  const h = k && k.acik ? `💎 <b>Toplu elmas fiyatı AÇIK</b>${k.by ? ` · ${esc(k.by)}` : ""}${k.at ? ` · ${esc(pSaat(k.at))}` : ""} — bu sohbette yazılan ID'lerin ödenmemiş alışları tek bozum gibi fiyatlanır` : "";
+  if (el.innerHTML !== h) el.innerHTML = h; el.hidden = !h; if (etGor() && cur && !isSys(cur) && Date.now() - (etAt[cur] || 0) > 30_000) etOku(cur); }
+async function etOku(c) { etAt[c] = Date.now(); const d = await api("elmas_toplu_durum", { conv: c }).catch(() => null); if (!d || d.error || typeof d.acik !== "boolean") return;
+  const once = !!(etK(c) || {}).acik; etYaz(c, d); if (cur === c && (once !== d.acik || (d.acik && (etK(c) || {}).by !== d.by_user))) renderChTags(); }
+async function etTik() { if (!yonOk() || etBusy || !cur || isSys(cur)) return; const c = cur, yeni = !(etK(c) || {}).acik;
+  const ok = await onayKart(yeni ? { baslik: "Toplu elmas fiyatı açılsın mı?", metin: "Bu sohbette yazılan ID'lerin ödenmemiş elmas alışları tek bozum gibi fiyatlanır (küsurat toplamda bir kez atılır). Ödenmiş alışlar değişmez.", ayrinti: "Hesabı sistem yapar; açan ve saat kayda geçer. Küme ödenince kendiliğinden kapanır. İstediğiniz an buradan kapatırsınız.", onay: "Aç", vazgec: "Vazgeç" }
+    : { baslik: "Toplu elmas fiyatı kapansın mı?", metin: "Bundan sonra bu sohbetteki ID'ler yine ayrı ayrı fiyatlanır. Önceden toplu fiyatlanmış ödenmemiş alışların tutarı geri dönmez.", ayrinti: "Kapatan ve saat kayda geçer.", onay: "Kapat", vazgec: "Vazgeç" });
+  if (!ok) return; etBusy = true; renderChTags(); let d = null;
+  try { d = await api("elmas_toplu_ayar", { conv: c, acik: yeni }); } finally { etBusy = false; }
+  if (!d || d.error) { toast("❌ " + ((d && d.error) || "Kaydedilemedi"), true); renderChTags(); return; }
+  etYaz(c, d); etAt[c] = Date.now(); renderChTags(); const n = d.uygula && Number(d.uygula.yazilan) || 0;
+  toast(d.acik ? (n ? `💎 Toplu fiyat açıldı · ${n} alış toplu fiyatlandı` : "💎 Toplu fiyat açıldı") : "Toplu fiyat kapandı"); }
+function renderChTags() { const el = $("chTags"); if (!el) return; showTyping(); etCiz(); if (!cur || isSys(cur)) { el.innerHTML = ""; return; }
   if (!can("duzen")) { el.innerHTML = can("mesaj") ? claimChip() : ""; return; }
-  el.innerHTML = claimChip() + `<span class="s">🏷️ Etiket:</span><button class="${hasTag(cur, "seller") ? "on" : ""}" onclick="tagToggle('seller')">💎 Elmas satıcısı</button><button class="${hasTag(cur, "buyer") ? "on" : ""}" onclick="tagToggle('buyer')"><span class="gc"></span> Coin alıcısı</button><button class="${hasTag(cur, "boss") ? "on" : ""}" onclick="tagToggle('boss')">👑 Patron</button><button class="${hasTag(cur, "opera") ? "on" : ""}" onclick="tagToggle('opera')">🎭 Opera</button><button class="${hasTag(cur, "debtor") ? "on" : ""}" onclick="tagToggle('debtor')">🧾 Borçlu</button>`; }
+  el.innerHTML = claimChip() + etChip() + `<span class="s">🏷️ Etiket:</span><button class="${hasTag(cur, "seller") ? "on" : ""}" onclick="tagToggle('seller')">💎 Elmas satıcısı</button><button class="${hasTag(cur, "buyer") ? "on" : ""}" onclick="tagToggle('buyer')"><span class="gc"></span> Coin alıcısı</button><button class="${hasTag(cur, "boss") ? "on" : ""}" onclick="tagToggle('boss')">👑 Patron</button><button class="${hasTag(cur, "opera") ? "on" : ""}" onclick="tagToggle('opera')">🎭 Opera</button><button class="${hasTag(cur, "debtor") ? "on" : ""}" onclick="tagToggle('debtor')">🧾 Borçlu</button>`; }
 async function tagToggle(tag) { const c = cur; if (!c) return; const on = !hasTag(c, tag);
   const d = await api("conv_tag", { conv: c, tag, on }); if (d.error) { toast("❌ " + d.error, true); return; }
   setCtags(d.report && d.report.ctags); setTagx(d.report); renderChTags(); renderInbox(); toast(d.ok || (on ? "Etiketlendi" : "Etiket kaldırıldı")); }
@@ -10354,11 +10378,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.345"></script>
-<script src="durum.js?v=2.1.345"></script>
-<script src="odaemoji.js?v=2.1.345"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.345"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.345"></script><script src="golge_icnot.js?v=2.1.345"></script><script src="kart_tarama.js?v=2.1.345"></script><script src="wa_onay.js?v=2.1.345"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.345"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.346"></script>
+<script src="durum.js?v=2.1.346"></script>
+<script src="odaemoji.js?v=2.1.346"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.346"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.346"></script><script src="golge_icnot.js?v=2.1.346"></script><script src="kart_tarama.js?v=2.1.346"></script><script src="wa_onay.js?v=2.1.346"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.346"></script><!-- </sugo-veri> -->
 </body>
 </html>
