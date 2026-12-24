@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.352">
+<meta name="build" content="2.1.353">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.352">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.352">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.352">
+<link rel="manifest" href="manifest.json?v=2.1.353">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.353">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.353">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1126,7 +1126,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.352" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.353" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1135,7 +1135,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.352" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.353" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1201,7 +1201,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.352"></script>
+<script src="emoji.js?v=2.1.353"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -6358,11 +6358,13 @@ const odaBkVar = () => yonOk() && !odaGoz && !!odaModOda();
 /** Gösterilecek durum: cevap, tabletin son durumundan yeniyse o; yoksa tabletin oda.bk'sı. → { bilinen, koltuk, no, kalanDk } */
 function odaBkDurum() { const r = odaData && odaData.room, v = odaIciGecerli(r), bk = v && v.o && v.o.bk && typeof v.o.bk === "object" ? v.o.bk : null, y = odaBk.yanit;
   if (y && (!v || y.t > v.t || !bk)) return { bilinen: true, koltuk: !!y.koltuk, no: y.no, kalanDk: y.koltuk ? Math.max(1, Math.ceil((y.bitis - Date.now()) / 60000)) : null };
+  if (bk && bk.durum === "lider_yok") return { bilinen: false, koltuk: false, lider_yok: true }; /* 🔗 24.12: oda sayfası Sugo bağlantısını tutmuyor, koltuk bilgisi bayat: anahtar kilitli */
   if (!bk || typeof bk.koltuk !== "boolean") return { bilinen: false, koltuk: false };
   let bit = Number(bk.bitis) || 0; if (bit && bit < 1e12) bit *= 1000;
-  return { bilinen: true, koltuk: bk.koltuk, no: bk.no, kalanDk: bk.koltuk && bit ? Math.max(1, Math.ceil((bit - odaTabNow(v)) / 60000)) : null }; }
+  let skb = Number(bk.sk_elle_bitis) || 0; /* 🪑 24.12: elle kaldırıldıktan sonra sürekli koltuğun bekleme bitişi */
+  return { bilinen: true, koltuk: bk.koltuk, no: bk.no, kalanDk: bk.koltuk && bit ? Math.max(1, Math.ceil((bit - odaTabNow(v)) / 60000)) : null, skDk: !bk.koltuk && skb > odaTabNow(v) ? Math.max(1, Math.ceil((skb - odaTabNow(v)) / 60000)) : null }; }
 function odaBkHtml() { const d = odaBkDurum(), bek = !!odaBk.bekle;
-  const alt = bek ? (odaBk.gec ? `${odaBk.gec}. koltuğa geçiyor…` : "bekleniyor…") : !d.bilinen ? TB("tablet durumu henüz gelmedi") : d.koltuk ? `Koltuk ${d.no != null ? esc(String(d.no)) : "?"}${d.kalanDk ? " · kalan " + d.kalanDk + " dk" : ""}` : "mikrofon kapalı kalır, ses gitmez";
+  const alt = bek ? (odaBk.gec ? `${odaBk.gec}. koltuğa geçiyor…` : "bekleniyor…") : d.lider_yok ? "oda bağlantısı tazeleniyor…" : !d.bilinen ? TB("tablet durumu henüz gelmedi") : d.koltuk ? `Koltuk ${d.no != null ? esc(String(d.no)) : "?"}${d.kalanDk ? " · kalan " + d.kalanDk + " dk" : ""}` : d.skDk ? `elle kaldırıldı · sürekli koltuk ${d.skDk} dk bekliyor` : "mikrofon kapalı kalır, ses gitmez";
   let h = swHtml("odaBkSw", "Selçuk mikrofonda", alt, d.koltuk, `odaBkDegis(${!d.koltuk})`);
   if (bek || (!d.bilinen && !d.koltuk)) h = h.replace('<button type="button"', `<button type="button" disabled${bek ? ' aria-busy="true"' : ""}`).replace('class="swrow"', bek ? 'class="swrow bkw"' : 'class="swrow"');
   return h; }
@@ -10432,11 +10434,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.352"></script>
-<script src="durum.js?v=2.1.352"></script>
-<script src="odaemoji.js?v=2.1.352"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.352"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.352"></script><script src="golge_icnot.js?v=2.1.352"></script><script src="kart_tarama.js?v=2.1.352"></script><script src="wa_onay.js?v=2.1.352"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.352"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.353"></script>
+<script src="durum.js?v=2.1.353"></script>
+<script src="odaemoji.js?v=2.1.353"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.353"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.353"></script><script src="golge_icnot.js?v=2.1.353"></script><script src="kart_tarama.js?v=2.1.353"></script><script src="wa_onay.js?v=2.1.353"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.353"></script><!-- </sugo-veri> -->
 </body>
 </html>
