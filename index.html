@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.353">
+<meta name="build" content="2.1.354">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.353">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.353">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.353">
+<link rel="manifest" href="manifest.json?v=2.1.354">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.354">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.354">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1126,7 +1126,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.353" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.354" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1135,7 +1135,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.353" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.354" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1201,7 +1201,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.353"></script>
+<script src="emoji.js?v=2.1.354"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -8211,6 +8211,26 @@ async function bwgTik() { const d = bwgOku(); if (bwgBusy || !d || !isSahip()) r
   else { bwgD = { ...bwgD, acik: once }; if (r && typeof r.acik === "boolean") bwgYaz(r); bwgCiz(); if (r && r.perm) { bwgYasak = true; bwgCiz(); }
     const tabletEski = r && r.neden === "tablet_eski"; onayKart({ baslik: tabletEski ? "Tablet güncel değil" : r && r.yedek ? "Şu an değiştirilemez" : "Ayar kaydedilemedi", metin: (tabletEski ? "Tablet güncel değil; önce tablet güncellenmeli. Tablet yeni giriş düzenini bildirince Windows girişi açılabilir." : String((r && r.error) || "Ayar kaydedilemedi")) + "\nAnahtar eski konumuna döndü.", onay: "Tamam", vazgec: "Kapat" }); } }
 function bwgSil() { bwgD = null; bwgBusy = false; bwgYasak = false; try { localStorage.removeItem(BWG_LS); } catch (e) {} const k = $("bwgSw"); if (k) k.remove(); }
+// 📳 (26.12) Profilde "Bark alarmı" anahtarı (kullanıcı aynen: "artık bark alarmını profile girip açabileyim bende anahtar koy").
+// Sunucu bayi-web golge_bark_kisi: { conv } okur → { acik, sayi }, { conv, acik } yazar (settings.oto_golge.bark_kisiler; 0657). Yalnız ajans sahibi; PIN ve onay kartı yok (para değil, geri alınır).
+// brkD[uid]: true | false | "yok" (yetki yok) | "hata"; okuma profil açılınca (20 sn içinde yinelenmez); hata kartla, anahtar eski konumuna döner.
+const brkD = {}, brkAt = {}, brkUcan = {}; let brkBusy = "";
+function brkRow(uid) { const v = brkD[uid], busy = brkBusy === uid, bilinmez = v !== true && v !== false;
+  const alt = v === "hata" ? "Durum okunamadı · profili yenileyince yeniden denenir" : bilinmez ? "Durum okunuyor…" : v ? "Açık: bu kişi yazınca iPhone'da alarm çalar (konuşma başına bir kez)" : "Kapalı: bu kişi yazınca alarm çalmaz";
+  return swPasif(swHtml("brkSw", "📳 Bark alarmı", esc(alt), v === true, `brkTik('${String(uid).replace(/\D/g, "")}')`), bilinmez || busy, busy ? 'aria-busy="true"' : ""); }
+function brkPfHtml(uid) { uid = String(uid); if (!gkGorur() || brkD[uid] === "yok" || !/^\d{3,18}$/.test(uid)) return ""; setTimeout(() => brkYukle(uid), 0); return `<div class="pfgk" id="brkKutu">${brkRow(uid)}</div>`; }
+function brkCiz(uid) { const k = $("brkKutu"); if (!k || String(window.__pfUid) !== String(uid)) return; if (!gkGorur() || brkD[uid] === "yok") { k.remove(); return; } const h = brkRow(uid); if (k.__h !== h) { k.__h = h; k.innerHTML = h; } }
+async function brkYukle(uid) { if (!gkGorur() || brkUcan[uid] || brkBusy === uid) return; if (brkAt[uid] && Date.now() - brkAt[uid] < 20_000 && (brkD[uid] === true || brkD[uid] === false)) return;
+  brkUcan[uid] = 1; let r = null; try { r = await api("golge_bark_kisi", { conv: uid }); } catch (e) { r = null; } finally { delete brkUcan[uid]; }
+  if (brkBusy === uid) return;
+  if (r && r.perm) brkD[uid] = "yok"; else if (r && !r.error && typeof r.acik === "boolean") { brkD[uid] = r.acik; brkAt[uid] = Date.now(); } else if (brkD[uid] !== true && brkD[uid] !== false) brkD[uid] = "hata";
+  brkCiz(uid); }
+async function brkTik(uid) { uid = String(uid); const once = brkD[uid]; if (brkBusy || !gkGorur() || (once !== true && once !== false)) return; const yeni = !once;
+  brkBusy = uid; brkD[uid] = yeni; brkCiz(uid);
+  let r = null; try { r = await api("golge_bark_kisi", { conv: uid, acik: yeni }); } catch (e) { r = { error: "Bağlantı yok" }; }
+  brkBusy = "";
+  if (r && !r.error && typeof r.acik === "boolean") { brkD[uid] = r.acik; brkAt[uid] = Date.now(); brkCiz(uid); toast(r.acik ? "📳 Bark alarmı açık" : "🔕 Bark alarmı kapalı"); }
+  else { brkD[uid] = once; if (r && r.perm) brkD[uid] = "yok"; brkCiz(uid); onayKart({ baslik: "Bark alarmı kaydedilemedi", metin: String((r && r.error) || "Kaydedilemedi") + "\nAnahtar eski konumuna döndü.", onay: "Tamam", vazgec: "Kapat" }); } }
 // 🌘 (26.11) Kişi bazında Gölge: profil kartında anahtar (kullanıcı aynen: "bazı kişiler için gölgeyi deaktif edebilelim profillere bir switch koy gölge default aktif olsun ama ben deaktif edersem gölge onlara bakmasın").
 // Sunucu bayi-web oto_golge_kisi_ayar: { conv } okur → { aktif } (kayıt yok = açık), { conv, aktif } yazar. Yalnız ajans sahibi kendi hesabında; perm hatasında anahtar hiç görünmez.
 // gkD[uid]: true | false | "yok" (yetki yok) | "hata" (okunamadı); okuma kart açılınca (20 sn içinde yinelenmez); iki yönde onay kartı, hata kartla.
@@ -8219,7 +8239,7 @@ const gkGorur = () => isSahip() && yonOk();
 function gkRow(uid) { const v = gkD[uid], busy = gkBusy === uid, bilinmez = v !== true && v !== false;
   const alt = v === "hata" ? "Durum okunamadı · profili yenileyince yeniden denenir" : bilinmez ? "Durum okunuyor…" : v ? "Açık: Gölge bu kişinin mesajlarına bakar" : "Kapalı: Gölge bu kişiye bakmaz (soru, kart, elmas, coin dahil)";
   return swPasif(swHtml("gkSw", "🌘 Gölge bu kişiye baksın", esc(alt), v !== false, `gkTik('${String(uid).replace(/\D/g, "")}')`), bilinmez || busy, busy ? 'aria-busy="true"' : ""); }
-function gkPfHtml(uid) { uid = String(uid); if (!gkGorur() || gkD[uid] === "yok") return ""; setTimeout(() => gkYukle(uid), 0); const oz = ozPfHtml(uid); return `<div class="pfgk" id="gkKutu">${gkRow(uid)}</div>${oz ? `<div class="pfgk">${oz}</div>` : ""}`; } /* ⭐ 09.12 özel müşteri kısayolu */
+function gkPfHtml(uid) { uid = String(uid); if (!gkGorur() || gkD[uid] === "yok") return ""; setTimeout(() => gkYukle(uid), 0); const oz = ozPfHtml(uid); return `<div class="pfgk" id="gkKutu">${gkRow(uid)}</div>${brkPfHtml(uid)}${oz ? `<div class="pfgk">${oz}</div>` : ""}`; } /* ⭐ 09.12 özel müşteri kısayolu */
 function gkCiz(uid) { const k = $("gkKutu"); if (!k || String(window.__pfUid) !== String(uid)) return; if (!gkGorur() || gkD[uid] === "yok") { k.remove(); return; } const h = gkRow(uid); if (k.__h !== h) { k.__h = h; k.innerHTML = h; } } // değişmeyen yeniden çizilmez
 async function gkYukle(uid) { if (!gkGorur() || gkUcan[uid] || gkBusy === uid) return; if (gkAt[uid] && Date.now() - gkAt[uid] < 20_000 && (gkD[uid] === true || gkD[uid] === false)) return;
   gkUcan[uid] = 1; let r = null; try { r = await api("oto_golge_kisi_ayar", { conv: uid }); } catch (e) { r = null; } finally { delete gkUcan[uid]; }
@@ -10434,11 +10454,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.353"></script>
-<script src="durum.js?v=2.1.353"></script>
-<script src="odaemoji.js?v=2.1.353"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.353"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.353"></script><script src="golge_icnot.js?v=2.1.353"></script><script src="kart_tarama.js?v=2.1.353"></script><script src="wa_onay.js?v=2.1.353"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.353"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.354"></script>
+<script src="durum.js?v=2.1.354"></script>
+<script src="odaemoji.js?v=2.1.354"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.354"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.354"></script><script src="golge_icnot.js?v=2.1.354"></script><script src="kart_tarama.js?v=2.1.354"></script><script src="wa_onay.js?v=2.1.354"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.354"></script><!-- </sugo-veri> -->
 </body>
 </html>
