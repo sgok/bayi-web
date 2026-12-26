@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.356">
+<meta name="build" content="2.1.357">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.356">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.356">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.356">
+<link rel="manifest" href="manifest.json?v=2.1.357">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.357">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.357">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -842,7 +842,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .sethead .sav { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; background: linear-gradient(135deg, var(--brand), var(--brand2)); color: #fff; flex: none; }
   .sethead b { font-size: 18px; display: block; } .setlbl { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--brand3); margin: 14px 4px 6px; }
   .setlist { background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-  #haCanli .swrow { padding: 11px 12px; border-bottom: 1px solid var(--line); min-height: 52px; box-sizing: border-box; } #haCanli > :last-child { border-bottom: 0; }
+  #haCanli .swrow, #haKip .swrow { padding: 11px 12px; border-bottom: 1px solid var(--line); min-height: 52px; box-sizing: border-box; } #haCanli > :last-child, #haKip > :last-child { border-bottom: 0; }
   .hav { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; } .hakab { opacity: .5; }
   .setrow { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 0; padding: 11px 12px; border-bottom: 1px solid var(--line); min-height: 52px; }
   .setrow:last-child { border-bottom: 0; } .setrow:active { background: #ffffff0d; }
@@ -1128,7 +1128,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.356" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.357" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1137,7 +1137,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.356" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.357" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1203,7 +1203,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.356"></script>
+<script src="emoji.js?v=2.1.357"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -9709,11 +9709,16 @@ async function fyPage() { setPage("fiyat", fyHtml()); await fyTazele(true); try 
    İlk satır EN AZ SATIŞ: kaynak settings.oto_golge.min_azn (+ min_soz_azn + sinir_eski birlikte), uç golge_en_az_satis (yalnız sahip, PIN yok, onay kartı). Öteki satırlar kabuk: Gölge envanteri gelince bağlanır. */
 /* Kodda sabit, Gölge ayara taşıdıkça bağlanacaklar (beklenen anahtar adları yöneticiye bildirildi) ve kipler (birlikte değişen gruplar; envanter ~/.sugo-devir/golge/oto/sik-degisen-envanter.md) */
 const HA_YAKINDA = [["⏱️", "Kart süresi (para gelmezse hak geri)", "10 dk"], ["🧾", "Dekont görünmüyor / bağla", "3 / 6 dk"], ["🤫", "Ekip yazınca Gölge susar", "10 dk · elmas 3 dk"], ["💳", "Elle kart verince Gölge susar", "30 dk"], ["🌸", "Günay / Çiçek dekont coini kademeleri", "100k→20 · 500k→30 · 1M→50 · 2M→100 ₼"], ["🔢", "Kart günlük giriş sınırı", "5"]];
-const HA_KIP = [["K-MIN", "En az satış", "en az · söz tabanı · eski müşteri · karşılama · hazır metin · görseller"], ["K-KARTAZ", "Kart az (bugün küçük satış yok)", "geçici en az + metin"], ["K-SATISYOK", "Satış yok (saate kadar)", "anahtar + bitiş + metin"], ["K-FIYAT", "Fiyat kipi", "1'e 1 ↔ yeni liste + karşılama"], ["K-KUCUK", "Küçük satış kartı", "···2246 · küçük geçmiş · bildirimsiz"], ["K-BUYUK", "Büyük satış bizde", "eşik · ayrılan hak · döviz"], ["K-GECE", "Gece kuralları", "gece kartları · Dostbank · elmas saatleri"], ["K-CG", "Günay / Çiçek dekont coini", "tavan · günlük · kademeler"]];
-let haD = null, haS = null, haBusy = "", haGorsel = false;
+const HA_KIP_YAKINDA = [["K-GECE", "Gece kuralları", "gece kartları · Dostbank · elmas saatleri"], ["K-CG", "Günay / Çiçek dekont coini", "tavan · günlük · kademeler"]]; /* öteki kipler sunucudan (settings.hizli_kipler, yoksa varsayılan) */
+let haD = null, haS = null, haK = null, haSon = null, haAd = {}, haBusy = "", haGorsel = false;
 const haSaat = (t) => { try { return new Date(t).toLocaleTimeString("tr-TR", { timeZone: "Asia/Baku", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }; /* saat hep Bakü */
 const haSatir = (k) => (haS && haS.find((x) => x.kod === k)) || null;
-function haDegerYaz(x) { if (x.tur === "satis_yok") return x.deger && x.deger.acik ? `açık · ${haSaat(x.deger.bitis_at)}'e kadar` : "kapalı"; if (x.tur === "acik") return x.deger ? "açık" : "kapalı"; return `${nf(Number(x.deger))}${x.birim ? " " + x.birim : ""}`; }
+function haDegerYaz(x) { if (x.tur === "secim") { const o = (x.secenek || []).find((y) => y[0] === x.deger); return o ? o[1] : String(x.deger); } if (x.tur === "satis_yok") return x.deger && x.deger.acik ? `açık · ${haSaat(x.deger.bitis_at)}'e kadar` : "kapalı"; if (x.tur === "acik") return x.deger ? "açık" : "kapalı"; return `${nf(Number(x.deger))}${x.birim ? " " + x.birim : ""}`; }
+/** kip satırı için tek değerin yazısı (satış yok kipte boolean) */
+function haKipDeger(kod, v) { const a = haAd[kod] || { ad: kod, tur: "tam", birim: "" }; if (a.tur === "satis_yok") return v ? "açık" : "kapalı"; return haDegerYaz({ ...a, deger: v }); }
+function haKipOzet(k) { return Object.entries(k.degerler).map(([kod, v]) => `${(haAd[kod] || { ad: kod }).ad}: ${haKipDeger(kod, v)}`).join(" · "); }
+function haKipHtml(k) { const dis = !!haBusy || !!k.bozuk, geri = haSon && !haSon.geri_at && haSon.kip === k.kod, alt = k.bozuk ? `⚠️ tanım bozuk: ${k.bozuk}` : `${k.aciklama ? k.aciklama + " · " : ""}${haKipOzet(k)}${k.etkin && !geri ? " · kapatmak için ayarları tek tek değiştirin" : ""}${k.uyari ? " · ⚠️ " + k.uyari : ""}`;
+  return swPasif(swHtml("hak_" + k.kod, esc(k.ad), esc(alt), !!k.etkin, `haKipDegis('${esc(k.kod)}')`), dis); }
 function haSatirHtml(x) { const dis = !!haBusy;
   if (x.tur === "acik" || x.tur === "satis_yok") { const on = x.tur === "acik" ? !!x.deger : !!(x.deger && x.deger.acik), alt = x.tur === "satis_yok" && on ? `${esc(x.aciklama)} · ${esc(haSaat(x.deger.bitis_at))}'e kadar` : esc(x.aciklama);
     return swPasif(swHtml("ha_" + x.kod, esc(x.ad), alt, on, `haDegis('${x.kod}')`), dis); }
@@ -9723,14 +9728,34 @@ function haHtml() { const v = haD && Number.isInteger(haD.azn) ? haD.azn : kmtMi
   const gor = haGorsel ? `<div class="card" id="haGorsel" style="border-color:#f59e0b">🖼️ En az satış değişti: pazarlama / profil görsellerini yenileyin (yenile.sh). Görseller kendiliğinden değişmez.</div>` : "";
   const canli = haS ? haS.map(haSatirHtml).join("") : `<div class="s" id="haYuk" style="padding:12px;min-height:${HA_SATIR_N * 52}px">Yükleniyor…</div>`;
   const pas = (l) => l.map(([i, t, a]) => `<div class="setrow hakab" aria-disabled="true"><span class="si">${i}</span><span class="st">${esc(t)}<small>${esc(a)} · yakında</small></span></div>`).join("");
-  const kip = HA_KIP.map(([k, t, a]) => `<div class="setrow hakab" aria-disabled="true"><span class="si">🎚️</span><span class="st">${esc(t)}<small>${esc(k)} · ${esc(a)} · yakında</small></span></div>`).join("");
+  const kipY = HA_KIP_YAKINDA.map(([k, t, a]) => `<div class="setrow hakab" aria-disabled="true"><span class="si">🎚️</span><span class="st">${esc(t)}<small>${esc(k)} · ${esc(a)} · yakında</small></span></div>`).join("");
+  const sonH = haSon && !haSon.geri_at ? `<button type="button" class="setrow" id="haGeri" onclick="haGeriAl()"${haBusy ? " disabled" : ""}><span class="si">↩️</span><span class="st">Son kipi geri al<small>${esc(haSon.ad || haSon.kip)} · ${esc(haSaat(haSon.at))} · ${esc(haSon.by || "")}</small></span><span class="chev">›</span></button>` : "";
+  const kip = (haK ? sonH + haK.map(haKipHtml).join("") : `<div class="s" style="padding:12px;min-height:${6 * 52}px">Yükleniyor…</div>`) + kipY;
   return `<h3>🎛️ Hızlı ayarlar</h3><div class="s" style="margin:0 4px 8px">Sık değişen ayarlar burada; değer veritabanından okunur, eski değer kayda geçer.</div><div class="setlist">${enaz}</div>${gor}
-    <div class="setlbl">Gölge / satış</div><div class="setlist" id="haCanli">${canli}</div><div class="setlbl">Kodda sabit (ayara taşınınca açılır)</div><div class="setlist">${pas(HA_YAKINDA)}</div><div class="setlbl">Kipler (hazırlanıyor)</div><div class="setlist">${kip}</div>`; }
-const HA_SATIR_N = 8; /* sunucu listesi gelene kadar yer tutucu boyu (kayma olmasın) */
-async function haYukle() { let r = null; try { r = await api("hizli_ayar", {}); } catch (e) { r = null; } if (r && !r.error && Array.isArray(r.satirlar)) haS = r.satirlar; else if (!haS) haS = []; haCiz(); return r; }
+    <div class="setlbl">Gölge / satış</div><div class="setlist" id="haCanli">${canli}</div><div class="setlbl">Kodda sabit (ayara taşınınca açılır)</div><div class="setlist">${pas(HA_YAKINDA)}</div><div class="setlbl">Kipler</div><div class="s" id="haKipNot" style="margin:0 4px 8px">Kipe dokununca o kipin ayarları birlikte değişir. Kip ayrı ayrı kapatılmaz: önceki hâle dönmek için "↩️ Son kipi geri al".</div><div class="setlist" id="haKip">${kip}</div>`; }
+const HA_SATIR_N = 14; /* sunucu listesi gelene kadar yer tutucu boyu (kayma olmasın) */
+async function haYukle() { let r = null; try { r = await api("hizli_ayar", {}); } catch (e) { r = null; } if (r && !r.error && Array.isArray(r.satirlar)) { haS = r.satirlar; haK = Array.isArray(r.kipler) ? r.kipler : []; haSon = r.son || null; haAd = r.adlar || {}; } else { if (!haS) haS = []; if (!haK) haK = []; } haCiz(); return r; }
+/** kip anahtarı: kapalıyken kipe geç (onay kartı: değişecekler eski → yeni); açıkken yalnız son kip ise geri al */
+async function haKipDegis(kod) { if (haBusy) return; if (!isSahip()) { toast("Bunu yalnız ajans sahibi değiştirebilir", true); return; } const k = (haK || []).find((y) => y.kod === kod); if (!k || k.bozuk) return;
+  if (k.etkin) { if (haSon && !haSon.geri_at && haSon.kip === kod) return haGeriAl(); onayKart({ baslik: `${k.ad} zaten açık`, metin: "Bu kipin bütün değerleri şu an geçerli.", ayrinti: "Kapatmak için ayarları tek tek değiştirin; yalnız son geçilen kip tek dokunuşla geri alınır.", onay: "Tamam", vazgec: "Kapat" }); return; }
+  const fark = Object.entries(k.degerler).filter(([c, v]) => JSON.stringify(k.simdi[c]) !== JSON.stringify(v)).map(([c, v]) => `${(haAd[c] || { ad: c }).ad}: ${haKipDeger(c, k.simdi[c])} → ${haKipDeger(c, v)}`);
+  const ok = await onayKart({ baslik: `${k.ad} kipine geçilsin mi?`, metin: fark.join("\n") || "Değişecek ayar yok.", ayrinti: `${k.uyari ? "⚠️ " + k.uyari + " " : ""}Eski değerler kayda geçer. Kip ayrıca kapatılmaz; önceki hâle \"↩️ Son kipi geri al\" ile tek dokunuşla dönülür.`, onay: "Geç", vazgec: "Vazgeç" }); if (!ok) return;
+  haBusy = "kip"; haCiz(); let r = null; try { r = await api("hizli_ayar", { kip: kod, taban: k.simdi }); } catch (e) { r = null; } haBusy = ""; await haTazele();
+  if (r && !r.error) { if (r.degisti && "en_az" in k.degerler) haGorsel = true; haCiz(); toast(r.degisti === false ? `${k.ad} zaten açık` : `✅ ${k.ad}`); return; }
+  onayKart({ baslik: `${k.ad} uygulanamadı`, metin: String((r && r.error) || "Sunucu yanıt vermedi"), ayrinti: r && r.kod_hata === "cakisma" ? "Ayarlar başka yerden değişmiş; sayfa tazelendi, yeniden deneyin." : r && r.kod_hata === "yarim" ? "Bir kısmı yazıldı; \"Son kipi geri al\" ile eski hâle dönebilirsiniz." : "Değer değişmedi.", onay: "Tamam", vazgec: "Kapat" }); }
+async function haGeriAl() { if (haBusy || !haSon || haSon.geri_at) return; if (!isSahip()) { toast("Bunu yalnız ajans sahibi değiştirebilir", true); return; } const s0 = haSon;
+  const l = Object.entries(s0.eski || {}).filter(([c]) => JSON.stringify((s0.yeni || {})[c]) !== JSON.stringify(s0.eski[c])).map(([c, v]) => `${(haAd[c] || { ad: c }).ad}: ${haKipDeger(c, (s0.yeni || {})[c])} → ${haKipDeger(c, v)}`);
+  const ok = await onayKart({ baslik: `${s0.ad || s0.kip} geri alınsın mı?`, metin: l.join("\n") || "Ayarlar kip öncesi hâline döner.", ayrinti: "Kipten sonra elle değiştirdiğiniz ayara dokunulmaz.", onay: "Geri al", vazgec: "Vazgeç" }); if (!ok) return;
+  haBusy = "geri"; haCiz(); let r = null; try { r = await api("hizli_ayar", { geri: true, son_at: s0.at }); } catch (e) { r = null; } haBusy = ""; await haTazele();
+  if (r && !r.error) { if ((r.yazilan || []).includes("en_az")) haGorsel = true; haCiz(); toast(`↩️ ${s0.ad || s0.kip} geri alındı${r.atlanan && r.atlanan.length ? ` (${r.atlanan.length} ayar elle değiştiği için kaldı)` : ""}`); return; }
+  onayKart({ baslik: "Geri alınamadı", metin: String((r && r.error) || "Sunucu yanıt vermedi"), ayrinti: "Sayfa tazelendi.", onay: "Tamam", vazgec: "Kapat" }); }
+/** kip / geri al sonrası: satırlar + kipler + en az satır yeniden okunur */
+async function haTazele() { await haYukle(); let r = null; try { r = await api("golge_en_az_satis", {}); } catch (e) { r = null; } if (r && !r.error && Number.isInteger(r.azn)) { haD = r; haMinAl(r.azn); } haCiz(); }
 async function haDegis(k) { if (haBusy) return; if (!isSahip()) { toast("Bunu yalnız ajans sahibi değiştirebilir", true); return; } const x = haSatir(k); if (!x) return;
   const taban = x.tur === "satis_yok" ? !!(x.deger && x.deger.acik) : x.deger; let deger;
-  if (x.tur === "acik" || x.tur === "satis_yok") { deger = !taban;
+  if (x.tur === "secim") { const o = (x.secenek || []).find((y) => y[0] !== x.deger); if (!o) return; deger = o[0];
+    const ok = await onayKart({ baslik: `${x.ad} değişsin mi?`, metin: `${haDegerYaz(x)} → ${o[1]}`, ayrinti: "Eski değer kayda geçer.", onay: "Değiştir", vazgec: "Vazgeç" }); if (!ok) return; }
+  else if (x.tur === "acik" || x.tur === "satis_yok") { deger = !taban;
     const ok = await onayKart({ baslik: `${x.ad}: ${deger ? "açılsın" : "kapansın"} mı?`, metin: x.aciklama, ayrinti: x.tur === "satis_yok" && deger ? "Bakü gece yarısı kendiliğinden kapanır. Eski değer kayda geçer." : "Eski değer kayda geçer; aynı yerden geri alınır.", onay: deger ? "Aç" : "Kapat", vazgec: "Vazgeç" }); if (!ok) return; }
   else { const g = await girisKart({ baslik: x.ad, metin: `Şu an ${haDegerYaz(x)}.`, ayrinti: `${x.alt}–${x.ust}${x.birim ? " " + x.birim : ""} arası tam sayı yazın.`, etiket: `Yeni değer${x.birim ? " (" + x.birim + ")" : ""}`, tur: "sayi", deger: x.deger, onay: "Devam", vazgec: "Vazgeç" });
     if (g == null) return; const t = String(g).replace(/\s/g, ""); if (!/^\d+$/.test(t)) { toast("Tam sayı yazın", true); return; } deger = Number(t);
@@ -9743,7 +9768,7 @@ async function haDegis(k) { if (haBusy) return; if (!isSahip()) { toast("Bunu ya
 function haCiz() { const t = setStack[setStack.length - 1]; if (t && t.key === "hizli") setPage("hizli", haHtml()); }
 /** yeni en az tutar: /coins, fiyat basamakları, hazır metinler ve Gölge › Sınırlar önbelleği aynı değeri görür */
 function haMinAl(n) { if (!Number.isInteger(n) || n < 1) return; kmtMin = n; try { localStorage.setItem("bw_kmt_min", String(n)); } catch (e) {} if (gsnD && gsnD.sinir && gsnD.sinir.min_azn !== n) gsnSil(); }
-async function haPage() { haD = null; haS = null; haGorsel = false; setPage("hizli", haHtml()); haYukle(); let r = null; try { r = await api("golge_en_az_satis", {}); } catch (e) { r = null; } if (r && !r.error && Number.isInteger(r.azn)) { haD = r; haMinAl(r.azn); } haCiz(); }
+async function haPage() { haD = null; haS = null; haK = null; haSon = null; haGorsel = false; setPage("hizli", haHtml()); haYukle(); let r = null; try { r = await api("golge_en_az_satis", {}); } catch (e) { r = null; } if (r && !r.error && Number.isInteger(r.azn)) { haD = r; haMinAl(r.azn); } haCiz(); }
 async function haEnAzAc() { if (haBusy) return; if (!isSahip()) { toast("Bunu yalnız ajans sahibi değiştirebilir", true); return; }
   let r0 = null; try { r0 = await api("golge_en_az_satis", {}); } catch (e) { r0 = null; }
   if (!r0 || r0.error || !Number.isInteger(r0.azn)) { onayKart({ baslik: "En az satış okunamadı", metin: String((r0 && r0.error) || "Sunucu yanıt vermedi"), ayrinti: "Değer değişmedi; birazdan yeniden deneyin.", onay: "Tamam", vazgec: "Kapat" }); return; }
@@ -10509,11 +10534,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.356"></script>
-<script src="durum.js?v=2.1.356"></script>
-<script src="odaemoji.js?v=2.1.356"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.356"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.356"></script><script src="golge_icnot.js?v=2.1.356"></script><script src="kart_tarama.js?v=2.1.356"></script><script src="wa_onay.js?v=2.1.356"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.356"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.357"></script>
+<script src="durum.js?v=2.1.357"></script>
+<script src="odaemoji.js?v=2.1.357"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.357"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.357"></script><script src="golge_icnot.js?v=2.1.357"></script><script src="kart_tarama.js?v=2.1.357"></script><script src="wa_onay.js?v=2.1.357"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.357"></script><!-- </sugo-veri> -->
 </body>
 </html>
