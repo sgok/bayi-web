@@ -14,11 +14,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.354">
+<meta name="build" content="2.1.355">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.354">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.354">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.354">
+<link rel="manifest" href="manifest.json?v=2.1.355">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.355">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.355">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -842,6 +842,8 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   .sethead .sav { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; background: linear-gradient(135deg, var(--brand), var(--brand2)); color: #fff; flex: none; }
   .sethead b { font-size: 18px; display: block; } .setlbl { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--brand3); margin: 14px 4px 6px; }
   .setlist { background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  #haCanli .swrow { padding: 11px 12px; border-bottom: 1px solid var(--line); min-height: 52px; box-sizing: border-box; } #haCanli > :last-child { border-bottom: 0; }
+  .hav { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; } .hakab { opacity: .5; }
   .setrow { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 0; padding: 11px 12px; border-bottom: 1px solid var(--line); min-height: 52px; }
   .setrow:last-child { border-bottom: 0; } .setrow:active { background: #ffffff0d; }
   .setrow .si { width: 32px; height: 32px; border-radius: 9px; background: color-mix(in srgb, var(--brand) 26%, transparent); display: flex; align-items: center; justify-content: center; font-size: 17px; flex: none; }
@@ -1126,7 +1128,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.354" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.355" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1135,7 +1137,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.354" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.355" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1201,7 +1203,7 @@ html.gizli *, html.gizli *::before, html.gizli *::after { animation-play-state: 
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.354"></script>
+<script src="emoji.js?v=2.1.355"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -4623,8 +4625,8 @@ function renderTpls() {
     (cur && !isSys(cur) ? `<button onclick="noteAdd()">📝 Not</button><button onclick="remAdd()">⏰ Hatırlat</button>` : "") +
   tpls.filter((t) => t && t.trim()).map((t, i) => `<button onclick="useTpl(${i})">⚡ ${esc(t.length > 30 ? t.slice(0, 29) + "…" : t)}</button>`).join("");
   if ($("tpls").innerHTML !== h) $("tpls").innerHTML = h; } // değişmediyse yeniden çizilmez
-// "/" kısayolu: yazı kutusu "/" ile başlayınca hazır mesajlar süzülür (üstte açılır, sayfayı itmez); {ad} = müşterinin adı, {kart} = sıradaki kart
-function tplFill(t) { const c = pcs && pcs.current; return String(t).replace(/\{ad\}/g, String(curName || "").split(/\s+/)[0] || "").replace(/\{kart\}/g, c && c.number ? pcTxt(c) : "{kart}"); }
+// "/" kısayolu: yazı kutusu "/" ile başlayınca hazır mesajlar süzülür (üstte açılır, sayfayı itmez); {ad} = müşterinin adı, {kart} = sıradaki kart, {en_az} = en az satış (₼)
+function tplFill(t) { const c = pcs && pcs.current; return String(t).replace(/\{ad\}/g, String(curName || "").split(/\s+/)[0] || "").replace(/\{kart\}/g, c && c.number ? pcTxt(c) : "{kart}").replace(/\{en_az\}/g, String(kmtGorMin())); } /* 💰 26.12 {en_az} = en az satış (₼, ayardan) */
 // ⚡ (26.11) Hazır komutlar (kullanıcı aynen: "web bayide /id yazınca kullanıcıya id miz gitsin sonra /coins yazınca coins satış listemiz ve resmimiz gitsin. /elmas yazınca elmasları 25bin elmastan başlayarak 500k ya kadar alış fiyatlarımız gitsin yazı ile").
 // Yazı kutusuna komutu yazıp Gönder ya da "/" listesinden seç. Müşteriye giden metinler Azerbaycan Türkçesi. /coins: önce fiyat listesi resmi (sunucu fiyat_gorsel: pazarlamadaki "Fiyat listesi" görseli), sonra yazı.
 // /elmas tutarları Elmaslar sayfası / Gölge ile AYNI hesap (tek kur): k almaz → k × 360 coin → coin / 1000 × 33/36 ₼, tam manata aşağı (logic.ts purchasePayableAzn).
@@ -8263,7 +8265,7 @@ function menuHtml() { const row = (ic, bg, t, sub, fn) => `<button class="setrow
   ${grp("Bayi hesabı", [can("takip_gor") && me ? row("👥", "", "Takip ve arkadaşlar", "takip ettiklerimiz · takipçiler · arkadaşlar", "relOpen()") : "",
     can("uygulama_iste") && me ? row("📱", "", "Sugo uygulamasını kullanacağım", "sunucuyu kısa süre bekletir, uygulama atılmaz", "appPage()") : "",
     isSahip() ? row("📱", "", "Selçuk hesabıyla Sugo'yu kullanacağım", "bu sürede Selçuk hesabına otomatik giriş yapılmaz", "smPage()") : ""])}
-  ${grp("Yönetim", [can("duzen") && me ? row("⚡", "", "Komutlar", "/id · /coins · /elmas metni ve resmi", "kmtPage()") : "", me && fyDurum() !== "yok" ? row("💱", "", "Fiyat listesi", esc(fyOzet()), "fyPage()") : "", me && (isSahip() || can("oto_ayar")) ? row("🌘", "", "Gölge", "sorular · kart · elmas · otomatik mesajlar", "golgePage()") : "", me && isSahip() ? row("✨", "", "Özellikler", "", "ozPage()") : "", can("ekip_rapor") && me ? row("📊", "", "Ekip raporu", "kim ne kadar yazdı, ilk cevap süresi", "teamReport()") : ""])}
+  ${grp("Yönetim", [me && isSahip() ? row("🎛️", "", "Hızlı ayarlar", `en az satış ${esc(String(kmtMin))} ₼ · kipler`, "haPage()") : "", can("duzen") && me ? row("⚡", "", "Komutlar", "/id · /coins · /elmas metni ve resmi", "kmtPage()") : "", me && fyDurum() !== "yok" ? row("💱", "", "Fiyat listesi", esc(fyOzet()), "fyPage()") : "", me && (isSahip() || can("oto_ayar")) ? row("🌘", "", "Gölge", "sorular · kart · elmas · otomatik mesajlar", "golgePage()") : "", me && isSahip() ? row("✨", "", "Özellikler", "", "ozPage()") : "", can("ekip_rapor") && me ? row("📊", "", "Ekip raporu", "kim ne kadar yazdı, ilk cevap süresi", "teamReport()") : ""])}
   ${grp("👑 Ajans sahibi", isSahip() ? [row("💳", "", "Kartları yönet", "ekle · düzenle · sıra · hak sıfırla · pasif", "ownCards()"), row("👥", "", "Web kullanıcıları", "ekle · rol · izin · şifre / PIN · pasif", "ownUsers()"), yonOk() ? row("🔐", "", "İzinler", "rol rol: kim neyi görür, ne yapar", "izinAc()") : "",
     row("🔀", "", "Hesaplar arası geçiş", "şifresiz başka kullanıcının paneline geç", "acSwitch()"),
     row("🏆", "", "Maaş puanı", "koltuk · konuşma · görüntü · yazı · karşılama · başka oda", "mpPage()"),
@@ -9702,8 +9704,60 @@ let fyGreet = "";
 async function fyPage() { setPage("fiyat", fyHtml()); await fyTazele(true); try { await kmtTazele(false); } catch (e) {}
   try { const r = await api("auto_msgs_get", {}); const a = r && r.report && r.report.auto; fyGreet = a && typeof a.greet === "string" ? a.greet : ""; } catch (e) { fyGreet = ""; }
   const t = setStack[setStack.length - 1]; if (t && t.key === "fiyat") setPage("fiyat", fyHtml()); }
+/* 🎛️ (26.12) Hızlı ayarlar — kullanıcı (aynen): "Sürekli değiştirilen şeyleri bir yere yaz ki veritabanı vs değişimi kolay olsun o moda geçirebilelim hemen. Hersey için geçerli bu sadece fiyat için değil".
+   İlk satır EN AZ SATIŞ: kaynak settings.oto_golge.min_azn (+ min_soz_azn + sinir_eski birlikte), uç golge_en_az_satis (yalnız sahip, PIN yok, onay kartı). Öteki satırlar kabuk: Gölge envanteri gelince bağlanır. */
+/* Kodda sabit, Gölge ayara taşıdıkça bağlanacaklar (beklenen anahtar adları yöneticiye bildirildi) ve kipler (birlikte değişen gruplar; envanter ~/.sugo-devir/golge/oto/sik-degisen-envanter.md) */
+const HA_YAKINDA = [["⏱️", "Kart süresi (para gelmezse hak geri)", "10 dk"], ["🧾", "Dekont görünmüyor / bağla", "3 / 6 dk"], ["🤫", "Ekip yazınca Gölge susar", "10 dk · elmas 3 dk"], ["💳", "Elle kart verince Gölge susar", "30 dk"], ["🌸", "Günay / Çiçek dekont coini kademeleri", "100k→20 · 500k→30 · 1M→50 · 2M→100 ₼"], ["🔢", "Kart günlük giriş sınırı", "5"]];
+const HA_KIP = [["K-MIN", "En az satış", "en az · söz tabanı · eski müşteri · karşılama · hazır metin · görseller"], ["K-KARTAZ", "Kart az (bugün küçük satış yok)", "geçici en az + metin"], ["K-SATISYOK", "Satış yok (saate kadar)", "anahtar + bitiş + metin"], ["K-FIYAT", "Fiyat kipi", "1'e 1 ↔ yeni liste + karşılama"], ["K-KUCUK", "Küçük satış kartı", "···2246 · küçük geçmiş · bildirimsiz"], ["K-BUYUK", "Büyük satış bizde", "eşik · ayrılan hak · döviz"], ["K-GECE", "Gece kuralları", "gece kartları · Dostbank · elmas saatleri"], ["K-CG", "Günay / Çiçek dekont coini", "tavan · günlük · kademeler"]];
+let haD = null, haS = null, haBusy = "", haGorsel = false;
+const haSaat = (t) => { try { return new Date(t).toLocaleTimeString("tr-TR", { timeZone: "Asia/Baku", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }; /* saat hep Bakü */
+const haSatir = (k) => (haS && haS.find((x) => x.kod === k)) || null;
+function haDegerYaz(x) { if (x.tur === "satis_yok") return x.deger && x.deger.acik ? `açık · ${haSaat(x.deger.bitis_at)}'e kadar` : "kapalı"; if (x.tur === "acik") return x.deger ? "açık" : "kapalı"; return `${nf(Number(x.deger))}${x.birim ? " " + x.birim : ""}`; }
+function haSatirHtml(x) { const dis = !!haBusy;
+  if (x.tur === "acik" || x.tur === "satis_yok") { const on = x.tur === "acik" ? !!x.deger : !!(x.deger && x.deger.acik), alt = x.tur === "satis_yok" && on ? `${esc(x.aciklama)} · ${esc(haSaat(x.deger.bitis_at))}'e kadar` : esc(x.aciklama);
+    return swPasif(swHtml("ha_" + x.kod, esc(x.ad), alt, on, `haDegis('${x.kod}')`), dis); }
+  return `<button type="button" class="setrow" id="ha_${x.kod}" onclick="haDegis('${x.kod}')"${dis ? " disabled" : ""}><span class="st">${esc(x.ad)}<small>${esc(x.aciklama)}</small></span><b class="hav">${esc(haDegerYaz(x))}</b><span class="chev">›</span></button>`; }
+function haHtml() { const v = haD && Number.isInteger(haD.azn) ? haD.azn : kmtMin;
+  const enaz = `<button type="button" class="setrow" id="haEnAz" onclick="haEnAzAc()"${haBusy ? " disabled" : ""}><span class="si">💰</span><span class="st">En az satış (₼)<small>Gölge · /coins · hazır metinler ({en_az})</small></span><b class="hav" id="haEnAzV">${esc(String(v))} ₼</b><span class="chev">›</span></button>`;
+  const gor = haGorsel ? `<div class="card" id="haGorsel" style="border-color:#f59e0b">🖼️ En az satış değişti: pazarlama / profil görsellerini yenileyin (yenile.sh). Görseller kendiliğinden değişmez.</div>` : "";
+  const canli = haS ? haS.map(haSatirHtml).join("") : `<div class="s" id="haYuk" style="padding:12px;min-height:${HA_SATIR_N * 52}px">Yükleniyor…</div>`;
+  const pas = (l) => l.map(([i, t, a]) => `<div class="setrow hakab" aria-disabled="true"><span class="si">${i}</span><span class="st">${esc(t)}<small>${esc(a)} · yakında</small></span></div>`).join("");
+  const kip = HA_KIP.map(([k, t, a]) => `<div class="setrow hakab" aria-disabled="true"><span class="si">🎚️</span><span class="st">${esc(t)}<small>${esc(k)} · ${esc(a)} · yakında</small></span></div>`).join("");
+  return `<h3>🎛️ Hızlı ayarlar</h3><div class="s" style="margin:0 4px 8px">Sık değişen ayarlar burada; değer veritabanından okunur, eski değer kayda geçer.</div><div class="setlist">${enaz}</div>${gor}
+    <div class="setlbl">Gölge / satış</div><div class="setlist" id="haCanli">${canli}</div><div class="setlbl">Kodda sabit (ayara taşınınca açılır)</div><div class="setlist">${pas(HA_YAKINDA)}</div><div class="setlbl">Kipler (hazırlanıyor)</div><div class="setlist">${kip}</div>`; }
+const HA_SATIR_N = 8; /* sunucu listesi gelene kadar yer tutucu boyu (kayma olmasın) */
+async function haYukle() { let r = null; try { r = await api("hizli_ayar", {}); } catch (e) { r = null; } if (r && !r.error && Array.isArray(r.satirlar)) haS = r.satirlar; else if (!haS) haS = []; haCiz(); return r; }
+async function haDegis(k) { if (haBusy) return; if (!isSahip()) { toast("Bunu yalnız ajans sahibi değiştirebilir", true); return; } const x = haSatir(k); if (!x) return;
+  const taban = x.tur === "satis_yok" ? !!(x.deger && x.deger.acik) : x.deger; let deger;
+  if (x.tur === "acik" || x.tur === "satis_yok") { deger = !taban;
+    const ok = await onayKart({ baslik: `${x.ad}: ${deger ? "açılsın" : "kapansın"} mı?`, metin: x.aciklama, ayrinti: x.tur === "satis_yok" && deger ? "Bakü gece yarısı kendiliğinden kapanır. Eski değer kayda geçer." : "Eski değer kayda geçer; aynı yerden geri alınır.", onay: deger ? "Aç" : "Kapat", vazgec: "Vazgeç" }); if (!ok) return; }
+  else { const g = await girisKart({ baslik: x.ad, metin: `Şu an ${haDegerYaz(x)}.`, ayrinti: `${x.alt}–${x.ust}${x.birim ? " " + x.birim : ""} arası tam sayı yazın.`, etiket: `Yeni değer${x.birim ? " (" + x.birim + ")" : ""}`, tur: "sayi", deger: x.deger, onay: "Devam", vazgec: "Vazgeç" });
+    if (g == null) return; const t = String(g).replace(/\s/g, ""); if (!/^\d+$/.test(t)) { toast("Tam sayı yazın", true); return; } deger = Number(t);
+    if (deger < x.alt || deger > x.ust) { toast(`${x.ad}: ${x.alt}–${x.ust} arası olmalı`, true); return; } if (deger === x.deger) { toast(`${x.ad} zaten ${haDegerYaz(x)}`); return; }
+    const ok = await onayKart({ baslik: `${x.ad} değişsin mi?`, metin: `${haDegerYaz(x)} → ${haDegerYaz({ ...x, deger })}`, ayrinti: "Eski değer kayda geçer.", onay: "Değiştir", vazgec: "Vazgeç" }); if (!ok) return; }
+  haBusy = k; haCiz(); let r = null; try { r = await api("hizli_ayar", { kod: k, deger, taban }); } catch (e) { r = null; } haBusy = "";
+  if (r && "deger" in r && r.kod === k) x.deger = r.deger; haCiz();
+  if (r && !r.error) { toast(r.degisti === false ? `${x.ad} zaten ${haDegerYaz(x)}` : `✅ ${x.ad}: ${haDegerYaz(x)}`); return; }
+  onayKart({ baslik: `${x.ad} kaydedilemedi`, metin: String((r && r.error) || "Sunucu yanıt vermedi"), ayrinti: r && r.kod_hata === "cakisma" ? `Güncel değer: ${haDegerYaz(x)}. Yeniden deneyin.` : "Değer değişmedi.", onay: "Tamam", vazgec: "Kapat" }); }
+function haCiz() { const t = setStack[setStack.length - 1]; if (t && t.key === "hizli") setPage("hizli", haHtml()); }
+/** yeni en az tutar: /coins, fiyat basamakları, hazır metinler ve Gölge › Sınırlar önbelleği aynı değeri görür */
+function haMinAl(n) { if (!Number.isInteger(n) || n < 1) return; kmtMin = n; try { localStorage.setItem("bw_kmt_min", String(n)); } catch (e) {} if (gsnD && gsnD.sinir && gsnD.sinir.min_azn !== n) gsnSil(); }
+async function haPage() { haD = null; haS = null; haGorsel = false; setPage("hizli", haHtml()); haYukle(); let r = null; try { r = await api("golge_en_az_satis", {}); } catch (e) { r = null; } if (r && !r.error && Number.isInteger(r.azn)) { haD = r; haMinAl(r.azn); } haCiz(); }
+async function haEnAzAc() { if (haBusy) return; if (!isSahip()) { toast("Bunu yalnız ajans sahibi değiştirebilir", true); return; }
+  let r0 = null; try { r0 = await api("golge_en_az_satis", {}); } catch (e) { r0 = null; }
+  if (!r0 || r0.error || !Number.isInteger(r0.azn)) { onayKart({ baslik: "En az satış okunamadı", metin: String((r0 && r0.error) || "Sunucu yanıt vermedi"), ayrinti: "Değer değişmedi; birazdan yeniden deneyin.", onay: "Tamam", vazgec: "Kapat" }); return; }
+  haD = r0; haMinAl(r0.azn); haCiz();
+  const g = await girisKart({ baslik: "En az satış (₼)", metin: `Şu an ${r0.azn} ₼ (${nfAz(r0.azn * 1000)} coin).`, ayrinti: `${r0.alt}–${r0.ust} ₼ arası tam sayı yazın (1 ₼ = 1.000 coin).`, etiket: "Yeni en az tutar (₼)", tur: "sayi", deger: r0.azn, onay: "Devam", vazgec: "Vazgeç" });
+  if (g == null) return; const x = String(g).replace(/\s/g, ""); if (!/^\d+$/.test(x)) { toast("Tam sayı yazın (₼)", true); return; } const n = Number(x);
+  if (n < r0.alt || n > r0.ust) { toast(`En az satış ${r0.alt}–${r0.ust} ₼ arası olmalı`, true); return; }
+  if (n === r0.azn && r0.min_soz_azn === n && r0.sinir_eski === n) { toast(`En az satış zaten ${n} ₼`); return; }
+  const ok = await onayKart({ baslik: "En az satış değişsin mi?", metin: `${r0.azn} ₼ → ${n} ₼ (${nfAz(n * 1000)} coin)`, ayrinti: "Gölge'nin en az tutarı, müşteriye söylenen taban ve eski müşteri tabanı birlikte değişir; /coins listesi ve hazır metinler bu tutarı yazar. Eski değer kayda geçer.", onay: "Değiştir", vazgec: "Vazgeç" });
+  if (!ok) return; haBusy = "en_az"; haCiz(); let r = null; try { r = await api("golge_en_az_satis", { azn: n, taban: r0.azn }); } catch (e) { r = null; } haBusy = "";
+  if (r && Number.isInteger(r.azn)) { haD = r; haMinAl(r.azn); } haCiz();
+  if (r && !r.error && Number.isInteger(r.azn)) { if (r.degisti !== false) { haGorsel = true; haCiz(); } toast(r.degisti === false ? `En az satış zaten ${r.azn} ₼` : `✅ En az satış ${r.azn} ₼`); return; }
+  onayKart({ baslik: "En az satış kaydedilemedi", metin: String((r && r.error) || "Sunucu yanıt vermedi"), ayrinti: r && r.kod === "cakisma" && Number.isInteger(r.azn) ? `Güncel değer: ${r.azn} ₼. Yeniden deneyin.` : "Değer değişmedi.", onay: "Tamam", vazgec: "Kapat" }); }
 /* 💰 17.12 Yükleme Yap — yeni liste etkinken ₼ önce (kullanıcı: "müşteriye ne kadar almak istediğini soracak azn cinsinden"); geçişten önce bu parçalar ÇİZİLMEZ (ekran 2.1.322 ile aynı) */
-const FY_DUGME_AZN = [10, 20, 30, 50, 100, 200]; /* 9a 17.12 */
+const FY_DUGME_AZN = [10, 20, 30, 50, 100, 200]; /* 9a 17.12; 26.12: en az satışa bağlanmadı — ödeme gelmişse coin yine gider, operatörün 10 ₼ çipi kalır */
 const fySinir = () => { const v = fyHam(); return v && Number(v.esik_azn) > 0 ? Number(v.esik_azn) : null; };
 function fyGirisHtml(an) { const ek = fyEskiKart(an);
   return `${ek ? `<div class="fyrozet">🕰️ Eski fiyat: kart ${esc(hm(an.at))}'de, geçişten önce verildi · 1 ₼ = 1.000 coin</div>` : ""}<div class="fychips">${FY_DUGME_AZN.map((a) => `<button type="button" onclick="coinAzn(${a})"><b>${a} ₼</b><small>${nf(fyCoin(a, an.at))}</small></button>`).join("")}</div>
@@ -10454,11 +10508,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.354"></script>
-<script src="durum.js?v=2.1.354"></script>
-<script src="odaemoji.js?v=2.1.354"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.354"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.354"></script><script src="golge_icnot.js?v=2.1.354"></script><script src="kart_tarama.js?v=2.1.354"></script><script src="wa_onay.js?v=2.1.354"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.354"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.355"></script>
+<script src="durum.js?v=2.1.355"></script>
+<script src="odaemoji.js?v=2.1.355"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.355"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.355"></script><script src="golge_icnot.js?v=2.1.355"></script><script src="kart_tarama.js?v=2.1.355"></script><script src="wa_onay.js?v=2.1.355"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.355"></script><!-- </sugo-veri> -->
 </body>
 </html>
