@@ -104,12 +104,38 @@
     }
     return '<div class="worow" data-wo-id="' + esc(id) + '">' + img + '<div class="woic">' + ic + dg + "</div></div>";
   }
-  function adaylar(x) { var l = []; if (x.oneri) l.push(x.oneri); (Array.isArray(x.adaylar) ? x.adaylar : []).forEach(function (a) { if (a && a.conv && !l.some(function (y) { return String(y.conv) === String(a.conv) && JSON.stringify(y.hedef) === JSON.stringify(a.hedef); })) l.push(a); }); return l.slice(0, 4); }
+  function adaylar(x) { var l = []; if (x.oneri) l.push(x.oneri); (Array.isArray(x.adaylar) ? x.adaylar : []).forEach(function (a) { if (a && a.conv && !l.some(function (y) { return String(y.conv) === String(a.conv) && JSON.stringify(y.hedef) === JSON.stringify(a.hedef); })) l.push(a); }); return l.slice(0, 7); } /* 27.12: sunucu aday sınırı 3 → 6 (+ öneri) */
+  /* 27.12 çoklu seçim: aynı sohbetin (conv) birden çok açık alışı tek dekontla ödenmiş olabilir (3 × 16 = 48). Seçim = aday indeks dizisi; başka conv'a dokunmak seçimi o adaya çevirir (karışmaz);
+     borç hedefi tek başına seçilir. 2+ seçimde toplam dekont tutarına kuruşu kuruşuna eşit olmadan bağlanmaz; tek seçim eskisi gibi. */
+  function secL(id) { var s = WO.secim[id]; return Array.isArray(s) ? s : []; }
+  function alisli(a) { return !!(a && a.hedef && Array.isArray(a.hedef.alis) && a.hedef.alis.length); }
+  function secimHedef(L, sec) {
+    var S = sec.map(function (i) { return L[i]; }).filter(Boolean); if (!S.length) return null;
+    if (S.length === 1) return { conv: S[0].conv, hedef: S[0].hedef };
+    var gor = {}, alis = []; S.forEach(function (a) { a.hedef.alis.forEach(function (b) { var k = String(b.batch); if (!gor[k]) { gor[k] = 1; alis.push({ batch: b.batch, tutar: b.tutar }); } }); });
+    var u = S.map(function (a) { return a.hedef.alis_uid == null ? "" : String(a.hedef.alis_uid); }), h = { alis: alis };
+    if (u[0] && u.every(function (v) { return v === u[0]; })) h.alis_uid = S[0].hedef.alis_uid;
+    return { conv: S[0].conv, hedef: h };
+  }
+  function hedefTutar(h) { if (!h) return null; if (Array.isArray(h.alis) && h.alis.length) return h.alis.reduce(function (t, b) { return t + Math.round(Number(b.tutar) * 100); }, 0) / 100; if (h.borc && typeof h.borc === "object" && h.borc.tutar != null) return Number(h.borc.tutar); return null; }
+  function secimDurum(x) {
+    var L = adaylar(x), sec = secL(String(x.id)), H = secimHedef(L, sec), X = H ? hedefTutar(H.hedef) : null, Y = x.okuma && x.okuma.tutar != null && isFinite(Number(x.okuma.tutar)) ? Number(x.okuma.tutar) : null;
+    var esit = X != null && Y != null && Math.round(X * 100) === Math.round(Y * 100);
+    return { L: L, sec: sec, H: H, X: X, Y: Y, esit: esit, hazir: sec.length === 1 || (sec.length > 1 && esit) };
+  }
+  function secimDegis(id, i) {
+    var L = adaylar(bul(id) || {}), sec = secL(id).slice(), A = L[i]; if (!A) return;
+    var k = sec.indexOf(i); if (k >= 0) { sec.splice(k, 1); WO.secim[id] = sec; return; }
+    var B = sec.length ? L[sec[0]] : null;
+    WO.secim[id] = B && String(B.conv) === String(A.conv) && alisli(A) && alisli(B) ? sec.concat([i]).sort(function (a, b) { return a - b; }) : [i];
+  }
   function elleHtml(x, dis) {
-    var id = String(x.id), L = adaylar(x), sec = WO.secim[id];
+    var id = String(x.id), D = secimDurum(x), L = D.L, sec = D.sec, n = sec.length, busy = !!WO.busy[id];
     if (!L.length) return '<div class="s woneden">Bu dekont için aday ödeme bulunamadı. Müşterinin sohbetini açıp 🤝 Hesaplaş ile elle kaydedin, sonra bu dekontu reddedin (neden: Başka neden).</div><div class="wodug"><button type="button" data-wo="elle-vaz" data-id="' + esc(id) + '"' + dis + ">Geri</button></div>";
-    return '<div class="s" style="margin:6px 0 4px">Hangi müşterinin hangi ödemesi? (PIN ister)</div><div class="woaday" role="radiogroup" aria-label="Aday ödeme">' + L.map(function (a, i) { var o = sec === i; return '<button type="button" role="radio" aria-checked="' + o + '" class="' + (o ? "on" : "") + '" data-wo="elle-sec" data-id="' + esc(id) + '" data-i="' + i + '"' + dis + ">" + adayMetni(a, x) + "<br>" + hedefMetni(a.hedef) + "</button>"; }).join("") + "</div>"
-      + '<div class="wodug"><button type="button" class="go" data-wo="elle-git" data-id="' + esc(id) + '"' + (sec == null || WO.busy[id] ? " disabled" : "") + ">" + (WO.busy[id] ? "⏳ Kaydediliyor…" : sec == null ? "Ödeme seçin" : "✅ Bağla ve onayla") + '</button><button type="button" data-wo="elle-vaz" data-id="' + esc(id) + '"' + dis + ">Vazgeç</button></div>";
+    var cok = L.length > 1 && L.some(function (a, i) { return L.some(function (b, j) { return j !== i && String(a.conv) === String(b.conv) && alisli(a) && alisli(b); }); });
+    var top = '<div class="s wotop' + (n > 1 && !D.esit ? " tutmaz" : "") + '">' + (!n ? "Seçilen — / dekont <b>" + (D.Y == null ? "?" : tut(D.Y)) + "</b>" : 'Seçilen <b>' + (D.X == null ? "?" : tut(D.X)) + "</b> / dekont <b>" + (D.Y == null ? "?" : tut(D.Y)) + "</b>" + (n > 1 ? (D.esit ? " · " + n + " ödeme ✓" : " ✗") : "")) + "</div>"; /* satır seçimsizken de yer tutar: ilk dokunuşta liste kaymasın */
+    return '<div class="s" style="margin:6px 0 4px">Hangi müşterinin hangi ödemesi? (PIN ister)' + (cok ? " · aynı müşterinin birden çok ödemesi seçilebilir" : "") + '</div><div class="woaday" role="group" aria-label="Aday ödeme">' + L.map(function (a, i) { var o = sec.indexOf(i) >= 0; return '<button type="button" role="checkbox" aria-checked="' + o + '" class="' + (o ? "on" : "") + '" data-wo="elle-sec" data-id="' + esc(id) + '" data-i="' + i + '"' + dis + ">" + adayMetni(a, x) + "<br>" + hedefMetni(a.hedef) + "</button>"; }).join("") + "</div>" + top
+      + '<div class="wodug"><button type="button" class="go" data-wo="elle-git" data-id="' + esc(id) + '"' + (!D.hazir || busy ? " disabled" : "") + ">" + (busy ? "⏳ Kaydediliyor…" : !n ? "Ödeme seçin" : !D.hazir ? "Toplam tutmuyor" : "✅ Bağla ve onayla") + '</button><button type="button" data-wo="elle-vaz" data-id="' + esc(id) + '"' + dis + ">Vazgeç</button></div>";
   }
   function ciz() {
     var w = document.getElementById("woBody"); if (!w) { WO.acik = false; return; }
@@ -175,10 +201,10 @@
     if (a === "red") { WO.red[id] = true; WO.elle[id] = false; delete WO.sonuc[id]; ciz(); return; }
     if (a === "red-vaz") { WO.red[id] = false; ciz(); return; }
     if (a === "red-git") { reddet(id, t.getAttribute("data-n")); return; }
-    if (a === "elle") { WO.elle[id] = true; WO.red[id] = false; delete WO.sonuc[id]; WO.secim[id] = adaylar(bul(id) || {}).length === 1 ? 0 : null; ciz(); return; }
+    if (a === "elle") { WO.elle[id] = true; WO.red[id] = false; delete WO.sonuc[id]; WO.secim[id] = adaylar(bul(id) || {}).length === 1 ? [0] : []; ciz(); return; }
     if (a === "elle-vaz") { WO.elle[id] = false; ciz(); return; }
-    if (a === "elle-sec") { var i = Number(t.getAttribute("data-i")); WO.secim[id] = WO.secim[id] === i ? null : i; ciz(); return; }
-    if (a === "elle-git") { var x = bul(id), s = WO.secim[id], A = x ? adaylar(x)[s] : null; if (!A) return; yaz(id, "wa_grup_elle_bagla", { conv: A.conv, hedef: A.hedef }); return; }
+    if (a === "elle-sec") { secimDegis(id, Number(t.getAttribute("data-i"))); ciz(); return; }
+    if (a === "elle-git") { var x = bul(id), D = x ? secimDurum(x) : null; if (!D || !D.hazir || !D.H) return; yaz(id, "wa_grup_elle_bagla", { conv: D.H.conv, hedef: D.H.hedef }); return; }
   });
   document.addEventListener("visibilitychange", function () { try { if (!document.hidden && tok && yetkili()) yukle(false); } catch (e) {} });
   setInterval(function () { try { if (!document.hidden && tok && yetkili()) yukle(false); } catch (e) {} }, YOKLA_MS);
@@ -187,7 +213,7 @@
     + ".woic{flex:1 1 auto;min-width:0;font-size:14px;line-height:19px}.wob1{overflow-wrap:anywhere}.wodurum{margin-top:2px}.wohedef{margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.05);overflow-wrap:anywhere}.woneden{margin-top:6px;color:#facc15}"
     + ".wodug{display:flex;gap:8px;margin-top:8px;min-width:0;flex-wrap:wrap}.wodug button{flex:1 1 0;min-width:0;min-height:44px;padding:0 8px;font-size:14px;white-space:normal;line-height:17px}.wored button{flex:1 1 40%}"
     + ".wolink{display:block;margin-top:6px;padding:4px 0;min-height:32px;border:0;background:none;color:var(--muted);font-size:12.5px;text-decoration:underline;text-align:left}"
-    + ".woaday{display:flex;flex-direction:column;gap:6px}.woaday button{min-height:44px;padding:6px 10px;text-align:left;font-size:13.5px;line-height:18px;white-space:normal}.woaday button.on{outline:2px solid #22c55e}"
+    + ".woaday{display:flex;flex-direction:column;gap:6px}.woaday button{min-height:44px;padding:6px 10px;text-align:left;font-size:13.5px;line-height:18px;white-space:normal}.woaday button.on{outline:2px solid #22c55e}.wotop{margin-top:6px}.wotop.tutmaz{color:#facc15}"
     + ".wosonuc{margin-top:8px;padding:6px 8px;border-radius:8px;font-size:13.5px;line-height:18px;background:rgba(255,255,255,.06)}.wosonuc.yesil{background:rgba(34,160,90,.18)}.wosonuc.kirmizi{background:rgba(217,83,79,.2)}.wosonuc.sari{background:rgba(226,180,0,.18)}.wotahmin{color:#facc15}";
   try { var s = document.createElement("style"); s.id = "woStil"; s.textContent = STIL; document.head.appendChild(s); } catch (e) {}
   /** çıkış / oturum düşünce: bellek + şerit önbelleği (bw_wostrip) silinir */
