@@ -15,11 +15,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.364">
+<meta name="build" content="2.1.365">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.364">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.364">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.364">
+<link rel="manifest" href="manifest.json?v=2.1.365">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.365">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.365">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -1338,6 +1338,17 @@ html[data-theme="wa"] #msgs .m.wd.me { background: var(--me); }
 html[data-theme="wa"] #msgs .m.wd .orig { font-size: 0; margin: 0; color: var(--text); }
 html[data-theme="wa"] #msgs .m.wd .orig b { font-size: 17px; font-weight: 400; color: var(--text); }
 html[data-theme="wa"] #msgs .m.wd .tm { font-size: 12px; }
+/* 💬 Başlıkta adın altı: "çevrimiçi" / "son görülme …" (#waSon; veri yoksa boş ama satır yeri hep ayrılı → başlık boyu değişmez). Ekip göstergesi (#chPres) bu temada gizli */
+html[data-theme="wa"] #chat header h1 { display: flex; flex-direction: column; justify-content: center; min-height: 38px; line-height: 21px; }
+html[data-theme="wa"] #chat #chName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-theme="wa"] #chat #chSub { display: none !important; }
+html[data-theme="wa"] #chat #waSon[hidden] { display: block !important; height: 16px; font-size: 12.5px; line-height: 16px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-theme="wa"] #chat .wacall[hidden] { gap: 18px; padding: 0 13px; }
+html[data-theme="wa"] #chat .wacall svg { width: 24px; height: 24px; }
+html[data-theme="wa"] #chat header { gap: 8px; padding: 6px 10px; }
+html[data-theme="wa"] #chat #waSon[hidden] { font-size: 12px; letter-spacing: -.1px; }
+html[data-theme="wa"] #chat header > button:first-child { padding: 0 10px 0 5px; }
+html[data-theme="wa"] #chat #waSon[hidden] { font-size: 11.5px; letter-spacing: -.15px; }
 /* Açık kip: koyu zemin için seçilmiş açık yazı renkleri beyaz zeminde okunsun diye koyulaştırılır (ana bloktaki kurallardan üretildi; zemini de veren kurallara dokunulmaz) */
 html[data-theme="wa"][data-wa="acik"] .cgr-bark_bekliyor .cgd, html[data-theme="wa"][data-wa="acik"] .cgr-belirsiz .cgd { color: #970c0c; }
 html[data-theme="wa"][data-wa="acik"] .cgr-gonderiliyor .cgd { color: #97700c; }
@@ -1517,7 +1528,7 @@ html[data-theme="wa"][data-wa="acik"] [style*="color:#fb923c"]:not([style*="back
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.364" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.365" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1526,7 +1537,7 @@ html[data-theme="wa"][data-wa="acik"] [style*="color:#fb923c"]:not([style*="back
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.364" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.365" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1559,7 +1570,7 @@ html[data-theme="wa"][data-wa="acik"] [style*="color:#fb923c"]:not([style*="back
 </section>
 <div id="lb" hidden onclick="lbClose(event)"><img id="lbImg" alt=""><a id="lbOpen" href="#" target="_blank" onclick="event.stopPropagation()">↗ Aç</a><button type="button" class="lbdk" id="lbDk" data-dk="lb" hidden>📎 Dekont olarak bağla</button><button type="button" class="lbii" id="lbIndir" hidden onclick="event.stopPropagation();iiLbIndir()">📥 İndir</button></div>
 <section class="screen" id="chat">
-  <header><button onclick="back()">‹<span class="wabkn" id="waBkN" hidden></span></button><div class="avw"><div class="av" id="chAv" onclick="if(cur&&!isSys(cur))prof(cur)" style="cursor:pointer"></div><i id="chOn" class="ondot" hidden></i></div><h1 onclick="if(cur&&!isSys(cur))prof(cur)" style="cursor:pointer;min-width:0"><span id="chName"></span><span id="chSub"><span id="chRoom" hidden></span><span id="chPres" role="status" hidden></span></span></h1><button id="coinBtn" onclick="coinOpen()" style="border-color:#f59e0b;color:#fbbf24;font-weight:800;padding:8px 10px"><span class="gc"></span> Yükle</button><span class="wacall" hidden aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3.5h3.2l1.6 4.3-2.2 1.5a11 11 0 0 0 7.1 7.1l1.5-2.2 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6C10.9 20.2 3.8 13.1 3.4 5.2A1.6 1.6 0 0 1 5 3.5z"/></svg></span></header>
+  <header><button onclick="back()">‹<span class="wabkn" id="waBkN" hidden></span></button><div class="avw"><div class="av" id="chAv" onclick="if(cur&&!isSys(cur))prof(cur)" style="cursor:pointer"></div><i id="chOn" class="ondot" hidden></i></div><h1 onclick="if(cur&&!isSys(cur))prof(cur)" style="cursor:pointer;min-width:0"><span id="chName"></span><span id="waSon" class="waseen" hidden></span><span id="chSub"><span id="chRoom" hidden></span><span id="chPres" role="status" hidden></span></span></h1><button id="coinBtn" onclick="coinOpen()" style="border-color:#f59e0b;color:#fbbf24;font-weight:800;padding:8px 10px"><span class="gc"></span> Yükle</button><span class="wacall" hidden aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3.5h3.2l1.6 4.3-2.2 1.5a11 11 0 0 0 7.1 7.1l1.5-2.2 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6C10.9 20.2 3.8 13.1 3.4 5.2A1.6 1.6 0 0 1 5 3.5z"/></svg></span></header>
   <div id="chGoz" class="chgoz" hidden></div>
   <div id="chTrust"></div>
   <div id="chTags" class="chtags"></div>
@@ -1593,7 +1604,7 @@ html[data-theme="wa"][data-wa="acik"] [style*="color:#fb923c"]:not([style*="back
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.364"></script>
+<script src="emoji.js?v=2.1.365"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -1852,7 +1863,12 @@ function chVip() { const w = $("chAv") && $("chAv").parentElement; if (!w) retur
   const old = w.querySelector(".vlab"); if (old) old.remove(); if (o) w.insertAdjacentHTML("beforeend", vipLab(o)); }
 const onDot = (x) => x && "on" in x && !isSys(x.id) ? `<i class="ondot ${x.on ? "on" : "off"}" title="${x.on ? "Çevrimiçi" : "Çevrimdışı"}"></i>` : "";
 function chOnUpd() { const el = $("chOn"); if (!el) return; const x = cur && !isSys(cur) ? inbox.find((i) => String(i.id) === cur) : null;
-  el.hidden = !(x && "on" in x); if (x) { el.className = "ondot " + (x.on ? "on" : "off"); el.title = x.on ? "Çevrimiçi" : "Çevrimdışı"; } }
+  el.hidden = !(x && "on" in x); if (x) { el.className = "ondot " + (x.on ? "on" : "off"); el.title = x.on ? "Çevrimiçi" : "Çevrimdışı"; } waSonUpd(x); }
+/* 💬 WhatsApp görünümü (31.12, kullanıcı: "Doğru çevrimiçi veya son görülme yazsın"): sohbet başlığında adın altı. Çevrimiçi = sohbet listesindeki "on" (Sugo);
+   son görülme yalnız sunucu gerçek zaman verirse (x.sg, ms); yoksa satır boş — uydurma metin yok. Saat Bakü (UTC+4, yaz saati yok) */
+function sonGorulme(ms) { const B = 4 * 36e5, g = (t) => Math.floor((t + B) / 864e5), d = new Date(ms + B), hm = String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0"), fark = g(Date.now()) - g(ms);
+  return "son görülme " + (fark <= 0 ? "bugün " : fark === 1 ? "dün " : String(d.getUTCDate()).padStart(2, "0") + "." + String(d.getUTCMonth() + 1).padStart(2, "0") + " ") + hm; }
+function waSonUpd(x) { const el = $("waSon"); if (!el) return; const sg = x ? Number(x.sg) : 0; el.textContent = x && x.on === true ? "çevrimiçi" : x && "on" in x && !x.on && sg > 0 && sg <= Date.now() + 6e4 ? sonGorulme(sg) : ""; }
 const avHtml = (n, a) => initial(n) + (a ? `<img src="${esc(avUrl(a))}" loading="lazy" onerror="this.remove()">` : "");
 // 🕒 Para işlemi saati (satış, coin, alış, ödeme, nakit, banka, gider, borç): İstanbul (UTC+3) + Bakü (UTC+4) yan yana — "21:38 · Bakü 22:38".
 // İkisi de SABİT dilim (yaz saati yok), cihaz saatine bağlı değil. Bakü ertesi güne geçtiyse "Bakü 00:30 +1g". tarihli (varsayılan): İstanbul günü bugün değilse
@@ -10941,11 +10957,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.364"></script>
-<script src="durum.js?v=2.1.364"></script>
-<script src="odaemoji.js?v=2.1.364"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.364"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.364"></script><script src="golge_icnot.js?v=2.1.364"></script><script src="kart_tarama.js?v=2.1.364"></script><script src="wa_onay.js?v=2.1.364"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.364"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.365"></script>
+<script src="durum.js?v=2.1.365"></script>
+<script src="odaemoji.js?v=2.1.365"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.365"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.365"></script><script src="golge_icnot.js?v=2.1.365"></script><script src="kart_tarama.js?v=2.1.365"></script><script src="wa_onay.js?v=2.1.365"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.365"></script><!-- </sugo-veri> -->
 </body>
 </html>
