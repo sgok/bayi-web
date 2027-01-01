@@ -15,11 +15,11 @@ try { const m = JSON.parse(localStorage.getItem("bw_me") || "null"); if (m && m.
 try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classList.add("swon"); } catch (e) {} // 🔀 hesap geçişi: şerit payı ilk çizimden önce (sonradan kayma yok)
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="2.1.368">
+<meta name="build" content="2.1.369">
 <title>Sugo Coins Bayi</title>
-<link rel="manifest" href="manifest.json?v=2.1.368">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.368">
-<link rel="icon" type="image/png" href="icon-192.png?v=2.1.368">
+<link rel="manifest" href="manifest.json?v=2.1.369">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2.1.369">
+<link rel="icon" type="image/png" href="icon-192.png?v=2.1.369">
 <style>
   [hidden] { display: none !important; } /* "hidden" işaretli öğe her zaman gizli: display stili ezmesin (2 kez hata oldu: oda adı, 🎤 kayıt şeridi açılışta görünüyordu) */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* iPhone uzun satırları kendiliğinden büyütmesin (listede bazı mesajlar iri görünüyordu) */
@@ -911,6 +911,7 @@ try { if (localStorage.getItem("bw_tok_owner")) document.documentElement.classLi
   /* 🙈 Gizlenen mesaj (yalnız ajans sahibi görür): soluk balon + üst kenarda küçük etiket. Etiket mutlak konumlu (balonlar arası 6 px boşluk + 7 px iç boşluk), dış çizgi outline: balonun boyu/yeri değişmez */
   .m.hid { position: relative; background: #1e293bcc; color: #94a3b8; } .m.hid:not(.sel) { outline: 1px dashed #a78bfa99; outline-offset: -1px; }
   .m.hid img, .m.hid video, .m.hid .semo, .m.hid .vplay { opacity: .45; } .m.hid .tm { color: #7c8a99; }
+  .vact { display: flex; gap: 6px; margin-top: 6px; width: 200px; max-width: 100%; } .vact button { flex: 1 1 0; min-width: 0; height: 34px; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; border-radius: 8px; border: 1px solid rgba(127,127,127,.35); background: rgba(127,127,127,.12); color: inherit; font-variant-numeric: tabular-nums; } .vact button[aria-busy="true"] { opacity: .75; }
   .m .hidtag { position: absolute; top: -6px; right: 8px; height: 12px; padding: 0 5px; border-radius: 6px; background: #6d28d9; color: #fff; font: 700 9.5px/12px system-ui, sans-serif; font-style: normal; white-space: nowrap; overflow: hidden; pointer-events: none; }
   .m:not(.me) .hidtag { right: auto; left: 8px; }
   .ltk { font-weight: 600; } .ltk.rd { color: #38bdf8; font-weight: 800; } /* listede ✓✓ okundu: mavi (WhatsApp gibi), ✓ gitti: gri */
@@ -1533,7 +1534,7 @@ html[data-theme="wa"][data-wa="acik"] [style*="color:#fb923c"]:not([style*="back
 </div>
 
 <section class="screen" id="login">
-  <img src="icon-192.png?v=2.1.368" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
+  <img src="icon-192.png?v=2.1.369" alt="" style="width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 10px"><h2 style="margin:0">Sugo Coins Bayi</h2>
   <div class="rolepick" id="rolePick"><button data-r="yetkili" onclick="pickRole('yetkili')">🏪 Bayi Yetkilisi</button><button data-r="yardimci" onclick="pickRole('yardimci')">🤝 Yardımcı</button><button data-r="sahip" onclick="pickRole('sahip')">👑 Ajans sahibi</button></div>
   <div class="s">Rolünüzü seçip şifrenizle girin</div>
   <input id="pin" type="password" autocomplete="current-password" placeholder="Şifre" style="max-width:280px;text-align:center;font-size:20px">
@@ -1542,7 +1543,7 @@ html[data-theme="wa"][data-wa="acik"] [style*="color:#fb923c"]:not([style*="back
 </section>
 
 <section class="screen" id="inbox">
-  <header><img src="icon-192.png?v=2.1.368" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
+  <header><img src="icon-192.png?v=2.1.369" alt="Sohbetler" title="Sohbetler" onclick="goChats()" style="width:32px;height:32px;border-radius:9px;flex:none;cursor:pointer"><h1 id="hTitle" onclick="tab('coin')" style="cursor:pointer" title="Coin bakiyemiz · dokun: Coins"><span class="gc"></span> <span id="hStock">…</span><span id="hDia" hidden onclick="event.stopPropagation();if(can('ajans'))tab('aj')" title="Bayi hesabının elmasları · dokun: Ajans"></span></h1><button id="osGos" class="sysb" hidden onclick="osGosTikla()" title="Oda sesi açık — dokun: kapat" aria-label="Oda sesi açık, kapatmak için dokunun">🔊<span class="sysl">Ses açık</span></button><button id="sysBtn" class="sysb" onclick="sysPop()" title="Sistem durumu" aria-label="Sistem durumu"><span id="tabDot" class="dot"></span><span class="sysl">Durum</span></button><button onclick="menu()" style="position:relative">⚙️<span id="molaRoz" class="molaroz" role="button" hidden onclick="event.stopPropagation();molaSayfa()" title="Moladakiler"></span></button></header>
   <div class="warnbar" id="tabWarn"></div>
   <div id="notifBar" style="display:none;padding:10px 12px;background:#12233a;border-bottom:1px solid var(--line);font-size:14px"></div>
   <div class="pane on" id="p-msg">
@@ -1609,7 +1610,7 @@ html[data-theme="wa"][data-wa="acik"] [style*="color:#fb923c"]:not([style*="back
   </div>
 </section>
 
-<script src="emoji.js?v=2.1.368"></script>
+<script src="emoji.js?v=2.1.369"></script>
 <script>
 // <panel-yol> (tests/panelyol_test.ts bu bloğu ayrı çalıştırır)
 const API = "https://pspgaetjwmejfgouacbx.supabase.co/functions/v1/bayi-web"; // doğrudan Supabase (yedek yol)
@@ -3511,7 +3512,7 @@ function bubbleBody(m) { const t = String(m.t || "");
   if (m.kart && window.svKart) return svKart(m.kart); // <sugo-veri> 🧩 tanınmayan mesaj türü kartı </sugo-veri>
   const ci = cardImg(t); if (ci) return `<img class="cardimg" src="${esc(ci.url)}" data-img="${esc(ci.url)}" loading="lazy" alt="Kart">${ci.rest ? `<div>${emo(esc(ci.rest))}</div>` : ""}`;
   if (m.k === "voice" && /^https?:/.test(t)) return voiceBtn(t, Number(m.dur) || 0);
-  if (m.k === "video" && /^https?:/.test(t)) return `<video controls preload="none" playsinline src="${esc(t)}"${m.thumb ? ` poster="${esc(m.thumb)}"` : ""} style="height:260px;width:200px;max-width:100%;object-fit:contain;border-radius:8px;display:block;background:#000"></video>`;
+  if (m.k === "video" && /^https?:/.test(t)) return `<video controls preload="none" playsinline src="${esc(t)}"${m.thumb ? ` poster="${esc(m.thumb)}"` : ""} style="height:260px;width:200px;max-width:100%;object-fit:contain;border-radius:8px;display:block;background:#000"></video>${vidDugmeler(m)}`;
   if (m.k === "system" || m.k === "call") return `<i>${emo(esc(t || (m.k === "call" ? "📞 Arama" : "Sistem mesajı")))}</i>`;
   if ((m.k === "image" || /^https?:\/\/\S+\.(jpe?g|png|webp|gif)(\?\S*)?$/i.test(t)) && /^https?:/.test(t)) return `<img src="${esc(t)}" data-img="${esc(t)}" loading="lazy">`;
   return emo(uidBare(esc(t || "[" + (m.k || "mesaj") + "]"), true, Date.parse(m.at)), true); }
@@ -4123,10 +4124,10 @@ function msgMenuOpen(mid, el) {
     <div class="ma">${m.orig ? `<button onclick="msgCopy('${esc(mid)}')">📋 Kopyala</button>` : ""}${!isSahip() ? "" : hidOf(cur).has(String(mid)) ? `<button onclick="msgHide('${esc(mid)}',false)">👁️ Gizlemeyi kaldır</button>` : `<button onclick="msgHide('${esc(mid)}',true)">🙈 Mesajı gizle</button>`}<button onclick="msgMenuClose()" style="margin-left:auto">Kapat</button></div>`;
     $("msgMenu").hidden = false; return; }
   const mine = (m.em || []).find(([u]) => String(u) === bayiMe()), myE = mine ? mine[1] : "";
-  const prev = m.k === "image" ? "📷 Fotoğraf" : String(m.t || "").slice(0, 60);
+  const prev = m.k === "image" ? "📷 Fotoğraf" : m.k === "video" ? "🎬 Video" : String(m.t || "").slice(0, 60);
   $("msgMenu").innerHTML = `<div class="mp">${emo(esc(prev))}</div>
     <div class="mq">${QUICK_REACT.map((c) => `<button class="${c === myE ? "on" : ""}" onclick="msgAct('react','${esc(mid)}','${c === myE ? "" : c}')">${emoSpan(c, 34)}</button>`).join("")}<button onclick="reactMore('${esc(mid)}')" style="font-size:22px;width:42px">➕</button></div>
-    <div class="ma">${m.k === "image" && dkAcik() && can("elmas") ? `<button type="button" data-dk="mbag" data-mid="${esc(String(mid))}">📎 Dekont olarak bağla</button>` : ""}${m.k !== "withdraw" ? `<button onclick="msgReply('${esc(mid)}')">↩️ Yanıtla</button>` : ""}<button onclick="msgCopy('${esc(mid)}')">📋 Kopyala</button>${iiIletOlur(m) ? `<button onclick="iiIletAc('${esc(mid)}')">📤 İlet</button>` : ""}${m.k === "image" && can("mesaj") ? `<button data-ii-indir="${esc(String(cur) + "|" + mid)}" onclick="iiIndir('${esc(String(cur))}','${esc(mid)}')">📥 İndir</button>` : ""}${!can("duzen") ? "" : pins.some((p) => String(p.id) === String(mid)) ? `<button onclick="msgPin('${esc(mid)}',false)">📌 Sabitlemeyi kaldır</button>` : `<button onclick="msgPin('${esc(mid)}',true)">📌 Sabitle</button>`}${!isSahip() ? "" : hidOf(cur).has(String(mid)) ? `<button onclick="msgHide('${esc(mid)}',false)">👁️ Gizlemeyi kaldır</button>` : `<button onclick="msgHide('${esc(mid)}',true)">🙈 Mesajı gizle</button>`}${m.m && m.k !== "withdraw" ? `<button onclick="msgAct('withdraw','${esc(mid)}')">↩️ Geri al</button><button onclick="msgAct('delete','${esc(mid)}')" style="color:#f87171">🗑️ Sil</button>` : ""}${myE ? `<button onclick="msgAct('react','${esc(mid)}','')">✖ Tepkimi kaldır</button>` : ""}${mcvOf(m).length ? `<button id="mcvBtn" onclick="mcvToggle('${esc(mid)}')">💎→₼ Manata çevir</button>` : ""}${ccvOf(m).length ? `<button id="ccvBtn" onclick="ccvToggle('${esc(mid)}')">₼→🪙 Coinse çevir</button>` : ""}<button onclick="msgMenuClose()" style="margin-left:auto">Kapat</button></div>${mcvOf(m).length ? '<div class="mcv" id="mcv" hidden></div>' : ""}${ccvOf(m).length ? '<div class="mcv" id="ccv" hidden></div>' : ""}`;
+    <div class="ma">${m.k === "image" && dkAcik() && can("elmas") ? `<button type="button" data-dk="mbag" data-mid="${esc(String(mid))}">📎 Dekont olarak bağla</button>` : ""}${m.k !== "withdraw" ? `<button onclick="msgReply('${esc(mid)}')">↩️ Yanıtla</button>` : ""}<button onclick="msgCopy('${esc(mid)}')">📋 Kopyala</button>${iiIletOlur(m) ? `<button onclick="iiIletAc('${esc(mid)}')">📤 İlet</button>` : ""}${m.k === "image" && can("mesaj") ? `<button data-ii-indir="${esc(String(cur) + "|" + mid)}" onclick="iiIndir('${esc(String(cur))}','${esc(mid)}')">📥 İndir</button>` : ""}${m.k === "video" && can("mesaj") && /^https?:/.test(String(m.t || "")) ? `<button data-iv-indir="${esc(ivKey(cur, mid))}" onclick="msgMenuClose();iiVidIndir('${esc(String(cur))}','${esc(mid)}')">${ivEtiket(ivKey(cur, mid))}</button>` : ""}${!can("duzen") ? "" : pins.some((p) => String(p.id) === String(mid)) ? `<button onclick="msgPin('${esc(mid)}',false)">📌 Sabitlemeyi kaldır</button>` : `<button onclick="msgPin('${esc(mid)}',true)">📌 Sabitle</button>`}${!isSahip() ? "" : hidOf(cur).has(String(mid)) ? `<button onclick="msgHide('${esc(mid)}',false)">👁️ Gizlemeyi kaldır</button>` : `<button onclick="msgHide('${esc(mid)}',true)">🙈 Mesajı gizle</button>`}${m.m && m.k !== "withdraw" ? `<button onclick="msgAct('withdraw','${esc(mid)}')">↩️ Geri al</button><button onclick="msgAct('delete','${esc(mid)}')" style="color:#f87171">🗑️ Sil</button>` : ""}${myE ? `<button onclick="msgAct('react','${esc(mid)}','')">✖ Tepkimi kaldır</button>` : ""}${mcvOf(m).length ? `<button id="mcvBtn" onclick="mcvToggle('${esc(mid)}')">💎→₼ Manata çevir</button>` : ""}${ccvOf(m).length ? `<button id="ccvBtn" onclick="ccvToggle('${esc(mid)}')">₼→🪙 Coinse çevir</button>` : ""}<button onclick="msgMenuClose()" style="margin-left:auto">Kapat</button></div>${mcvOf(m).length ? '<div class="mcv" id="mcv" hidden></div>' : ""}${ccvOf(m).length ? '<div class="mcv" id="ccv" hidden></div>' : ""}`;
   $("msgMenu").hidden = false; if (m.k === "image" && can("mesaj")) { iiOnYukle(String(cur), String(mid)); iiDugmeGuncelle(); } // 📥 dosya menü açılınca hazırlanır: dokunuş anında paylaş sayfası açılabilsin (iPhone)
 }
 // ---------- 📤 İlet + 📥 İndir (02.12). Kullanıcı (aynen): "Web bayi de bir mesajı veya resmi başkasına ilet şeklinde gönderebilelim üstüne basınca ve resimlerde
@@ -4139,7 +4140,7 @@ function iiKartMi(t) { t = String(t || ""); for (const m of t.matchAll(/(?<!\d)\
   const tel = new Set(((pcs && pcs.cards) || []).filter((c) => pcM10(c.bank) && c.number).map((c) => String(c.number)));
   for (const m of t.matchAll(/(?<!\d)(?:\+?994|00994|0)[\s\-()]*\d{2}[\s\-()]*\d{3}[\s\-()]*\d{2}[\s\-()]*\d{2}(?!\d)/g)) if (tel.has(pcTel(m[0]))) return true;
   return false; }
-const iiIletOlur = (m) => !!m && can("mesaj") && !isSys(cur) && !/^l/.test(String(m.id || "")) && (m.k === "image" || (m.k === "text" && !!String(m.t || "").trim() && !iiKartMi(m.t)));
+const iiIletOlur = (m) => !!m && can("mesaj") && !isSys(cur) && !/^l/.test(String(m.id || "")) && (m.k === "image" || (m.k === "video" && /^https?:/.test(String(m.t || ""))) || (m.k === "text" && !!String(m.t || "").trim() && !iiKartMi(m.t)));
 let iiInd = null, iiSt = null; // önceden hazırlanan indirme { key, durum: yukleniyor | hazir | hata, file, hata } · ilet penceresi
 function iiDosya(data, ad) { const v = String(data).indexOf(","), tur = (/^data:([^;,]+)/.exec(data) || [])[1] || "image/jpeg", bin = atob(String(data).slice(v + 1)), u8 = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return new File([u8], ad || "sugo-resim.jpg", { type: tur }); }
@@ -4156,7 +4157,32 @@ function iiIndir(conv, mid) { const key = conv + "|" + mid; if (!iiInd || iiInd.
   iiIndirA(f); }
 function iiIndirA(f) { const u = URL.createObjectURL(f), a = document.createElement("a"); a.href = u; a.download = f.name; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60_000); toast("📥 İndirildi: " + f.name); }
 function iiLbIndir() { const k = $("lbIndir").dataset.iiIndir || ""; const i = k.indexOf("|"); if (i > 0) iiIndir(k.slice(0, i), k.slice(i + 1)); }
-const iiOn = (m) => m.k === "image" ? "📷 Fotoğraf" : String(m.t || "").replace(/\s+/g, " ").slice(0, 120);
+/* 🎬 Video indir (01.01.2027; kullanıcı: "Web bayide videoları da indirebilelim ve iletebilelim başkasına"). Sunucu medya_al videoda base64 değil depodaki kopyanın
+ * 10 dk'lık imzalı adresini verir (kopya yoksa o an alınır). 1. dokunuş: indirme başlar, düğmede yüzde; hazır olunca "💾 Kaydet" → 2. dokunuş paylaş sayfası
+ * (iPhone ana ekran uygulamasında "Videoyu Kaydet"; paylaş sayfası dokunuşun içinde açılmalı) ya da doğrudan indirme. Bellekte tek video tutulur. */
+let iiV = null; /* { key, durum: hazirlaniyor | iniyor | hazir, yuzde, file } */
+const ivKey = (conv, mid) => String(conv) + "|" + String(mid);
+function ivEtiket(key) { const s = iiV && iiV.key === key ? iiV : null; return !s ? "📥 İndir" : s.durum === "hazirlaniyor" ? "⏳ Alınıyor" : s.durum === "iniyor" ? `⏳ %${s.yuzde || 0}` : "💾 Kaydet"; }
+function ivDugme() { for (const b of document.querySelectorAll("[data-iv-indir]")) { const k = b.dataset.ivIndir, t = ivEtiket(k); if (b.textContent !== t) b.textContent = t; b.setAttribute("aria-busy", String(!!(iiV && iiV.key === k && iiV.durum !== "hazir"))); } }
+async function ivHazirla(conv, mid) { const st = iiV = { key: ivKey(conv, mid), durum: "hazirlaniyor", yuzde: 0 }; ivDugme();
+  try { const d = await api("medya_al", { conv: String(conv), mid: String(mid) }); if (iiV !== st) return;
+    if (!d || d.error || !d.url) throw new Error((d && d.error) || "Video hazırlanamadı");
+    const r = await fetch(d.url); if (iiV !== st) return; if (!r.ok || !r.body) throw new Error("Video indirilemedi (" + r.status + ")");
+    const top = Number(r.headers.get("content-length")) || 0, rd = r.body.getReader(), par = []; let n = 0; st.durum = "iniyor"; ivDugme();
+    for (;;) { const x = await rd.read(); if (x.done) break; if (iiV !== st) { try { rd.cancel(); } catch (e) {} return; }
+      par.push(x.value); n += x.value.length; const y = top ? Math.min(99, Math.floor((n * 100) / top)) : 0; if (y !== st.yuzde) { st.yuzde = y; ivDugme(); } }
+    st.file = new File(par, d.ad || "sugo-video.mp4", { type: d.tur || "video/mp4" }); st.durum = "hazir"; ivDugme(); toast("✅ Video hazır — kaydetmek için 💾 Kaydet'e dokunun");
+  } catch (e) { if (iiV !== st) return; iiV = null; ivDugme(); toast("❌ " + String((e && e.message) || "Bağlantı hatası"), true); } }
+function iiVidIndir(conv, mid) { const key = ivKey(conv, mid);
+  if (!iiV || iiV.key !== key) { ivHazirla(conv, mid); return; }
+  if (iiV.durum !== "hazir") { toast(iiV.durum === "iniyor" ? `⏳ Video iniyor — %${iiV.yuzde || 0}` : "⏳ Video hazırlanıyor — birazdan"); return; }
+  const f = iiV.file; let pay = false; try { pay = !!(navigator.canShare && navigator.share && navigator.canShare({ files: [f] })); } catch (e) {}
+  if (pay) { navigator.share({ files: [f] }).catch((e) => { if (!e || e.name !== "AbortError") iiIndirA(f); }); return; } /* vazgeçti: sessiz */
+  iiIndirA(f); }
+/** Video balonunun altındaki düğmeler (menü oynatıcıya basınca açılmadığı için görünür) */
+function vidDugmeler(m) { if (!can("mesaj") || !cur || isSys(cur) || /^l/.test(String(m.id || ""))) return ""; const k = ivKey(cur, m.id);
+  return `<div class="vact"><button type="button" data-iv-indir="${esc(k)}" onclick="iiVidIndir('${esc(String(cur))}','${esc(String(m.id))}')">${ivEtiket(k)}</button>${iiIletOlur(m) ? `<button type="button" onclick="iiIletAc('${esc(String(m.id))}')">📤 İlet</button>` : ""}</div>`; }
+const iiOn = (m) => m.k === "image" ? "📷 Fotoğraf" : m.k === "video" ? "🎬 Video" : String(m.t || "").replace(/\s+/g, " ").slice(0, 120);
 function iiIletAc(mid) { const m = findMsg(mid); if (!iiIletOlur(m)) { toast(m && m.k === "text" && iiKartMi(m.t) ? "Kart / hesap numarası geçen mesaj iletilemez — 💳 Kart ver kullanın" : "Bu mesaj iletilemez", true); return; }
   msgMenuClose(); iiSt = { conv: String(cur), mid: String(mid), m, q: "", busy: false };
   openModal(`<div id="iiM"><b>📤 Mesajı ilet</b><div class="s" id="iiNe" style="margin-top:6px">${emo(esc(iiOn(m)))}</div><input id="iiQ" type="search" autocomplete="off" placeholder="İsim ya da UID ile ara" oninput="iiAra(this.value)" aria-label="Kişi ara">
@@ -4173,7 +4199,13 @@ async function iiSec(el) { const st = iiSt; if (!st || st.busy) return; const he
 async function iiGonder(st, hedef, ad, force) { st.busy = true; let d; try { d = await api("mesaj_ilet", { conv: st.conv, mid: st.mid, hedef, ...(force ? { force: true } : {}) }); } catch (e) { d = { error: "Bağlantı hatası" }; } st.busy = false;
   if (iiSt !== st) return; if (d && d.lock && !force && canForce() && d.lock.kind !== "coin") { if (await lockAsk(d.lock.by)) return iiGonder(st, hedef, ad, true); return; }
   if (!d || d.error) { toast("❌ " + String((d && d.error) || "İletilemedi"), true); return; }
-  iiSt = null; closeModal(); toast(`📤 İletildi: ${ad}`); schedInbox(); }
+  iiSt = null; closeModal(); toast(d.video ? `📤 Video gönderiliyor: ${ad}` : `📤 İletildi: ${ad}`); schedInbox(); if (d.video && d.id) ivIletIzle(d.id, hedef, ad); }
+/** 🎬 Video iletimi kuyrukta Sugo'ya gider; Sugo reddederse (ör. başkasının dosyası) sessiz kalmasın: 3 sn'de bir, en çok 60 sn kuyruk durumuna bakılır */
+async function ivIletIzle(id, hedef, ad) { for (let i = 0; i < 20; i++) { await new Promise((z) => setTimeout(z, 3000)); let ob = null; try { ob = (await api("outbox_get", { id })).ob; } catch (e) {}
+    if (!ob || ob.status === "pending" || ob.status === "sending") continue;
+    if (ob.status === "done" || ob.status === "sent") { toast(`📤 Video iletildi: ${ad}`); return; }
+    if (ob.status === "failed") { const git = await onayKart({ baslik: "❌ Video iletilemedi", metin: `Kime: ${ad}\nSugo: ${String(ob.error || "gönderim reddedildi").slice(0, 160)}`, ayrinti: "Video gitmedi. İsterseniz indirip (📥) elle gönderebilirsiniz.", onay: "💬 Sohbeti aç", vazgec: "Kapat" }); if (git) openChat(String(hedef)); return; } }
+  toast("⏳ Video iletimi hâlâ sürüyor — sohbetten bakın"); }
 // ↩️ Yanıt: alıntı kutusu (mesaj balonunda) + yazı kutusunun üstündeki "yanıtlanıyor" şeridi
 let replyTo = null;
 const obText = (o) => { if (o.kind !== "reply") return String(o.body || ""); try { return String(JSON.parse(o.body).t || ""); } catch (e) { return String(o.body || ""); } };
@@ -11017,11 +11049,11 @@ $("txt").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftK
 
 if (tok) start(); else { show("login"); pushDrop(); } // 🔕 girişsiz telefona bildirim gelmesin
 </script>
-<script src="profile.js?v=2.1.368"></script>
-<script src="durum.js?v=2.1.368"></script>
-<script src="odaemoji.js?v=2.1.368"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
-<script src="baskonus.js?v=2.1.368"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
-<script src="golge_kutu.js?v=2.1.368"></script><script src="golge_icnot.js?v=2.1.368"></script><script src="kart_tarama.js?v=2.1.368"></script><script src="wa_onay.js?v=2.1.368"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
-<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.368"></script><!-- </sugo-veri> -->
+<script src="profile.js?v=2.1.369"></script>
+<script src="durum.js?v=2.1.369"></script>
+<script src="odaemoji.js?v=2.1.369"></script><!-- 😊 koltuk emojileri: görme + atma (yalnız sahip atar) -->
+<script src="baskonus.js?v=2.1.369"></script><!-- 🎙️ bas-konuş aşama 2: panel mikrofonu (yalnız sahip; anahtar sunucuda, varsayılan KAPALI) -->
+<script src="golge_kutu.js?v=2.1.369"></script><script src="golge_icnot.js?v=2.1.369"></script><script src="kart_tarama.js?v=2.1.369"></script><script src="wa_onay.js?v=2.1.369"></script><!-- 🔒 Gölge iç notu: sohbette yalnız ekibin gördüğü satır --><!-- 🌘 gölge kutusu: sohbette silik gri gölge kararları (yalnız sahip) -->
+<!-- <sugo-veri> 🛰️ W20 Sugo verileri (yalnız yönetici) + mesaj kartı --><script src="sugoveri.js?v=2.1.369"></script><!-- </sugo-veri> -->
 </body>
 </html>
